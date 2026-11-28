@@ -1,4 +1,5 @@
 #include "../3.0.0/Block.hlsli"
+#include "BlockChunkInfo.hlsli"
 #include "../../Utilities/Utilities.hlsli"
 
 struct MSOutput
@@ -33,8 +34,14 @@ cbuffer HeapSlot : register(b0)
 
 cbuffer ChunkInfo : register(b1)
 {
-    float3 chunkWorldOrigin;
+	// このチャンクの左下奥(x-,y-,z-)のブロックがワールドで言うと何個目にあるか
+    int3 chunkOriginBlockWorldIndex;
+	// ブロックサイズ (Constexprs::kBlockSize)
     float blockSize;
+	// 各軸のブロック数 (Constexprs::kChunkBlockCount)
+    uint3 chunkDim;
+    // パディング
+    uint _pad0;
 };
 
 cbuffer WVP : register(b2)
@@ -94,7 +101,7 @@ void main(
     uint localIndex = faceGroupOffset[groupIndex] + threadID;
     uint pageLocalIndex = localIndex / pageSize;
     uint slotInPage = localIndex % pageSize;
-
+    
     uint myPageCount, pageStride;
     myPages.GetDimensions(myPageCount, pageStride);
     
@@ -102,42 +109,37 @@ void main(
     
     uint globalPage = myPages[pageLocalIndex];
     uint globalSlot = globalPage * pageSize + slotInPage;
-
+    
     // このスレッドの面情報を取得
     BakedFace face = bakedFaces[globalSlot];
     
-    // このブロックの整数座標を取得
+	// このブロックがチャンク内のどこにあるかを計算
     int3 voxelPos = int3(
         face.packedVoxelPos & 0xFF,
         (face.packedVoxelPos >> 8) & 0xFF,
         (face.packedVoxelPos >> 16) & 0xFF);
-    // このブロックの座標を計算
-    //float3 worldVoxelOrigin = chunkWorldOrigin + float3(voxelPos) * blockSize;    
-    
-    // このチャンクの原点をブロック単位の整数に直す(チャンク番号×ブロック数なので必ず整数になる)
-    int3 chunkBlockOrigin = int3(round(chunkWorldOrigin / blockSize));
-    
+	// このブロックがワールド内のどこにあるかを計算
+    int3 blockPos = chunkOriginBlockWorldIndex + voxelPos;
     // このブロックの色を取得
     float4 color = UnpackColor(blockInfoTable[face.blockId].x);
     // ブロックごとの色のばらつき
     color.rgb += rand3dTo1d(voxelPos) * 0.1f;
     // 面の向きによる陰影
     color.rgb *= kFaceShade[face.faceIndex];
-
+    
     // 頂点配列のユニークなインデックスを計算
     uint vBase = threadID * 4;
     // 三角形配列のユニークなインデックスを計算
     uint pBase = threadID * 2;
     // この面の4頂点のインデックスを取得(立方体の8頂点を通し番号で見た時のインデックス)
     uint4 corners = kFaceInfos[face.faceIndex].faceCorners;
-
+    
     [unroll]
     for (uint c = 0; c < 4; c++)
     {
         MSOutput vOut;
         // 頂点座標を計算
-        int3 cornerBlockPos = chunkBlockOrigin + voxelPos + int3(kCubeCorners[corners[c]]);
-        float3 worldPos = float3(cornerBlockPos) * blockSize;
+        float3 worldPos = BlockToWorld(blockPos + int3(kCubeCorners[corners[c]]), blockSize);
         vOut.position = mul(float4(worldPos, 1.0f), wvp);
         // 法線をセット
         vOut.normal = kFaceInfos[face.faceIndex].faceNormal;

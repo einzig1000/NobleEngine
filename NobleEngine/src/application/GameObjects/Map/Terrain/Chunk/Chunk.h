@@ -13,7 +13,7 @@ struct ChunkGpuSlot;
 struct ChunkInfo
 {
 	// このチャンクの左下奥(x-,y-,z-)のブロックがワールドで言うと何個目にあるか
-	Vector3int chunkWorldBlockIndex;
+	Vector3int chunkOriginBlockWorldIndex;
 	// ブロックサイズ (Constexprs::kBlockSize)
 	float blockSize = Constexprs::kBlockSize;
 	// 各軸のブロック数 (Constexprs::kChunkBlockCount)

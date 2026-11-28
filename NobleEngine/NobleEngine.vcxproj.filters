@@ -1,1587 +1,1890 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="ソース ファイル">
-      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
-      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    <Filter Include="assets">
+      <UniqueIdentifier>{6163bb32-f996-d51e-9d7a-49190e26b42c}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ヘッダー ファイル">
-      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
-      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    <Filter Include="assets\shaders">
+      <UniqueIdentifier>{3d77b6af-b983-5064-007c-f0e85aec8db5}</UniqueIdentifier>
     </Filter>
-    <Filter Include="リソース ファイル">
-      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
-      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    <Filter Include="assets\shaders\Block">
+      <UniqueIdentifier>{1a91eb05-50d0-6aa3-08a8-58a08ee0e260}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\shaders\Block\1.0.0">
+      <UniqueIdentifier>{148e3582-43a9-a0c0-0ad4-15a92f66b010}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\shaders\Block\1.1.0">
+      <UniqueIdentifier>{a359f6e7-8194-8180-e6d0-5b38ae19f647}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\shaders\Block\2.0.0">
+      <UniqueIdentifier>{b528c074-0aad-13fb-6ea6-2f968b0992af}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\shaders\Block\2.1.0">
+      <UniqueIdentifier>{f03860cc-17b7-abe0-8a63-50e9dcaac891}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\shaders\Block\2.2.0">
+      <UniqueIdentifier>{8c949ae1-c567-a0fa-fb99-07c344000bb1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\shaders\Block\3.0.0">
+      <UniqueIdentifier>{0043477a-ee10-ae24-5a84-68b3cca3e31d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\shaders\Block\4.0.0">
+      <UniqueIdentifier>{7f5b70a0-5b59-319a-ac88-87e430284662}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\shaders\Block\4.1.0">
+      <UniqueIdentifier>{93739867-decc-bcf2-7838-3c2cb05e123b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\shaders\Block\4.2.0">
+      <UniqueIdentifier>{b5d6e50a-b6cb-c752-fe62-bd15e7620f00}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\shaders\Block\4.3.0">
+      <UniqueIdentifier>{61a65e8e-7cad-7ffd-f987-a6bb70b8a9dc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\shaders\Block\4.4.0">
+      <UniqueIdentifier>{f19e979d-8010-ce6b-0c76-839500c82e43}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\shaders\Block\4.4.1">
+      <UniqueIdentifier>{e16617e3-d4e9-1afe-f785-b6b53d99bbc1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\shaders\EnvironmentMap">
+      <UniqueIdentifier>{9ff322d2-62c8-68f0-45b3-d7c5b779b3c4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\shaders\FullScreen">
+      <UniqueIdentifier>{ae8045b0-25fc-a1c0-c2e0-11461457485c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\shaders\Line">
+      <UniqueIdentifier>{3b2f9e83-a7d6-c750-0c05-dbb223d6d2ab}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\shaders\MSTest">
+      <UniqueIdentifier>{b10ebd2b-377d-8143-4664-ec5645899344}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\shaders\Particle">
+      <UniqueIdentifier>{33d40a68-317d-260b-91c8-ffaaa60aa4c8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\shaders\Particle\GoTargetCurving">
+      <UniqueIdentifier>{830fe965-5aaf-1e07-b758-da248ca0706e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\shaders\PunctualLight">
+      <UniqueIdentifier>{da3e718e-2cb6-4d58-88a2-4c9ca3a1bb94}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\shaders\SimpleModel">
+      <UniqueIdentifier>{801d4b09-4649-33ac-6c3a-8dda31ca3f26}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\shaders\Skinning">
+      <UniqueIdentifier>{2866caec-272e-857d-a662-ae5aa23c2bc4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\shaders\SkyBox">
+      <UniqueIdentifier>{80511b7e-3d13-f86d-0c2e-d7b937072d6f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\shaders\Text">
+      <UniqueIdentifier>{ac28106e-b4d2-0f12-4170-34db761f529e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\shaders\UI">
+      <UniqueIdentifier>{d3a501af-c745-ffa5-8909-b289ef1d0755}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\shaders\Utilities">
+      <UniqueIdentifier>{6f12d379-55fe-2261-574d-9faddd4fdee7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\shaders\WaterSurface">
+      <UniqueIdentifier>{a99c002b-b539-e92b-d41c-0f87ec667297}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="externals">
+      <UniqueIdentifier>{c949f80b-83eb-3c32-8ed9-8542aa0968a6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="externals\FastNoiseLite">
+      <UniqueIdentifier>{6db9649e-759b-b230-7c3b-712442a7f916}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="externals\meshoptimizer-1.1">
+      <UniqueIdentifier>{fdb82c55-c833-d285-8456-abaeedc8d403}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="externals\stb">
+      <UniqueIdentifier>{626aed9a-cb83-9d03-c688-029e7296f0ec}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src">
+      <UniqueIdentifier>{c202d925-8342-8cab-fbac-54dfa101ad31}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application">
+      <UniqueIdentifier>{dc30a85e-35df-2b07-3bf1-c01a3a2a2855}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\definition">
+      <UniqueIdentifier>{2759e52d-1ebc-991d-26cf-f1f6411578f7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\definition\SkillTreeData">
+      <UniqueIdentifier>{787142e7-304d-7009-f0a4-73145aa8c8d8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\Editor">
+      <UniqueIdentifier>{d7c4cbce-c7a5-f918-5284-9d1bd92fdc4a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\Editor\ItemEditor">
+      <UniqueIdentifier>{ff2475ef-72c1-b2e0-e7c9-8b5ad676ad8f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\Editor\SkillTreeEditor">
+      <UniqueIdentifier>{9afa4bf9-72e9-ea9f-4988-62bc0d1b28a3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\Editor\UIEditor">
+      <UniqueIdentifier>{1edddee6-ed5d-772b-442f-bc56d072f706}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\Facade">
+      <UniqueIdentifier>{5039f7e6-ddb3-6959-0d9c-d6ec2b2eaf0f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameManager">
+      <UniqueIdentifier>{97558e9b-0356-2bca-8c7b-7d060babf7d8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameManager\Phase">
+      <UniqueIdentifier>{d3de8fe4-b14f-c949-ed29-e8cf12058cc0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameManager\Phase\BattlePhase">
+      <UniqueIdentifier>{efe5801f-4d69-e715-147d-40063ddc26ac}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameManager\Phase\GameScenePhase">
+      <UniqueIdentifier>{7572c79e-27ef-c330-9240-40c5d05756da}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameManager\Phase\ShaderToyTestPhase">
+      <UniqueIdentifier>{90236d52-43ef-0a9f-f659-557e8e88d5b0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameManager\Phase\TestPhase">
+      <UniqueIdentifier>{dd07ed44-30bd-01cd-99c1-435b5cf30acd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameManager\Phase\TitlePhase">
+      <UniqueIdentifier>{d02845d9-f0f3-2a43-3b3c-cf572c8f8e20}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects">
+      <UniqueIdentifier>{2f78c779-927a-34f9-90ee-8b5a2abbad0d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\Camera">
+      <UniqueIdentifier>{c707bb47-d518-1ef6-737c-0450424ff6c9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\Character">
+      <UniqueIdentifier>{c4bb3e7e-f932-7b45-a37c-ab3693e57ed1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\Character\HaveItem">
+      <UniqueIdentifier>{957806da-d9dd-a27b-8c94-f1618f3aac2c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\Character\ItemInventory">
+      <UniqueIdentifier>{38f3d956-c93a-ec8c-b9e9-c305b62c1fe8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\Character\MiningPointGauge">
+      <UniqueIdentifier>{77596464-5e8a-138a-dbed-00ccc5cfd443}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\Character\MiningState">
+      <UniqueIdentifier>{14a0c8d8-388d-51f7-21fd-10e3668147dd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\Character\MiningState\RangeMining">
+      <UniqueIdentifier>{89c76f51-8c99-9981-b78a-6b2c13b6174d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\Character\MiningState\SwingMining">
+      <UniqueIdentifier>{9c2e75eb-6a00-2e3b-58cf-4ab81082730b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\Character\Player">
+      <UniqueIdentifier>{a49438b1-1286-c11e-9c3e-cdb79fe15339}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\Character\SkillState">
+      <UniqueIdentifier>{d077b039-0997-7138-730c-8315be74d7cb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\Effect">
+      <UniqueIdentifier>{4f7eec4f-c168-5a00-872d-ba4e2033c003}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\Effect\Particle">
+      <UniqueIdentifier>{43e57596-3afc-4266-bdc8-6f2b45158b2f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\Effect\Particle\GoTargetCurving">
+      <UniqueIdentifier>{01d4e183-bb38-fc8b-0849-7ae57b844cea}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\Effect\Trail">
+      <UniqueIdentifier>{ab65b59b-c39c-61c8-c5d0-aa8c6691197a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\Map">
+      <UniqueIdentifier>{94c35cf3-9bdb-9f3c-0107-89545a85e9a6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\Map\SkyBox">
+      <UniqueIdentifier>{f6234783-c8fa-8266-c35b-4083bbb795c0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\Map\Terrain">
+      <UniqueIdentifier>{f87fb210-7411-ef07-8e9f-d30ab01a047a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\Map\Terrain\Chunk">
+      <UniqueIdentifier>{529f9662-7bdd-e120-0b35-4e748886e2fb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\Map\Terrain\ChunkGpuSlotPool">
+      <UniqueIdentifier>{8262f207-129b-9be2-aafa-f2360359a970}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\Map\Terrain\FaceDataPagePool">
+      <UniqueIdentifier>{61a9265b-cf80-ad04-bc64-19810c27a4fa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\Map\Terrain\TerrainDataManager">
+      <UniqueIdentifier>{bbf24349-b9f4-d359-9464-47d7275bbc09}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\Map\Terrain\TerrainDataManager\Generator">
+      <UniqueIdentifier>{cf01f5bf-0184-4bd7-f2d8-56cdaa7340db}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\Map\Terrain\TerrainDataManager\Loader">
+      <UniqueIdentifier>{2357cf26-fe88-53bb-e517-5b7449e9090a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\Map\Terrain\TerrainDataManager\Saver">
+      <UniqueIdentifier>{74c99036-c418-6059-5a88-ff27e7620606}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\ScreenDrawer">
+      <UniqueIdentifier>{ea835105-0611-ef07-f68f-2dec85880673}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\UI">
+      <UniqueIdentifier>{108a87a8-ca0f-f964-9799-2a10a4ed2f35}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\UI\ItemIcon">
+      <UniqueIdentifier>{4f0ff3c1-37dd-a08d-80bb-493edfb44cbf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\UI\SkillTreeView">
+      <UniqueIdentifier>{83632cf5-2719-e726-d4ab-829a38606996}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\UI\UIElement">
+      <UniqueIdentifier>{c1220534-9dd6-2e9b-542b-dcede174cbd6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\UI\UIElement\Craft">
+      <UniqueIdentifier>{cf95dc72-633b-a686-9efc-d841daa44008}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\UI\UIElement\Hotbar">
+      <UniqueIdentifier>{48c5dabf-11a6-d4d0-fd12-7062869c066c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\UI\UIElement\Inventory">
+      <UniqueIdentifier>{8b4d57de-508e-2086-39f6-318cd7587584}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\UI\UIElement\MessageWindow">
+      <UniqueIdentifier>{e5bce2a6-2cd9-c767-e0f5-3488d0c50a1b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\UI\UIElement\MiningMode">
+      <UniqueIdentifier>{55c0856a-197a-714a-201d-93f0561a117f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\UI\UIElement\MiningPointGauge">
+      <UniqueIdentifier>{2d95114d-9919-0035-2ab4-c8cd2dd004e6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\UI\UIElement\Pause">
+      <UniqueIdentifier>{3b2c4aea-6e45-115b-6081-7c2df8b1824d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\UI\UIElement\SkillTree">
+      <UniqueIdentifier>{a16e9129-9b30-3608-37c8-f7d94ab8aaa8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\UI\UIScreen">
+      <UniqueIdentifier>{0b2b1d5e-1ca6-edd6-04d8-092aca73af31}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\UI\UIScreen\CraftScreen">
+      <UniqueIdentifier>{183aaa21-ddf7-c8ae-049f-d64b69f8df9c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\UI\UIScreen\EmptyScreen">
+      <UniqueIdentifier>{5fbe97e1-9f08-7fa1-8f37-8aa2e9f8d4dd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\UI\UIScreen\InventoryScreen">
+      <UniqueIdentifier>{2420ff12-19b2-20eb-afc2-0bb367ea5bf1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\UI\UIScreen\MiningModeScreen">
+      <UniqueIdentifier>{61efb2f0-5955-373f-0411-6a7d313b8103}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\UI\UIScreen\PauseScreen">
+      <UniqueIdentifier>{660d6429-c579-cf4d-c0e0-c7f3ebcec5f4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\UI\UIScreen\PlayingScreen">
+      <UniqueIdentifier>{1ae15d21-a697-1627-c8f3-c24f0b9d8068}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\GameObjects\UI\UIScreen\SkillTreeScreen">
+      <UniqueIdentifier>{6a5accde-b5f3-1b70-bcb0-8b5cb5c78ab7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\System">
+      <UniqueIdentifier>{fdec29e4-99e5-b05d-d7cd-99b66b6ce111}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\System\EventBus">
+      <UniqueIdentifier>{912aa23d-c063-c1ec-452d-01990e73eb2a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\System\ResourceLoader">
+      <UniqueIdentifier>{6aca8f98-b08c-a66c-e7dd-499b3e7cd8e2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\System\ResourceLoader\Data">
+      <UniqueIdentifier>{0af8328f-1114-e1eb-0223-95c7147a0db4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\System\ResourceLoader\Data\Item">
+      <UniqueIdentifier>{1498dd13-285a-a8e3-251b-414b882bd94e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\System\ResourceLoader\Data\Item\Bank">
+      <UniqueIdentifier>{0500ec6e-afb7-6c0e-c843-07b19689c2cc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\System\ResourceLoader\Data\Item\Loader">
+      <UniqueIdentifier>{abb5250f-92e0-3fe9-0ff3-23a974be55b7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\System\ResourceLoader\Data\Item\Saver">
+      <UniqueIdentifier>{4cba26a9-78cf-e259-95a0-5509d7a76677}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\System\ResourceLoader\Data\SkillTree">
+      <UniqueIdentifier>{a64ef903-ff1d-a2c6-643f-a02da4b58a48}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\System\ResourceLoader\Data\SkillTree\Bank">
+      <UniqueIdentifier>{3f84bd30-adf2-98fe-7444-fd0385fb0867}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\System\ResourceLoader\Data\SkillTree\Loader">
+      <UniqueIdentifier>{89d4bd4f-70b1-8f73-0a08-2597051817dd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\System\ResourceLoader\Data\SkillTree\Saver">
+      <UniqueIdentifier>{cc08c363-64dd-bbfb-4d1f-ab37ddaf9aeb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\System\ResourceLoader\Data\UI">
+      <UniqueIdentifier>{1f8dfd7d-fa7d-36ec-9eba-f152824f1027}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\System\ResourceLoader\Data\UI\Bank">
+      <UniqueIdentifier>{a806a2b5-3234-82f0-4da0-b572241f8d46}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\System\ResourceLoader\Data\UI\Loader">
+      <UniqueIdentifier>{8f70204e-2fd1-ca18-6f9f-c0d940bdf5ee}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\System\ResourceLoader\Data\UI\Saver">
+      <UniqueIdentifier>{f0394ef2-9ee0-06bd-c081-96c94629ec80}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\Test">
+      <UniqueIdentifier>{d86c94e4-72a9-7711-ee84-ca867d402c9e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\Test\TestLine">
+      <UniqueIdentifier>{8a674a7d-39e7-f648-36d6-a00c9c832a62}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application\Test\TestParticle">
+      <UniqueIdentifier>{c8aae90f-5b9b-a198-caf6-6723e5441056}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine">
+      <UniqueIdentifier>{54638203-ead3-9a75-acb8-b3c8d2eab27c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\AssetManager">
+      <UniqueIdentifier>{43025a0d-bcbc-285e-63e3-94a9fc6f870c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\AssetManager\Animation">
+      <UniqueIdentifier>{680cdaed-b72a-6393-082b-0b8613c43e0e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\AssetManager\Animation\AnimationBank">
+      <UniqueIdentifier>{e1415d07-a95c-ac33-a32f-75a0c93fe19b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\AssetManager\Animation\AnimationComputer">
+      <UniqueIdentifier>{a086b2ff-1381-dd9f-b44e-2e4c507ab7cb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\AssetManager\Animation\AnimationLoader">
+      <UniqueIdentifier>{961a42af-24e7-272f-9923-907e21c8f211}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\AssetManager\Audio">
+      <UniqueIdentifier>{c8de25cb-3c03-a75c-7389-fc405cb6b56d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\AssetManager\Audio\AudioBank">
+      <UniqueIdentifier>{b04a7c9f-84a1-2557-7fb7-4946727ed87d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\AssetManager\Audio\AudioLoader">
+      <UniqueIdentifier>{5ee6a2bd-7742-584f-cbbb-e1f5ca969c24}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\AssetManager\Audio\AudioPlayer">
+      <UniqueIdentifier>{ca5cabf9-35d3-d505-319a-ad2f2fab2691}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\AssetManager\Font">
+      <UniqueIdentifier>{57c19cc6-6716-7030-a7fd-6c11b384569a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\AssetManager\Font\FontBank">
+      <UniqueIdentifier>{7a083889-5721-0be4-d4df-f404b13ca7f8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\AssetManager\Model">
+      <UniqueIdentifier>{53e4c132-c337-b60e-6cd4-6c1fddd4c1d1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\AssetManager\Model\ModelBank">
+      <UniqueIdentifier>{b5f03b43-c164-fcfb-bbea-58692f07c146}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\AssetManager\Model\ModelCreator">
+      <UniqueIdentifier>{d8ca7190-06bf-d16c-9fda-96707a314d8a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\AssetManager\Model\ModelHelper">
+      <UniqueIdentifier>{4360d0de-ee3e-b1bc-fd05-518a8ca2e56e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\AssetManager\Model\ModelLoader">
+      <UniqueIdentifier>{fcf6d000-3d39-2bac-7515-f9a3aa5f14a1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\AssetManager\Texture">
+      <UniqueIdentifier>{0c80535d-76bf-1661-770f-7d58d6476e8b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\AssetManager\Texture\TextureBank">
+      <UniqueIdentifier>{b190e738-f5e2-9f45-3cc8-1ddc576af97d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\AssetManager\Texture\TextureLoader">
+      <UniqueIdentifier>{c303e0ae-0b80-1880-a867-dda1eee599d7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\Camera">
+      <UniqueIdentifier>{a8df2826-5eeb-cade-2bd4-a815f5dc193a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\Camera\CameraState">
+      <UniqueIdentifier>{3a30a871-f3a8-16b6-1f1d-811183834621}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\Camera\CameraState\FpsCameraState">
+      <UniqueIdentifier>{83bc7ce8-6f1f-ca65-7915-40954da94b40}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\Camera\CameraState\OrbitCameraState">
+      <UniqueIdentifier>{674562be-fffc-768d-c3d3-d7fb71b331cc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\ComputeSystem">
+      <UniqueIdentifier>{1ce46d3d-e699-8e25-a8d3-dcc2d34589b7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\ComputeSystem\ComputeObject">
+      <UniqueIdentifier>{a6c398a7-7d2b-7ccb-a721-bbe6f66d903e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\DirectX">
+      <UniqueIdentifier>{9eb79e13-37ae-949f-5e41-a8d31332e909}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\DirectX\CommandContextManager">
+      <UniqueIdentifier>{69207993-8b1c-4937-c2ed-968c6dd98a32}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\DirectX\DescriptorHeapManager">
+      <UniqueIdentifier>{27fdcd64-2bac-af03-62ba-1874f6d0f672}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\DirectX\DescriptorHeapManager\DSV">
+      <UniqueIdentifier>{0fd9d675-29a1-bed4-d371-6673aa3677aa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\DirectX\DescriptorHeapManager\RTV">
+      <UniqueIdentifier>{a59c23ed-79b9-bd34-1bf1-63774a82da60}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\DirectX\DescriptorHeapManager\SRV_UAV">
+      <UniqueIdentifier>{89434dc0-7118-9a68-aa36-9218314f8892}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\DirectX\DeviceManager">
+      <UniqueIdentifier>{7d34bdbc-ef8e-c5ae-a675-1b2a61ea83b7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\DirectX\FrameProfiler">
+      <UniqueIdentifier>{138ff2fa-2910-287b-5d45-faa65e2813aa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\DirectX\Pipeline">
+      <UniqueIdentifier>{a9c472da-0627-bdb2-2504-f4248f0e76c7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\DirectX\Pipeline\PipelineStateManager">
+      <UniqueIdentifier>{be74c56a-cfc4-bff0-74ea-6f8d85ca043a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\DirectX\Pipeline\ShaderReflectionHelper">
+      <UniqueIdentifier>{361c11f7-e4e2-a557-fa18-5f727b3b410a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\DirectX\RenderTarget">
+      <UniqueIdentifier>{dd280083-e329-d093-b6c9-06ad13a18116}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\DirectX\RenderTarget\RenderTextureManager">
+      <UniqueIdentifier>{aab239f4-9d7b-9f49-2951-3b36b7655f1e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\DirectX\RenderTarget\SwapChainManager">
+      <UniqueIdentifier>{9450c675-729b-8fdf-edff-56ed96c2122e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\DirectX\ResourceUtilities">
+      <UniqueIdentifier>{248296a5-d0b7-0e5f-3a2c-2bf71d532cfa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\DirectX\RootBinding">
+      <UniqueIdentifier>{6a46a2df-cf6e-9bc4-ccff-278210f6191a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\DirectX\RootBinding\ConstantBuffer">
+      <UniqueIdentifier>{b5ab3a7f-2388-cea5-26c2-49f7180afed4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\DirectX\RootBinding\StructuredBuffer">
+      <UniqueIdentifier>{c1b704e6-158b-c140-3d1e-43171c8bc909}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\DirectX\SynchronizationManager">
+      <UniqueIdentifier>{d8531cfa-66a4-561c-0d0d-722bc7db3858}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\DrawSystem">
+      <UniqueIdentifier>{934a1964-8939-f3e8-7b70-27590d0c4ab3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\DrawSystem\RenderObject">
+      <UniqueIdentifier>{48fc102c-cdb0-888e-a8b2-8ab454e7fd84}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\Editor">
+      <UniqueIdentifier>{474988e7-10fa-9958-4580-dbd16d853f16}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\Editor\AssetsEditor">
+      <UniqueIdentifier>{21ffd2c2-66d1-1256-55a7-c3a6aef7dd12}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\Editor\AssetsEditor\AudioPreview">
+      <UniqueIdentifier>{2bdbf526-6193-c1ac-c94a-bb86a3fc8bf5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\Editor\AssetsEditor\ModelPreview">
+      <UniqueIdentifier>{46012666-b0c4-14ef-507f-0590a81e42c1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\Editor\AssetsEditor\RenderTexturePreview">
+      <UniqueIdentifier>{0dae7de1-317d-60f1-d5e0-d3551bf6cc81}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\Editor\AssetsEditor\TexturePreview">
+      <UniqueIdentifier>{ccf1f56e-d61d-0719-40da-9412fa461f21}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\Editor\GPUResourcePreview">
+      <UniqueIdentifier>{baec3283-8d16-c8e9-eb36-8c37f22b4d2c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\Editor\IEditorPanel">
+      <UniqueIdentifier>{bfcf8599-0fe6-8df3-6dc9-53060b05539d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\Editor\LogPanel">
+      <UniqueIdentifier>{b1e53888-c7d7-7a47-63e6-29987b44f0f0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\Editor\TimeEditor">
+      <UniqueIdentifier>{a172cb6a-7815-f6dd-09bc-cc8b43e68d66}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\EngineDefinition">
+      <UniqueIdentifier>{7501029e-5092-ec22-4648-6cc312803bcb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\Facade">
+      <UniqueIdentifier>{ef2353ca-8b48-01ad-abb4-6f8fda7ca0e3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\ImGuiManager">
+      <UniqueIdentifier>{5c9098a8-d828-2be4-6182-e26ecb913fc5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\IO">
+      <UniqueIdentifier>{ff3a4bea-c4d2-f67c-5d4b-10da54ad0367}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\IO\Keyboard">
+      <UniqueIdentifier>{11815a7c-73c0-1820-244b-5500e5b184ef}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\IO\Mouse">
+      <UniqueIdentifier>{2e7efb15-fdae-1667-1513-4c76409a1af8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\IO\Pad">
+      <UniqueIdentifier>{506e9dec-9912-da70-f6ec-755aae046e9e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\TimeManager">
+      <UniqueIdentifier>{c154d37d-64a5-8ae8-c629-0f8ae45248a2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\TimeManager\FixFPS">
+      <UniqueIdentifier>{d769b775-d683-a407-b9e2-8e9eee9bcf84}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\TimeManager\TimeScaler">
+      <UniqueIdentifier>{b2ff275f-95d3-0fd8-753d-2e95450d79c6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\Utilities">
+      <UniqueIdentifier>{32756b52-bfef-6aac-d581-58bff67b2c85}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\Utilities\Converter">
+      <UniqueIdentifier>{adc1221f-8f8d-143a-722f-7d2e5035ff93}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\Utilities\Converter\AngleConverter">
+      <UniqueIdentifier>{3d0955e4-3d40-9998-1b0b-6f1fb8a299e6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\Utilities\Converter\ColorConverter">
+      <UniqueIdentifier>{8a6b697d-74d5-139b-ea68-b27236ea16f9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\Utilities\Converter\CoordinateConverter">
+      <UniqueIdentifier>{3ff754c7-987a-267d-11fe-08f08e522a5c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\Utilities\Converter\StringConverter">
+      <UniqueIdentifier>{ecb3dbac-a10c-85e6-f8bd-d7263ab424b9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\Utilities\Easing">
+      <UniqueIdentifier>{fcf972e1-d07d-4c34-b594-c49dfd8b192d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\Utilities\FileDialog">
+      <UniqueIdentifier>{363dfe46-45c4-347c-bbe4-6b71f74292fe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\Utilities\Json">
+      <UniqueIdentifier>{9b133dd7-8a2b-e806-9057-9c8e6b58d84d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\Utilities\Logger">
+      <UniqueIdentifier>{5a7cd00c-7fb0-e472-b420-793f8a368821}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\Utilities\Random">
+      <UniqueIdentifier>{eb67a7b8-4585-505d-56f9-b1a7c7e06a08}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\engine\Window">
+      <UniqueIdentifier>{19f1de5d-df5e-9077-9138-ed95e5c9b5b6}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="src\engine\Camera\Camera.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\Camera\CameraManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\EngineDefinition\EngineDefinition.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\DirectX\DescriptorHeapManager\DSV\DSVManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\DirectX\DescriptorHeapManager\RTV\RTVManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\DirectX\DescriptorHeapManager\SRV_UAV\SRV_UAVManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\DirectX\DescriptorHeapManager\DescriptorHeapManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\DirectX\RootBinding\ConstantBuffer\FrameCbAllocator.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\DirectX\Pipeline\PipelineStateManager\PipelineStateManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\DirectX\Pipeline\ShaderReflectionHelper\ShaderReflectionHelper.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\DirectX\RenderTarget\RenderTextureManager\RenderTextureManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\DirectX\ResourceUtilities\ResourceUtilities.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\DirectX\CommandContextManager\CommandContextManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\DirectX\DeviceManager\DeviceManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\DirectX\DirectXManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\DirectX\RenderTarget\SwapChainManager\SwapChainManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\DirectX\SynchronizationManager\SynchronizationManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\DrawSystem\RenderObject\RenderObject.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\DrawSystem\DrawSystem.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\Facade\Game.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\TimeManager\FixFPS\FixFPS.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\ImGuiManager\ImGuiManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\IO\IOManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\IO\Keyboard\KeyboardController.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\IO\Mouse\MouseController.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\IO\Pad\PadController.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\AssetManager\Audio\AudioManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\AssetManager\Model\ModelManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\AssetManager\Texture\TextureManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\AssetManager\AssetManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\Utilities\Converter\AngleConverter\AngleConverter.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\Utilities\Converter\ColorConverter\ColorConverter.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\Utilities\Converter\CoordinateConverter\CoordinateConverter.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\Utilities\Converter\StringConverter\StringConverter.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\Utilities\Easing\Easing.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\Utilities\Json\JsonManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\Utilities\Logger\Logger.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\Utilities\Random\Random.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\Utilities\functions.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\Utilities\PerlinNoise.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\Window\WindowManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\Engine.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameManager\Phase\BattlePhase\BattlePhase.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameManager\Phase\IPhase.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameManager\Phase\TitlePhase\TitlePhase.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameManager\GameManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="main.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\AssetManager\Animation\AnimationManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\Test\TestParticle\TestParticle.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\Test\TestLine\LineDrawer.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\AssetManager\Model\ModelLoader\ModelLoader.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\AssetManager\Model\ModelCreator\ModelCreator.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\AssetManager\Model\ModelBank\ModelBank.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\AssetManager\Texture\TextureBank\TextureBank.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\AssetManager\Texture\TextureLoader\TextureLoader.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\AssetManager\Audio\AudioBank\AudioBank.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\AssetManager\Audio\AudioLoader\AudioLoader.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\AssetManager\Audio\AudioPlayer\AudioPlayer.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameManager\Phase\GameScenePhase\GameScenePhase.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\Map\MapManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\Map\Terrain\Chunk\Chunk.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameManager\Phase\ShaderToyTestPhase\ShaderToyTestPhase.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\Editor\AssetsEditor\ModelPreview\ModelPreview.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\Editor\EngineEditor.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\Editor\AssetsEditor\TexturePreview\TexturePreview.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\Editor\AssetsEditor\RenderTexturePreview\RenderTexturePreview.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
     <ClCompile Include="externals\meshoptimizer-1.1\allocator.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>externals\meshoptimizer-1.1</Filter>
     </ClCompile>
     <ClCompile Include="externals\meshoptimizer-1.1\clusterizer.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>externals\meshoptimizer-1.1</Filter>
     </ClCompile>
     <ClCompile Include="externals\meshoptimizer-1.1\indexanalyzer.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>externals\meshoptimizer-1.1</Filter>
     </ClCompile>
     <ClCompile Include="externals\meshoptimizer-1.1\indexcodec.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>externals\meshoptimizer-1.1</Filter>
     </ClCompile>
     <ClCompile Include="externals\meshoptimizer-1.1\indexgenerator.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>externals\meshoptimizer-1.1</Filter>
     </ClCompile>
     <ClCompile Include="externals\meshoptimizer-1.1\meshletcodec.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>externals\meshoptimizer-1.1</Filter>
     </ClCompile>
     <ClCompile Include="externals\meshoptimizer-1.1\meshletutils.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>externals\meshoptimizer-1.1</Filter>
     </ClCompile>
     <ClCompile Include="externals\meshoptimizer-1.1\opacitymap.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>externals\meshoptimizer-1.1</Filter>
     </ClCompile>
     <ClCompile Include="externals\meshoptimizer-1.1\overdrawoptimizer.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>externals\meshoptimizer-1.1</Filter>
     </ClCompile>
     <ClCompile Include="externals\meshoptimizer-1.1\partition.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>externals\meshoptimizer-1.1</Filter>
     </ClCompile>
     <ClCompile Include="externals\meshoptimizer-1.1\quantization.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>externals\meshoptimizer-1.1</Filter>
     </ClCompile>
     <ClCompile Include="externals\meshoptimizer-1.1\rasterizer.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>externals\meshoptimizer-1.1</Filter>
     </ClCompile>
     <ClCompile Include="externals\meshoptimizer-1.1\simplifier.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>externals\meshoptimizer-1.1</Filter>
     </ClCompile>
     <ClCompile Include="externals\meshoptimizer-1.1\spatialorder.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>externals\meshoptimizer-1.1</Filter>
     </ClCompile>
     <ClCompile Include="externals\meshoptimizer-1.1\stripifier.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>externals\meshoptimizer-1.1</Filter>
     </ClCompile>
     <ClCompile Include="externals\meshoptimizer-1.1\vcacheoptimizer.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>externals\meshoptimizer-1.1</Filter>
     </ClCompile>
     <ClCompile Include="externals\meshoptimizer-1.1\vertexcodec.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>externals\meshoptimizer-1.1</Filter>
     </ClCompile>
     <ClCompile Include="externals\meshoptimizer-1.1\vertexfilter.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>externals\meshoptimizer-1.1</Filter>
     </ClCompile>
     <ClCompile Include="externals\meshoptimizer-1.1\vfetchoptimizer.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>externals\meshoptimizer-1.1</Filter>
     </ClCompile>
-    <ClCompile Include="src\engine\Editor\TimeEditor\TimeEditor.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="src\application\Application.cpp">
+      <Filter>src\application</Filter>
     </ClCompile>
     <ClCompile Include="src\application\definition\definition.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\AssetManager\Animation\AnimationBank\AnimationBank.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\AssetManager\Animation\AnimationLoader\AnimationLoader.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\AssetManager\Animation\AnimationComputer\AnimationComputer.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\ComputeSystem\ComputeObject\ComputeObject.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\ComputeSystem\ComputeSystem.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\DirectX\RootBinding\StructuredBuffer\StructuredBufferManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\Character\ICharacter.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\Character\Player\Player.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\UI\UIManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\UI\UIScreen\IUIScreen.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\UI\UIScreen\CraftScreen\CraftScreen.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\UI\UIScreen\InventoryScreen\InventoryScreen.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\UI\UIScreen\PauseScreen\PauseScreen.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\UI\UIScreen\PlayingScreen\PlayingScreen.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\UI\UIElement\Craft\Craft.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\UI\UIElement\Hotbar\Hotbar.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\UI\UIElement\Inventory\Inventory.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\UI\UIElement\Pause\Pause.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\UI\UIElement\IUIElement.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\Camera\CameraController.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\Character\ItemInventory\ItemInventory.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\Character\HaveItem\HaveItem.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\System\ResourceLoader\Data\Item\Bank\ItemDataBank.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\System\ResourceLoader\Data\Item\Loader\ItemDataLoader.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\System\ResourceLoader\Data\DataManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\System\ResourceLoader\Data\Item\ItemDataManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\Application.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\Facade\App.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\Editor\Editor.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\Editor\ItemEditor\ItemEditor.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\ScreenDrawer\ScreenDrawer.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\DirectX\FrameProfiler\FrameProfiler.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\UI\UIScreen\MiningModeScreen\MiningModeScreen.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\UI\UIElement\MiningMode\MiningMode.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\Map\SkyBox\SkyBox.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\Character\MiningState\SwingMining\SwingMining.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\Character\MiningState\RangeMining\RangeMining.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\Map\Terrain\FaceDataPagePool\FaceDataPagePool.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\Character\CharacterManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\AssetManager\Font\FontManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\Map\Terrain\Terrain.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\System\EventBus\EventBus.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\AssetManager\Model\ModelHelper\ModelHelper.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\System\ResourceLoader\Data\Item\Saver\ItemDataSaver.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\TimeManager\TimeManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\TimeManager\TimeScaler\TimeScaler.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameManager\Phase\TestPhase\TestPhase.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\Test\TestParticle\Particle.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\Utilities\FileDialog\FileDialog.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\Editor\AssetsEditor\AudioPreview\AudioPreview.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\Effect\EffectManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\Effect\Particle\ParticleManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\Effect\Trail\TrailManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\Effect\Particle\IParticle.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\Effect\Particle\GoTargetCurving\GoTargetCurving.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\Effect\Trail\ITrail.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\UI\UIScreen\EmptyScreen\EmptyScreen.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\Character\MiningPointGauge\MiningPointGauge.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\AssetManager\Font\FontBank\FontBank.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\UI\UIElement\MiningPointGauge\MiningPointGaugeUI.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\UI\ItemIcon\ItemIconManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\UI\UIElement\MessageWindow\MessageWindow.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\DirectX\RootBinding\RootBindingManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\engine\DirectX\RootBinding\ConstantBuffer\ConstantBufferManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\Map\Terrain\TerrainDataManager\Generator\TerrainGenerator.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\Map\Terrain\TerrainDataManager\Loader\TerrainLoader.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\Map\Terrain\TerrainDataManager\Saver\TerrainSaver.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\Map\Terrain\TerrainDataManager\TerrainDataManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\Editor\UIEditor\UIEditor.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\System\ResourceLoader\Data\UI\UIDataManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\System\ResourceLoader\Data\UI\Bank\UIDataBank.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\System\ResourceLoader\Data\UI\Loader\UIDataLoader.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\System\ResourceLoader\Data\UI\Saver\UIDataSaver.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\UI\UIElement\SkillTree\SkillTree.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\System\ResourceLoader\Data\SkillTree\SkillTreeDataManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\System\ResourceLoader\Data\SkillTree\Bank\SkillTreeDataBank.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\System\ResourceLoader\Data\SkillTree\Loader\SkillTreeDataLoader.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\System\ResourceLoader\Data\SkillTree\Saver\SkillTreeDataSaver.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\Character\SkillState\SkillState.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\UI\SkillTreeView\SkillTreeView.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\GameObjects\UI\UIScreen\SkillTreeScreen\SkillTreeScreen.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="src\application\Editor\SkillTreeEditor\SkillTreeEditor.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>src\application\definition</Filter>
     </ClCompile>
     <ClCompile Include="src\application\definition\SkillTreeData\SkillTreeData.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>src\application\definition\SkillTreeData</Filter>
     </ClCompile>
-    <ClCompile Include="src\engine\Editor\GPUResourcePreview\GPUResourcePreview.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="src\application\Editor\Editor.cpp">
+      <Filter>src\application\Editor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\Editor\ItemEditor\ItemEditor.cpp">
+      <Filter>src\application\Editor\ItemEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\Editor\SkillTreeEditor\SkillTreeEditor.cpp">
+      <Filter>src\application\Editor\SkillTreeEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\Editor\UIEditor\UIEditor.cpp">
+      <Filter>src\application\Editor\UIEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\Facade\App.cpp">
+      <Filter>src\application\Facade</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameManager\GameManager.cpp">
+      <Filter>src\application\GameManager</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameManager\Phase\BattlePhase\BattlePhase.cpp">
+      <Filter>src\application\GameManager\Phase\BattlePhase</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameManager\Phase\GameScenePhase\GameScenePhase.cpp">
+      <Filter>src\application\GameManager\Phase\GameScenePhase</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameManager\Phase\IPhase.cpp">
+      <Filter>src\application\GameManager\Phase</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameManager\Phase\ShaderToyTestPhase\ShaderToyTestPhase.cpp">
+      <Filter>src\application\GameManager\Phase\ShaderToyTestPhase</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameManager\Phase\TestPhase\TestPhase.cpp">
+      <Filter>src\application\GameManager\Phase\TestPhase</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameManager\Phase\TitlePhase\TitlePhase.cpp">
+      <Filter>src\application\GameManager\Phase\TitlePhase</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\Camera\CameraController.cpp">
+      <Filter>src\application\GameObjects\Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\Character\CharacterManager.cpp">
+      <Filter>src\application\GameObjects\Character</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\Character\HaveItem\HaveItem.cpp">
+      <Filter>src\application\GameObjects\Character\HaveItem</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\Character\ICharacter.cpp">
+      <Filter>src\application\GameObjects\Character</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\Character\ItemInventory\ItemInventory.cpp">
+      <Filter>src\application\GameObjects\Character\ItemInventory</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\Character\MiningPointGauge\MiningPointGauge.cpp">
+      <Filter>src\application\GameObjects\Character\MiningPointGauge</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\Character\MiningState\RangeMining\RangeMining.cpp">
+      <Filter>src\application\GameObjects\Character\MiningState\RangeMining</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\Character\MiningState\SwingMining\SwingMining.cpp">
+      <Filter>src\application\GameObjects\Character\MiningState\SwingMining</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\Character\Player\Player.cpp">
+      <Filter>src\application\GameObjects\Character\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\Character\SkillState\SkillState.cpp">
+      <Filter>src\application\GameObjects\Character\SkillState</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\Effect\EffectManager.cpp">
+      <Filter>src\application\GameObjects\Effect</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\Effect\Particle\GoTargetCurving\GoTargetCurving.cpp">
+      <Filter>src\application\GameObjects\Effect\Particle\GoTargetCurving</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\Effect\Particle\IParticle.cpp">
+      <Filter>src\application\GameObjects\Effect\Particle</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\Effect\Particle\ParticleManager.cpp">
+      <Filter>src\application\GameObjects\Effect\Particle</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\Effect\Trail\ITrail.cpp">
+      <Filter>src\application\GameObjects\Effect\Trail</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\Effect\Trail\TrailManager.cpp">
+      <Filter>src\application\GameObjects\Effect\Trail</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\Map\MapManager.cpp">
+      <Filter>src\application\GameObjects\Map</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\Map\SkyBox\SkyBox.cpp">
+      <Filter>src\application\GameObjects\Map\SkyBox</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\Map\Terrain\Chunk\Chunk.cpp">
+      <Filter>src\application\GameObjects\Map\Terrain\Chunk</Filter>
     </ClCompile>
     <ClCompile Include="src\application\GameObjects\Map\Terrain\ChunkGpuSlotPool\ChunkGpuSlotPool.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>src\application\GameObjects\Map\Terrain\ChunkGpuSlotPool</Filter>
     </ClCompile>
-    <ClCompile Include="src\engine\Editor\IEditorPanel\IEditorPanel.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="src\application\GameObjects\Map\Terrain\FaceDataPagePool\FaceDataPagePool.cpp">
+      <Filter>src\application\GameObjects\Map\Terrain\FaceDataPagePool</Filter>
     </ClCompile>
-    <ClCompile Include="src\engine\Editor\AssetsEditor\AssetsEditor.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="src\application\GameObjects\Map\Terrain\Terrain.cpp">
+      <Filter>src\application\GameObjects\Map\Terrain</Filter>
     </ClCompile>
-    <ClCompile Include="src\engine\Utilities\Logger\LogSinks.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="src\application\GameObjects\Map\Terrain\TerrainDataManager\Generator\TerrainGenerator.cpp">
+      <Filter>src\application\GameObjects\Map\Terrain\TerrainDataManager\Generator</Filter>
     </ClCompile>
-    <ClCompile Include="src\engine\Editor\LogPanel\LogPanel.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="src\application\GameObjects\Map\Terrain\TerrainDataManager\Loader\TerrainLoader.cpp">
+      <Filter>src\application\GameObjects\Map\Terrain\TerrainDataManager\Loader</Filter>
     </ClCompile>
-    <ClCompile Include="src\engine\DirectX\DescriptorHeapManager\DescriptorHeap.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="src\application\GameObjects\Map\Terrain\TerrainDataManager\Saver\TerrainSaver.cpp">
+      <Filter>src\application\GameObjects\Map\Terrain\TerrainDataManager\Saver</Filter>
     </ClCompile>
-    <ClCompile Include="src\engine\Camera\CameraState\OrbitCameraState\OrbitCameraState.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="src\application\GameObjects\Map\Terrain\TerrainDataManager\TerrainDataManager.cpp">
+      <Filter>src\application\GameObjects\Map\Terrain\TerrainDataManager</Filter>
     </ClCompile>
-    <ClCompile Include="src\engine\Camera\CameraState\FpsCameraState\FpsCameraState.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="src\application\GameObjects\ScreenDrawer\ScreenDrawer.cpp">
+      <Filter>src\application\GameObjects\ScreenDrawer</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\UI\ItemIcon\ItemIconManager.cpp">
+      <Filter>src\application\GameObjects\UI\ItemIcon</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\UI\SkillTreeView\SkillTreeView.cpp">
+      <Filter>src\application\GameObjects\UI\SkillTreeView</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\UI\UIElement\Craft\Craft.cpp">
+      <Filter>src\application\GameObjects\UI\UIElement\Craft</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\UI\UIElement\Hotbar\Hotbar.cpp">
+      <Filter>src\application\GameObjects\UI\UIElement\Hotbar</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\UI\UIElement\Inventory\Inventory.cpp">
+      <Filter>src\application\GameObjects\UI\UIElement\Inventory</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\UI\UIElement\IUIElement.cpp">
+      <Filter>src\application\GameObjects\UI\UIElement</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\UI\UIElement\MessageWindow\MessageWindow.cpp">
+      <Filter>src\application\GameObjects\UI\UIElement\MessageWindow</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\UI\UIElement\MiningMode\MiningMode.cpp">
+      <Filter>src\application\GameObjects\UI\UIElement\MiningMode</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\UI\UIElement\MiningPointGauge\MiningPointGaugeUI.cpp">
+      <Filter>src\application\GameObjects\UI\UIElement\MiningPointGauge</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\UI\UIElement\Pause\Pause.cpp">
+      <Filter>src\application\GameObjects\UI\UIElement\Pause</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\UI\UIElement\SkillTree\SkillTree.cpp">
+      <Filter>src\application\GameObjects\UI\UIElement\SkillTree</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\UI\UIManager.cpp">
+      <Filter>src\application\GameObjects\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\UI\UIScreen\CraftScreen\CraftScreen.cpp">
+      <Filter>src\application\GameObjects\UI\UIScreen\CraftScreen</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\UI\UIScreen\EmptyScreen\EmptyScreen.cpp">
+      <Filter>src\application\GameObjects\UI\UIScreen\EmptyScreen</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\UI\UIScreen\InventoryScreen\InventoryScreen.cpp">
+      <Filter>src\application\GameObjects\UI\UIScreen\InventoryScreen</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\UI\UIScreen\IUIScreen.cpp">
+      <Filter>src\application\GameObjects\UI\UIScreen</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\UI\UIScreen\MiningModeScreen\MiningModeScreen.cpp">
+      <Filter>src\application\GameObjects\UI\UIScreen\MiningModeScreen</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\UI\UIScreen\PauseScreen\PauseScreen.cpp">
+      <Filter>src\application\GameObjects\UI\UIScreen\PauseScreen</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\UI\UIScreen\PlayingScreen\PlayingScreen.cpp">
+      <Filter>src\application\GameObjects\UI\UIScreen\PlayingScreen</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\GameObjects\UI\UIScreen\SkillTreeScreen\SkillTreeScreen.cpp">
+      <Filter>src\application\GameObjects\UI\UIScreen\SkillTreeScreen</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\System\EventBus\EventBus.cpp">
+      <Filter>src\application\System\EventBus</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\System\ResourceLoader\Data\DataManager.cpp">
+      <Filter>src\application\System\ResourceLoader\Data</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\System\ResourceLoader\Data\Item\Bank\ItemDataBank.cpp">
+      <Filter>src\application\System\ResourceLoader\Data\Item\Bank</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\System\ResourceLoader\Data\Item\ItemDataManager.cpp">
+      <Filter>src\application\System\ResourceLoader\Data\Item</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\System\ResourceLoader\Data\Item\Loader\ItemDataLoader.cpp">
+      <Filter>src\application\System\ResourceLoader\Data\Item\Loader</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\System\ResourceLoader\Data\Item\Saver\ItemDataSaver.cpp">
+      <Filter>src\application\System\ResourceLoader\Data\Item\Saver</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\System\ResourceLoader\Data\SkillTree\Bank\SkillTreeDataBank.cpp">
+      <Filter>src\application\System\ResourceLoader\Data\SkillTree\Bank</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\System\ResourceLoader\Data\SkillTree\Loader\SkillTreeDataLoader.cpp">
+      <Filter>src\application\System\ResourceLoader\Data\SkillTree\Loader</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\System\ResourceLoader\Data\SkillTree\Saver\SkillTreeDataSaver.cpp">
+      <Filter>src\application\System\ResourceLoader\Data\SkillTree\Saver</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\System\ResourceLoader\Data\SkillTree\SkillTreeDataManager.cpp">
+      <Filter>src\application\System\ResourceLoader\Data\SkillTree</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\System\ResourceLoader\Data\UI\Bank\UIDataBank.cpp">
+      <Filter>src\application\System\ResourceLoader\Data\UI\Bank</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\System\ResourceLoader\Data\UI\Loader\UIDataLoader.cpp">
+      <Filter>src\application\System\ResourceLoader\Data\UI\Loader</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\System\ResourceLoader\Data\UI\Saver\UIDataSaver.cpp">
+      <Filter>src\application\System\ResourceLoader\Data\UI\Saver</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\System\ResourceLoader\Data\UI\UIDataManager.cpp">
+      <Filter>src\application\System\ResourceLoader\Data\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\Test\TestLine\LineDrawer.cpp">
+      <Filter>src\application\Test\TestLine</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\Test\TestParticle\Particle.cpp">
+      <Filter>src\application\Test\TestParticle</Filter>
+    </ClCompile>
+    <ClCompile Include="src\application\Test\TestParticle\TestParticle.cpp">
+      <Filter>src\application\Test\TestParticle</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\AssetManager\Animation\AnimationBank\AnimationBank.cpp">
+      <Filter>src\engine\AssetManager\Animation\AnimationBank</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\AssetManager\Animation\AnimationComputer\AnimationComputer.cpp">
+      <Filter>src\engine\AssetManager\Animation\AnimationComputer</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\AssetManager\Animation\AnimationLoader\AnimationLoader.cpp">
+      <Filter>src\engine\AssetManager\Animation\AnimationLoader</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\AssetManager\Animation\AnimationManager.cpp">
+      <Filter>src\engine\AssetManager\Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\AssetManager\AssetManager.cpp">
+      <Filter>src\engine\AssetManager</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\AssetManager\Audio\AudioBank\AudioBank.cpp">
+      <Filter>src\engine\AssetManager\Audio\AudioBank</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\AssetManager\Audio\AudioLoader\AudioLoader.cpp">
+      <Filter>src\engine\AssetManager\Audio\AudioLoader</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\AssetManager\Audio\AudioManager.cpp">
+      <Filter>src\engine\AssetManager\Audio</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\AssetManager\Audio\AudioPlayer\AudioPlayer.cpp">
+      <Filter>src\engine\AssetManager\Audio\AudioPlayer</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\AssetManager\Font\FontBank\FontBank.cpp">
+      <Filter>src\engine\AssetManager\Font\FontBank</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\AssetManager\Font\FontManager.cpp">
+      <Filter>src\engine\AssetManager\Font</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\AssetManager\Model\ModelBank\ModelBank.cpp">
+      <Filter>src\engine\AssetManager\Model\ModelBank</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\AssetManager\Model\ModelCreator\ModelCreator.cpp">
+      <Filter>src\engine\AssetManager\Model\ModelCreator</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\AssetManager\Model\ModelHelper\ModelHelper.cpp">
+      <Filter>src\engine\AssetManager\Model\ModelHelper</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\AssetManager\Model\ModelLoader\ModelLoader.cpp">
+      <Filter>src\engine\AssetManager\Model\ModelLoader</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\AssetManager\Model\ModelManager.cpp">
+      <Filter>src\engine\AssetManager\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\AssetManager\Texture\TextureBank\TextureBank.cpp">
+      <Filter>src\engine\AssetManager\Texture\TextureBank</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\AssetManager\Texture\TextureLoader\TextureLoader.cpp">
+      <Filter>src\engine\AssetManager\Texture\TextureLoader</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\AssetManager\Texture\TextureManager.cpp">
+      <Filter>src\engine\AssetManager\Texture</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\Camera\Camera.cpp">
+      <Filter>src\engine\Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\Camera\CameraManager.cpp">
+      <Filter>src\engine\Camera</Filter>
     </ClCompile>
     <ClCompile Include="src\engine\Camera\CameraPose.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>src\engine\Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\Camera\CameraState\FpsCameraState\FpsCameraState.cpp">
+      <Filter>src\engine\Camera\CameraState\FpsCameraState</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\Camera\CameraState\OrbitCameraState\OrbitCameraState.cpp">
+      <Filter>src\engine\Camera\CameraState\OrbitCameraState</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\ComputeSystem\ComputeObject\ComputeObject.cpp">
+      <Filter>src\engine\ComputeSystem\ComputeObject</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\ComputeSystem\ComputeSystem.cpp">
+      <Filter>src\engine\ComputeSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\DirectX\CommandContextManager\CommandContextManager.cpp">
+      <Filter>src\engine\DirectX\CommandContextManager</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\DirectX\DescriptorHeapManager\DescriptorHeap.cpp">
+      <Filter>src\engine\DirectX\DescriptorHeapManager</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\DirectX\DescriptorHeapManager\DescriptorHeapManager.cpp">
+      <Filter>src\engine\DirectX\DescriptorHeapManager</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\DirectX\DescriptorHeapManager\DSV\DSVManager.cpp">
+      <Filter>src\engine\DirectX\DescriptorHeapManager\DSV</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\DirectX\DescriptorHeapManager\RTV\RTVManager.cpp">
+      <Filter>src\engine\DirectX\DescriptorHeapManager\RTV</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\DirectX\DescriptorHeapManager\SRV_UAV\SRV_UAVManager.cpp">
+      <Filter>src\engine\DirectX\DescriptorHeapManager\SRV_UAV</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\DirectX\DeviceManager\DeviceManager.cpp">
+      <Filter>src\engine\DirectX\DeviceManager</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\DirectX\DirectXManager.cpp">
+      <Filter>src\engine\DirectX</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\DirectX\FrameProfiler\FrameProfiler.cpp">
+      <Filter>src\engine\DirectX\FrameProfiler</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\DirectX\Pipeline\PipelineStateManager\PipelineStateManager.cpp">
+      <Filter>src\engine\DirectX\Pipeline\PipelineStateManager</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\DirectX\Pipeline\ShaderReflectionHelper\ShaderReflectionHelper.cpp">
+      <Filter>src\engine\DirectX\Pipeline\ShaderReflectionHelper</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\DirectX\RenderTarget\RenderTextureManager\RenderTextureManager.cpp">
+      <Filter>src\engine\DirectX\RenderTarget\RenderTextureManager</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\DirectX\RenderTarget\SwapChainManager\SwapChainManager.cpp">
+      <Filter>src\engine\DirectX\RenderTarget\SwapChainManager</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\DirectX\ResourceUtilities\ResourceUtilities.cpp">
+      <Filter>src\engine\DirectX\ResourceUtilities</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\DirectX\RootBinding\ConstantBuffer\ConstantBufferManager.cpp">
+      <Filter>src\engine\DirectX\RootBinding\ConstantBuffer</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\DirectX\RootBinding\ConstantBuffer\FrameCbAllocator.cpp">
+      <Filter>src\engine\DirectX\RootBinding\ConstantBuffer</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\DirectX\RootBinding\RootBindingManager.cpp">
+      <Filter>src\engine\DirectX\RootBinding</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\DirectX\RootBinding\StructuredBuffer\StructuredBufferManager.cpp">
+      <Filter>src\engine\DirectX\RootBinding\StructuredBuffer</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\DirectX\SynchronizationManager\SynchronizationManager.cpp">
+      <Filter>src\engine\DirectX\SynchronizationManager</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\DrawSystem\DrawSystem.cpp">
+      <Filter>src\engine\DrawSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\DrawSystem\RenderObject\RenderObject.cpp">
+      <Filter>src\engine\DrawSystem\RenderObject</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\Editor\AssetsEditor\AssetsEditor.cpp">
+      <Filter>src\engine\Editor\AssetsEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\Editor\AssetsEditor\AudioPreview\AudioPreview.cpp">
+      <Filter>src\engine\Editor\AssetsEditor\AudioPreview</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\Editor\AssetsEditor\ModelPreview\ModelPreview.cpp">
+      <Filter>src\engine\Editor\AssetsEditor\ModelPreview</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\Editor\AssetsEditor\RenderTexturePreview\RenderTexturePreview.cpp">
+      <Filter>src\engine\Editor\AssetsEditor\RenderTexturePreview</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\Editor\AssetsEditor\TexturePreview\TexturePreview.cpp">
+      <Filter>src\engine\Editor\AssetsEditor\TexturePreview</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\Editor\EngineEditor.cpp">
+      <Filter>src\engine\Editor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\Editor\GPUResourcePreview\GPUResourcePreview.cpp">
+      <Filter>src\engine\Editor\GPUResourcePreview</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\Editor\IEditorPanel\IEditorPanel.cpp">
+      <Filter>src\engine\Editor\IEditorPanel</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\Editor\LogPanel\LogPanel.cpp">
+      <Filter>src\engine\Editor\LogPanel</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\Editor\TimeEditor\TimeEditor.cpp">
+      <Filter>src\engine\Editor\TimeEditor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\Engine.cpp">
+      <Filter>src\engine</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\EngineDefinition\EngineDefinition.cpp">
+      <Filter>src\engine\EngineDefinition</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\Facade\Game.cpp">
+      <Filter>src\engine\Facade</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\ImGuiManager\ImGuiManager.cpp">
+      <Filter>src\engine\ImGuiManager</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\IO\IOManager.cpp">
+      <Filter>src\engine\IO</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\IO\Keyboard\KeyboardController.cpp">
+      <Filter>src\engine\IO\Keyboard</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\IO\Mouse\MouseController.cpp">
+      <Filter>src\engine\IO\Mouse</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\IO\Pad\PadController.cpp">
+      <Filter>src\engine\IO\Pad</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\TimeManager\FixFPS\FixFPS.cpp">
+      <Filter>src\engine\TimeManager\FixFPS</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\TimeManager\TimeManager.cpp">
+      <Filter>src\engine\TimeManager</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\TimeManager\TimeScaler\TimeScaler.cpp">
+      <Filter>src\engine\TimeManager\TimeScaler</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\Utilities\Converter\AngleConverter\AngleConverter.cpp">
+      <Filter>src\engine\Utilities\Converter\AngleConverter</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\Utilities\Converter\ColorConverter\ColorConverter.cpp">
+      <Filter>src\engine\Utilities\Converter\ColorConverter</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\Utilities\Converter\CoordinateConverter\CoordinateConverter.cpp">
+      <Filter>src\engine\Utilities\Converter\CoordinateConverter</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\Utilities\Converter\StringConverter\StringConverter.cpp">
+      <Filter>src\engine\Utilities\Converter\StringConverter</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\Utilities\Easing\Easing.cpp">
+      <Filter>src\engine\Utilities\Easing</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\Utilities\FileDialog\FileDialog.cpp">
+      <Filter>src\engine\Utilities\FileDialog</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\Utilities\functions.cpp">
+      <Filter>src\engine\Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\Utilities\Json\JsonManager.cpp">
+      <Filter>src\engine\Utilities\Json</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\Utilities\Logger\Logger.cpp">
+      <Filter>src\engine\Utilities\Logger</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\Utilities\Logger\LogSinks.cpp">
+      <Filter>src\engine\Utilities\Logger</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\Utilities\PerlinNoise.cpp">
+      <Filter>src\engine\Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\Utilities\Random\Random.cpp">
+      <Filter>src\engine\Utilities\Random</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\Window\WindowManager.cpp">
+      <Filter>src\engine\Window</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="src\engine\Camera\Camera.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\Camera\CameraManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\EngineDefinition\EngineDefinition.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\DirectX\DescriptorHeapManager\DSV\DSVManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\DirectX\DescriptorHeapManager\RTV\RTVManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\DirectX\DescriptorHeapManager\SRV_UAV\SRV_UAVManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\DirectX\DescriptorHeapManager\DescriptorHeapManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\DirectX\RootBinding\ConstantBuffer\FrameCbAllocator.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\DirectX\Pipeline\PipelineStateManager\PipelineStateManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\DirectX\Pipeline\ShaderReflectionHelper\ShaderReflectionHelper.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\DirectX\Pipeline\RenderPipelineTypes.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\DirectX\RenderTarget\RenderTextureManager\RenderTextureManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\DirectX\ResourceUtilities\ResourceUtilities.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\DirectX\CommandContextManager\CommandContextManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\DirectX\DeviceManager\DeviceManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\DirectX\DirectXManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\DirectX\RenderTarget\SwapChainManager\SwapChainManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\DirectX\SynchronizationManager\SynchronizationManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\DrawSystem\RenderObject\RenderObject.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\DrawSystem\DrawSystem.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\Facade\Game.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\TimeManager\FixFPS\FixFPS.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\ImGuiManager\ImGuiManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\IO\IOManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\IO\Keyboard\KeyboardController.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\IO\Mouse\MouseController.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\IO\Pad\PadController.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\AssetManager\Audio\AudioManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\AssetManager\Model\ModelManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\AssetManager\Texture\TextureManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\AssetManager\AssetManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\Utilities\Converter\AngleConverter\AngleConverter.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\Utilities\Converter\ColorConverter\ColorConverter.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\Utilities\Converter\CoordinateConverter\CoordinateConverter.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\Utilities\Converter\StringConverter\StringConverter.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\Utilities\Easing\Easing.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\Utilities\Json\JsonManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\Utilities\Logger\Logger.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\Utilities\Random\Random.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\Utilities\functions.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\Utilities\PerlinNoise.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\Window\WindowManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\Engine.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameManager\Phase\BattlePhase\BattlePhase.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameManager\Phase\IPhase.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameManager\Phase\TitlePhase\TitlePhase.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameManager\GameManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\DirectX\RenderTarget\RenderTargetStruct.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\AssetManager\Animation\AnimationManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\Test\TestParticle\TestParticle.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\EngineDefinition\EngineConstexprs.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\Test\TestLine\LineDrawer.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\AssetManager\Model\ModelLoader\ModelLoader.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\AssetManager\Model\ModelCreator\ModelCreator.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\AssetManager\Model\ModelBank\ModelBank.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\AssetManager\Texture\TextureBank\TextureBank.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\AssetManager\Texture\TextureLoader\TextureLoader.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\AssetManager\Audio\AudioBank\AudioBank.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\AssetManager\Audio\AudioLoader\AudioLoader.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\AssetManager\Audio\AudioPlayer\AudioPlayer.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameManager\Phase\GameScenePhase\GameScenePhase.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\Map\MapManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\Map\Terrain\Chunk\Chunk.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameManager\Phase\ShaderToyTestPhase\ShaderToyTestPhase.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\Editor\AssetsEditor\ModelPreview\ModelPreview.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\Editor\EngineEditor.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\Editor\AssetsEditor\TexturePreview\TexturePreview.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\Editor\AssetsEditor\RenderTexturePreview\RenderTexturePreview.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="externals\FastNoiseLite\FastNoiseLite.h">
+      <Filter>externals\FastNoiseLite</Filter>
     </ClInclude>
     <ClInclude Include="externals\meshoptimizer-1.1\meshoptimizer.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\Editor\TimeEditor\TimeEditor.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Base\Cast.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Base\DobutsuShogi.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Base\RogueLike.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Base\Shogi.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Base\Struct.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Board\WriteNumber.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Camera\MatrixView.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Chrono\Time.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Color\RGBA.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Console\OutputNumber.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Console\OutputString.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Console\OutputStringBool.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Console\OutputView.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Cuboid\MazeDig3D.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Cuboid\Rectangular.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Entity\MobManager.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Find\AroundSum.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Find\GetLargestRectArea.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Find\GetLargestRectAreaSize.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Find\GetLargestSquareArea.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Find\GetLargestSquareAreaSize.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Find\Highest.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Find\Highest4Way.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Find\Is1Bit.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Font\Alphabet.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Intelligence\ReversiSimple.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Macros\constexpr.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Macros\nodiscard.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Random\RandomEngine.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Range\BasicRect.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Range\BasicRectangular.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Range\RectangularBase.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Range\RectangularBaseWithValue.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Range\RectBase.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Range\RectBaseDobutsuShogi.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Range\RectBaseFractal.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Range\RectBaseMaze.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Range\RectBasePerlin.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Range\RectBasePerlinSolitary.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Range\RectBaseRogueLike.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Range\RectBaseShogi.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Range\RectBaseSimpleRogueLike.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Range\RectBaseWithBattle.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Range\RectBaseWithBlackWhite.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Range\RectBaseWithLoopNum.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Range\RectBaseWithMaxMin.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Range\RectBaseWithMaxMinValue.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Range\RectBaseWithValue.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Range\RectBaseWithValueMaxMin.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Range\RectBaseWithValuePos.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Range\RectBaseWithValueXYRA.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Range\RectBaseWithVector.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Retouch\Addition.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Retouch\Angular.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Retouch\Average.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Retouch\Bucket.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Retouch\BuryPoint.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Retouch\CellularAutomaton.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Retouch\Division.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Retouch\Modulo.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Retouch\Multiplication.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Retouch\RemovePoint.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Retouch\Subtraction.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\AscendingOrder.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\AscendingOrder2.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\Border.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\BorderOdd.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\CellularAutomatonIsland.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\CellularAutomatonMixIsland.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\ClusteringMaze.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\DiamondSquareAverage.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\DiamondSquareAverageCornerIsland.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\DiamondSquareAverageIsland.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\DobutsuShogi.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\FractalIsland.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\FractalLoopIsland.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\HalfMixRect.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\MazeBar.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\MazeDig.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\MixRect.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\PerlinIsland.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\PerlinLoopIsland.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\PerlinSolitaryIsland.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\Point.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\PointGrid.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\PointGridAndSomeBlocksWithBorder.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\PointGridWithBorder.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\RandomRect.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\RandomVoronoi.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\Rect.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\Reversi.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\RogueLike.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\Shogi.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\SimplePyramid.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\SimpleRogueLike.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\SimpleTruncatedSquarePyramid.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\SimpleVoronoiIsland.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\StarLine.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape\WhiteNoise.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Storage\FileBase.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Storage\FileBaseBin.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Storage\FileBaseTxt.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Storage\FileBMP.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Storage\FileHDR.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Storage\FileJPG.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Storage\FileMD.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Storage\FilePBM.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Storage\FilePNG.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Storage\FileSandboxOBJ_3D.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Storage\FileTerrainOBJ.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Storage\FileTGA.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Storage\FileTXT_0_9.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\ThirdParty\STB\stb_image_write.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\ThirdParty\STB\wrapper_stb_image_write.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Type\Cos.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Type\Cout.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Type\EnableIf.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Type\Forward.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Type\IntX.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Type\Max.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Type\Min.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Type\New.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Type\NumericLimits.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Type\Pair.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Type\Sin.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Type\SizeT.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Type\Sort.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Type\SSizeT.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Type\ThreadLocal.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Type\UniquePtr.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Type\Vector.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\UnrealEngine\BlueprintFunctionLibraryDTL.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Utility\Assign.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Utility\Binarization.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Utility\Camera.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Utility\Copy.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Utility\DrawJagged.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Utility\DrawJaggedRandom.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Utility\Init.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Utility\IsOutputCast.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Utility\MatrixWrapper.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Utility\PerlinNoise.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Utility\ReplaceAll.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Utility\ReplaceSome.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Utility\VoronoiDiagram.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Version\Version.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Workaround\cstdioGets.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Base.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Board.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Camera.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Chrono.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Console.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Cuboid.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\DTL.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Entity.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Find.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Font.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\ImageWrite.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Intelligence.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Random.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Retouch.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Shape.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Storage.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\ThirdParty.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL\Utility.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\DungeonTemplateLibrary\DTL.hpp">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="externals\FastNoiseLite\FastNoiseLite.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\definition\constexprs.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\definition\definition.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\AssetManager\Animation\AnimationBank\AnimationBank.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\AssetManager\Animation\AnimationLoader\AnimationLoader.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\AssetManager\Animation\AnimationComputer\AnimationComputer.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\ComputeSystem\ComputeObject\ComputeObject.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\ComputeSystem\ComputeSystem.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\DirectX\RootBinding\StructuredBuffer\StructuredBufferManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\Character\ICharacter.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\Character\Player\Player.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\UI\UIManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\UI\UIScreen\IUIScreen.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\UI\UIScreen\PlayingScreen\PlayingScreen.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\UI\UIScreen\PauseScreen\PauseScreen.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\UI\UIScreen\InventoryScreen\InventoryScreen.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\UI\UIScreen\CraftScreen\CraftScreen.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\UI\UIElement\Craft\Craft.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\UI\UIElement\Hotbar\Hotbar.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\UI\UIElement\Inventory\Inventory.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\UI\UIElement\Pause\Pause.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\UI\UIElement\IUIElement.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\UI\UIData.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\Camera\CameraController.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\Character\ItemInventory\ItemInventory.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\Character\HaveItem\HaveItem.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\System\ResourceLoader\Data\Item\Bank\ItemDataBank.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\System\ResourceLoader\Data\Item\Loader\ItemDataLoader.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\System\ResourceLoader\Data\DataManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\System\ResourceLoader\Data\Item\ItemDataManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\Application.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\Facade\App.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\Editor\Editor.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\Editor\ItemEditor\ItemEditor.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\ScreenDrawer\ScreenDrawer.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\DirectX\FrameProfiler\FrameProfiler.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\UI\UIScreen\MiningModeScreen\MiningModeScreen.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\UI\UIElement\MiningMode\MiningMode.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\Character\MiningState\SwingMining\SwingMining.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\Character\MiningState\RangeMining\RangeMining.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\Map\SkyBox\SkyBox.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\Map\Terrain\FaceDataPagePool\FaceDataPagePool.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\Character\CharacterManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\AssetManager\Font\FontManager.h">
-      <Filter>ヘッダー ファイル</Filter>
+      <Filter>externals\meshoptimizer-1.1</Filter>
     </ClInclude>
     <ClInclude Include="externals\stb\stb_truetype.h">
-      <Filter>ヘッダー ファイル</Filter>
+      <Filter>externals\stb</Filter>
     </ClInclude>
-    <ClInclude Include="src\application\GameObjects\Map\Terrain\Terrain.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="src\application\Application.h">
+      <Filter>src\application</Filter>
     </ClInclude>
-    <ClInclude Include="src\application\System\EventBus\EventBus.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="src\application\definition\constexprs.h">
+      <Filter>src\application\definition</Filter>
     </ClInclude>
-    <ClInclude Include="src\engine\AssetManager\Model\ModelHelper\ModelHelper.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\System\ResourceLoader\Data\Item\Saver\ItemDataSaver.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\TimeManager\TimeManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\TimeManager\TimeScaler\TimeScaler.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameManager\Phase\TestPhase\TestPhase.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\Test\TestParticle\Particle.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\Utilities\FileDialog\FileDialog.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\Editor\AssetsEditor\AudioPreview\AudioPreview.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\Effect\EffectManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\Effect\Particle\ParticleManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\Effect\Trail\TrailManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\Effect\Particle\IParticle.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\Effect\Particle\GoTargetCurving\GoTargetCurving.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\Effect\Trail\ITrail.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\UI\UIScreen\EmptyScreen\EmptyScreen.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\Character\MiningPointGauge\MiningPointGauge.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\ImGuiManager\ImGuiExtensions.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\AssetManager\Font\FontBank\FontBank.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\UI\UIElement\MiningPointGauge\MiningPointGaugeUI.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\UI\ItemIcon\ItemIconManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\UI\UIElement\MessageWindow\MessageWindow.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\DirectX\RootBinding\RootBindingManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\engine\DirectX\RootBinding\ConstantBuffer\ConstantBufferManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\Map\Terrain\TerrainDataManager\Generator\TerrainGenerator.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\System\EventBus\EventPayloads.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\Map\Terrain\TerrainDataManager\Loader\TerrainLoader.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\Map\Terrain\TerrainDataManager\Saver\TerrainSaver.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\Map\Terrain\TerrainDataManager\TerrainDataManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\Editor\UIEditor\UIEditor.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\System\ResourceLoader\Data\UI\UIDataManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\System\ResourceLoader\Data\UI\Bank\UIDataBank.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\System\ResourceLoader\Data\UI\Loader\UIDataLoader.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\System\ResourceLoader\Data\UI\Saver\UIDataSaver.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\UI\UIElement\SkillTree\SkillTree.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\System\ResourceLoader\Data\SkillTree\SkillTreeDataManager.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\System\ResourceLoader\Data\SkillTree\Bank\SkillTreeDataBank.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\System\ResourceLoader\Data\SkillTree\Loader\SkillTreeDataLoader.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\System\ResourceLoader\Data\SkillTree\Saver\SkillTreeDataSaver.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\Character\SkillState\SkillState.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\UI\SkillTreeView\SkillTreeView.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\GameObjects\UI\UIScreen\SkillTreeScreen\SkillTreeScreen.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="src\application\Editor\SkillTreeEditor\SkillTreeEditor.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="src\application\definition\definition.h">
+      <Filter>src\application\definition</Filter>
     </ClInclude>
     <ClInclude Include="src\application\definition\SkillTreeData\SkillTreeData.h">
-      <Filter>ヘッダー ファイル</Filter>
+      <Filter>src\application\definition\SkillTreeData</Filter>
     </ClInclude>
-    <ClInclude Include="src\engine\Editor\GPUResourcePreview\GPUResourcePreview.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="src\application\Editor\Editor.h">
+      <Filter>src\application\Editor</Filter>
     </ClInclude>
-    <ClInclude Include="src\application\GameObjects\Map\Terrain\ChunkGpuSlotPool\ChunkGpuSlotPool.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="src\application\Editor\ItemEditor\ItemEditor.h">
+      <Filter>src\application\Editor\ItemEditor</Filter>
     </ClInclude>
-    <ClInclude Include="src\engine\Editor\IEditorPanel\IEditorPanel.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="src\application\Editor\SkillTreeEditor\SkillTreeEditor.h">
+      <Filter>src\application\Editor\SkillTreeEditor</Filter>
     </ClInclude>
-    <ClInclude Include="src\engine\Editor\AssetsEditor\AssetsEditor.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="src\application\Editor\UIEditor\UIEditor.h">
+      <Filter>src\application\Editor\UIEditor</Filter>
     </ClInclude>
-    <ClInclude Include="src\engine\Utilities\Easing\EasingCommon.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="src\application\Facade\App.h">
+      <Filter>src\application\Facade</Filter>
     </ClInclude>
-    <ClInclude Include="src\engine\Utilities\Logger\LogTypes.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="src\application\GameManager\GameManager.h">
+      <Filter>src\application\GameManager</Filter>
     </ClInclude>
-    <ClInclude Include="src\engine\Utilities\Logger\ILogSink.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="src\application\GameManager\Phase\BattlePhase\BattlePhase.h">
+      <Filter>src\application\GameManager\Phase\BattlePhase</Filter>
     </ClInclude>
-    <ClInclude Include="src\engine\Utilities\Logger\LogSinks.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="src\application\GameManager\Phase\GameScenePhase\GameScenePhase.h">
+      <Filter>src\application\GameManager\Phase\GameScenePhase</Filter>
     </ClInclude>
-    <ClInclude Include="src\engine\Editor\LogPanel\LogPanel.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="src\application\GameManager\Phase\IPhase.h">
+      <Filter>src\application\GameManager\Phase</Filter>
     </ClInclude>
-    <ClInclude Include="src\engine\DirectX\DescriptorHeapManager\DescriptorHeap.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="src\application\GameManager\Phase\ShaderToyTestPhase\ShaderToyTestPhase.h">
+      <Filter>src\application\GameManager\Phase\ShaderToyTestPhase</Filter>
     </ClInclude>
-    <ClInclude Include="src\engine\Camera\CameraPose.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="src\application\GameManager\Phase\TestPhase\TestPhase.h">
+      <Filter>src\application\GameManager\Phase\TestPhase</Filter>
     </ClInclude>
-    <ClInclude Include="src\engine\Camera\CameraState\ICameraState.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="src\application\GameManager\Phase\TitlePhase\TitlePhase.h">
+      <Filter>src\application\GameManager\Phase\TitlePhase</Filter>
     </ClInclude>
-    <ClInclude Include="src\engine\Camera\CameraState\OrbitCameraState\OrbitCameraState.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="src\application\GameObjects\Camera\CameraController.h">
+      <Filter>src\application\GameObjects\Camera</Filter>
     </ClInclude>
-    <ClInclude Include="src\engine\Camera\CameraState\FpsCameraState\FpsCameraState.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="src\application\GameObjects\Character\CharacterManager.h">
+      <Filter>src\application\GameObjects\Character</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\Character\HaveItem\HaveItem.h">
+      <Filter>src\application\GameObjects\Character\HaveItem</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\Character\ICharacter.h">
+      <Filter>src\application\GameObjects\Character</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\Character\ItemInventory\ItemInventory.h">
+      <Filter>src\application\GameObjects\Character\ItemInventory</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\Character\MiningPointGauge\MiningPointGauge.h">
+      <Filter>src\application\GameObjects\Character\MiningPointGauge</Filter>
     </ClInclude>
     <ClInclude Include="src\application\GameObjects\Character\MiningState\IMiningState.h">
-      <Filter>ヘッダー ファイル</Filter>
+      <Filter>src\application\GameObjects\Character\MiningState</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\Character\MiningState\RangeMining\RangeMining.h">
+      <Filter>src\application\GameObjects\Character\MiningState\RangeMining</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\Character\MiningState\SwingMining\SwingMining.h">
+      <Filter>src\application\GameObjects\Character\MiningState\SwingMining</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\Character\Player\Player.h">
+      <Filter>src\application\GameObjects\Character\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\Character\SkillState\SkillState.h">
+      <Filter>src\application\GameObjects\Character\SkillState</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\Effect\EffectManager.h">
+      <Filter>src\application\GameObjects\Effect</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\Effect\Particle\GoTargetCurving\GoTargetCurving.h">
+      <Filter>src\application\GameObjects\Effect\Particle\GoTargetCurving</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\Effect\Particle\IParticle.h">
+      <Filter>src\application\GameObjects\Effect\Particle</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\Effect\Particle\ParticleManager.h">
+      <Filter>src\application\GameObjects\Effect\Particle</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\Effect\Trail\ITrail.h">
+      <Filter>src\application\GameObjects\Effect\Trail</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\Effect\Trail\TrailManager.h">
+      <Filter>src\application\GameObjects\Effect\Trail</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\Map\MapManager.h">
+      <Filter>src\application\GameObjects\Map</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\Map\SkyBox\SkyBox.h">
+      <Filter>src\application\GameObjects\Map\SkyBox</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\Map\Terrain\Chunk\Chunk.h">
+      <Filter>src\application\GameObjects\Map\Terrain\Chunk</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\Map\Terrain\ChunkGpuSlotPool\ChunkGpuSlotPool.h">
+      <Filter>src\application\GameObjects\Map\Terrain\ChunkGpuSlotPool</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\Map\Terrain\FaceDataPagePool\FaceDataPagePool.h">
+      <Filter>src\application\GameObjects\Map\Terrain\FaceDataPagePool</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\Map\Terrain\Terrain.h">
+      <Filter>src\application\GameObjects\Map\Terrain</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\Map\Terrain\TerrainDataManager\Generator\TerrainGenerator.h">
+      <Filter>src\application\GameObjects\Map\Terrain\TerrainDataManager\Generator</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\Map\Terrain\TerrainDataManager\Loader\TerrainLoader.h">
+      <Filter>src\application\GameObjects\Map\Terrain\TerrainDataManager\Loader</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\Map\Terrain\TerrainDataManager\Saver\TerrainSaver.h">
+      <Filter>src\application\GameObjects\Map\Terrain\TerrainDataManager\Saver</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\Map\Terrain\TerrainDataManager\TerrainDataManager.h">
+      <Filter>src\application\GameObjects\Map\Terrain\TerrainDataManager</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\ScreenDrawer\ScreenDrawer.h">
+      <Filter>src\application\GameObjects\ScreenDrawer</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\UI\ItemIcon\ItemIconManager.h">
+      <Filter>src\application\GameObjects\UI\ItemIcon</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\UI\SkillTreeView\SkillTreeView.h">
+      <Filter>src\application\GameObjects\UI\SkillTreeView</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\UI\UIData.h">
+      <Filter>src\application\GameObjects\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\UI\UIElement\Craft\Craft.h">
+      <Filter>src\application\GameObjects\UI\UIElement\Craft</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\UI\UIElement\Hotbar\Hotbar.h">
+      <Filter>src\application\GameObjects\UI\UIElement\Hotbar</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\UI\UIElement\Inventory\Inventory.h">
+      <Filter>src\application\GameObjects\UI\UIElement\Inventory</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\UI\UIElement\IUIElement.h">
+      <Filter>src\application\GameObjects\UI\UIElement</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\UI\UIElement\MessageWindow\MessageWindow.h">
+      <Filter>src\application\GameObjects\UI\UIElement\MessageWindow</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\UI\UIElement\MiningMode\MiningMode.h">
+      <Filter>src\application\GameObjects\UI\UIElement\MiningMode</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\UI\UIElement\MiningPointGauge\MiningPointGaugeUI.h">
+      <Filter>src\application\GameObjects\UI\UIElement\MiningPointGauge</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\UI\UIElement\Pause\Pause.h">
+      <Filter>src\application\GameObjects\UI\UIElement\Pause</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\UI\UIElement\SkillTree\SkillTree.h">
+      <Filter>src\application\GameObjects\UI\UIElement\SkillTree</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\UI\UIManager.h">
+      <Filter>src\application\GameObjects\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\UI\UIScreen\CraftScreen\CraftScreen.h">
+      <Filter>src\application\GameObjects\UI\UIScreen\CraftScreen</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\UI\UIScreen\EmptyScreen\EmptyScreen.h">
+      <Filter>src\application\GameObjects\UI\UIScreen\EmptyScreen</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\UI\UIScreen\InventoryScreen\InventoryScreen.h">
+      <Filter>src\application\GameObjects\UI\UIScreen\InventoryScreen</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\UI\UIScreen\IUIScreen.h">
+      <Filter>src\application\GameObjects\UI\UIScreen</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\UI\UIScreen\MiningModeScreen\MiningModeScreen.h">
+      <Filter>src\application\GameObjects\UI\UIScreen\MiningModeScreen</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\UI\UIScreen\PauseScreen\PauseScreen.h">
+      <Filter>src\application\GameObjects\UI\UIScreen\PauseScreen</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\UI\UIScreen\PlayingScreen\PlayingScreen.h">
+      <Filter>src\application\GameObjects\UI\UIScreen\PlayingScreen</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\UI\UIScreen\SkillTreeScreen\SkillTreeScreen.h">
+      <Filter>src\application\GameObjects\UI\UIScreen\SkillTreeScreen</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\System\EventBus\EventBus.h">
+      <Filter>src\application\System\EventBus</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\System\EventBus\EventPayloads.h">
+      <Filter>src\application\System\EventBus</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\System\ResourceLoader\Data\DataManager.h">
+      <Filter>src\application\System\ResourceLoader\Data</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\System\ResourceLoader\Data\Item\Bank\ItemDataBank.h">
+      <Filter>src\application\System\ResourceLoader\Data\Item\Bank</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\System\ResourceLoader\Data\Item\ItemDataManager.h">
+      <Filter>src\application\System\ResourceLoader\Data\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\System\ResourceLoader\Data\Item\Loader\ItemDataLoader.h">
+      <Filter>src\application\System\ResourceLoader\Data\Item\Loader</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\System\ResourceLoader\Data\Item\Saver\ItemDataSaver.h">
+      <Filter>src\application\System\ResourceLoader\Data\Item\Saver</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\System\ResourceLoader\Data\SkillTree\Bank\SkillTreeDataBank.h">
+      <Filter>src\application\System\ResourceLoader\Data\SkillTree\Bank</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\System\ResourceLoader\Data\SkillTree\Loader\SkillTreeDataLoader.h">
+      <Filter>src\application\System\ResourceLoader\Data\SkillTree\Loader</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\System\ResourceLoader\Data\SkillTree\Saver\SkillTreeDataSaver.h">
+      <Filter>src\application\System\ResourceLoader\Data\SkillTree\Saver</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\System\ResourceLoader\Data\SkillTree\SkillTreeDataManager.h">
+      <Filter>src\application\System\ResourceLoader\Data\SkillTree</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\System\ResourceLoader\Data\UI\Bank\UIDataBank.h">
+      <Filter>src\application\System\ResourceLoader\Data\UI\Bank</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\System\ResourceLoader\Data\UI\Loader\UIDataLoader.h">
+      <Filter>src\application\System\ResourceLoader\Data\UI\Loader</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\System\ResourceLoader\Data\UI\Saver\UIDataSaver.h">
+      <Filter>src\application\System\ResourceLoader\Data\UI\Saver</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\System\ResourceLoader\Data\UI\UIDataManager.h">
+      <Filter>src\application\System\ResourceLoader\Data\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\Test\TestLine\LineDrawer.h">
+      <Filter>src\application\Test\TestLine</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\Test\TestParticle\Particle.h">
+      <Filter>src\application\Test\TestParticle</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\Test\TestParticle\TestParticle.h">
+      <Filter>src\application\Test\TestParticle</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\AssetManager\Animation\AnimationBank\AnimationBank.h">
+      <Filter>src\engine\AssetManager\Animation\AnimationBank</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\AssetManager\Animation\AnimationComputer\AnimationComputer.h">
+      <Filter>src\engine\AssetManager\Animation\AnimationComputer</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\AssetManager\Animation\AnimationLoader\AnimationLoader.h">
+      <Filter>src\engine\AssetManager\Animation\AnimationLoader</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\AssetManager\Animation\AnimationManager.h">
+      <Filter>src\engine\AssetManager\Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\AssetManager\AssetManager.h">
+      <Filter>src\engine\AssetManager</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\AssetManager\Audio\AudioBank\AudioBank.h">
+      <Filter>src\engine\AssetManager\Audio\AudioBank</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\AssetManager\Audio\AudioLoader\AudioLoader.h">
+      <Filter>src\engine\AssetManager\Audio\AudioLoader</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\AssetManager\Audio\AudioManager.h">
+      <Filter>src\engine\AssetManager\Audio</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\AssetManager\Audio\AudioPlayer\AudioPlayer.h">
+      <Filter>src\engine\AssetManager\Audio\AudioPlayer</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\AssetManager\Font\FontBank\FontBank.h">
+      <Filter>src\engine\AssetManager\Font\FontBank</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\AssetManager\Font\FontManager.h">
+      <Filter>src\engine\AssetManager\Font</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\AssetManager\Model\ModelBank\ModelBank.h">
+      <Filter>src\engine\AssetManager\Model\ModelBank</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\AssetManager\Model\ModelCreator\ModelCreator.h">
+      <Filter>src\engine\AssetManager\Model\ModelCreator</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\AssetManager\Model\ModelHelper\ModelHelper.h">
+      <Filter>src\engine\AssetManager\Model\ModelHelper</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\AssetManager\Model\ModelLoader\ModelLoader.h">
+      <Filter>src\engine\AssetManager\Model\ModelLoader</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\AssetManager\Model\ModelManager.h">
+      <Filter>src\engine\AssetManager\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\AssetManager\Texture\TextureBank\TextureBank.h">
+      <Filter>src\engine\AssetManager\Texture\TextureBank</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\AssetManager\Texture\TextureLoader\TextureLoader.h">
+      <Filter>src\engine\AssetManager\Texture\TextureLoader</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\AssetManager\Texture\TextureManager.h">
+      <Filter>src\engine\AssetManager\Texture</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Camera\Camera.h">
+      <Filter>src\engine\Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Camera\CameraManager.h">
+      <Filter>src\engine\Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Camera\CameraPose.h">
+      <Filter>src\engine\Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Camera\CameraState\FpsCameraState\FpsCameraState.h">
+      <Filter>src\engine\Camera\CameraState\FpsCameraState</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Camera\CameraState\ICameraState.h">
+      <Filter>src\engine\Camera\CameraState</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Camera\CameraState\OrbitCameraState\OrbitCameraState.h">
+      <Filter>src\engine\Camera\CameraState\OrbitCameraState</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\ComputeSystem\ComputeObject\ComputeObject.h">
+      <Filter>src\engine\ComputeSystem\ComputeObject</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\ComputeSystem\ComputeSystem.h">
+      <Filter>src\engine\ComputeSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\DirectX\CommandContextManager\CommandContextManager.h">
+      <Filter>src\engine\DirectX\CommandContextManager</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\DirectX\DescriptorHeapManager\DescriptorHeap.h">
+      <Filter>src\engine\DirectX\DescriptorHeapManager</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\DirectX\DescriptorHeapManager\DescriptorHeapManager.h">
+      <Filter>src\engine\DirectX\DescriptorHeapManager</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\DirectX\DescriptorHeapManager\DSV\DSVManager.h">
+      <Filter>src\engine\DirectX\DescriptorHeapManager\DSV</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\DirectX\DescriptorHeapManager\RTV\RTVManager.h">
+      <Filter>src\engine\DirectX\DescriptorHeapManager\RTV</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\DirectX\DescriptorHeapManager\SRV_UAV\SRV_UAVManager.h">
+      <Filter>src\engine\DirectX\DescriptorHeapManager\SRV_UAV</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\DirectX\DeviceManager\DeviceManager.h">
+      <Filter>src\engine\DirectX\DeviceManager</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\DirectX\DirectXManager.h">
+      <Filter>src\engine\DirectX</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\DirectX\FrameProfiler\FrameProfiler.h">
+      <Filter>src\engine\DirectX\FrameProfiler</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\DirectX\Pipeline\PipelineStateManager\PipelineStateManager.h">
+      <Filter>src\engine\DirectX\Pipeline\PipelineStateManager</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\DirectX\Pipeline\RenderPipelineTypes.h">
+      <Filter>src\engine\DirectX\Pipeline</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\DirectX\Pipeline\ShaderReflectionHelper\ShaderReflectionHelper.h">
+      <Filter>src\engine\DirectX\Pipeline\ShaderReflectionHelper</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\DirectX\RenderTarget\RenderTargetStruct.h">
+      <Filter>src\engine\DirectX\RenderTarget</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\DirectX\RenderTarget\RenderTextureManager\RenderTextureManager.h">
+      <Filter>src\engine\DirectX\RenderTarget\RenderTextureManager</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\DirectX\RenderTarget\SwapChainManager\SwapChainManager.h">
+      <Filter>src\engine\DirectX\RenderTarget\SwapChainManager</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\DirectX\ResourceUtilities\ResourceUtilities.h">
+      <Filter>src\engine\DirectX\ResourceUtilities</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\DirectX\RootBinding\ConstantBuffer\ConstantBufferManager.h">
+      <Filter>src\engine\DirectX\RootBinding\ConstantBuffer</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\DirectX\RootBinding\ConstantBuffer\FrameCbAllocator.h">
+      <Filter>src\engine\DirectX\RootBinding\ConstantBuffer</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\DirectX\RootBinding\RootBindingManager.h">
+      <Filter>src\engine\DirectX\RootBinding</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\DirectX\RootBinding\StructuredBuffer\StructuredBufferManager.h">
+      <Filter>src\engine\DirectX\RootBinding\StructuredBuffer</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\DirectX\SynchronizationManager\SynchronizationManager.h">
+      <Filter>src\engine\DirectX\SynchronizationManager</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\DrawSystem\DrawSystem.h">
+      <Filter>src\engine\DrawSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\DrawSystem\RenderObject\RenderObject.h">
+      <Filter>src\engine\DrawSystem\RenderObject</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Editor\AssetsEditor\AssetsEditor.h">
+      <Filter>src\engine\Editor\AssetsEditor</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Editor\AssetsEditor\AudioPreview\AudioPreview.h">
+      <Filter>src\engine\Editor\AssetsEditor\AudioPreview</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Editor\AssetsEditor\ModelPreview\ModelPreview.h">
+      <Filter>src\engine\Editor\AssetsEditor\ModelPreview</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Editor\AssetsEditor\RenderTexturePreview\RenderTexturePreview.h">
+      <Filter>src\engine\Editor\AssetsEditor\RenderTexturePreview</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Editor\AssetsEditor\TexturePreview\TexturePreview.h">
+      <Filter>src\engine\Editor\AssetsEditor\TexturePreview</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Editor\EngineEditor.h">
+      <Filter>src\engine\Editor</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Editor\GPUResourcePreview\GPUResourcePreview.h">
+      <Filter>src\engine\Editor\GPUResourcePreview</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Editor\IEditorPanel\IEditorPanel.h">
+      <Filter>src\engine\Editor\IEditorPanel</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Editor\LogPanel\LogPanel.h">
+      <Filter>src\engine\Editor\LogPanel</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Editor\TimeEditor\TimeEditor.h">
+      <Filter>src\engine\Editor\TimeEditor</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Engine.h">
+      <Filter>src\engine</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\EngineDefinition\EngineConstexprs.h">
+      <Filter>src\engine\EngineDefinition</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\EngineDefinition\EngineDefinition.h">
+      <Filter>src\engine\EngineDefinition</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Facade\Game.h">
+      <Filter>src\engine\Facade</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\ImGuiManager\ImGuiExtensions.h">
+      <Filter>src\engine\ImGuiManager</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\ImGuiManager\ImGuiManager.h">
+      <Filter>src\engine\ImGuiManager</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\IO\IOManager.h">
+      <Filter>src\engine\IO</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\IO\Keyboard\KeyboardController.h">
+      <Filter>src\engine\IO\Keyboard</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\IO\Mouse\MouseController.h">
+      <Filter>src\engine\IO\Mouse</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\IO\Pad\PadController.h">
+      <Filter>src\engine\IO\Pad</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\TimeManager\FixFPS\FixFPS.h">
+      <Filter>src\engine\TimeManager\FixFPS</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\TimeManager\TimeManager.h">
+      <Filter>src\engine\TimeManager</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\TimeManager\TimeScaler\TimeScaler.h">
+      <Filter>src\engine\TimeManager\TimeScaler</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Utilities\Converter\AngleConverter\AngleConverter.h">
+      <Filter>src\engine\Utilities\Converter\AngleConverter</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Utilities\Converter\ColorConverter\ColorConverter.h">
+      <Filter>src\engine\Utilities\Converter\ColorConverter</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Utilities\Converter\CoordinateConverter\CoordinateConverter.h">
+      <Filter>src\engine\Utilities\Converter\CoordinateConverter</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Utilities\Converter\StringConverter\StringConverter.h">
+      <Filter>src\engine\Utilities\Converter\StringConverter</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Utilities\Easing\Easing.h">
+      <Filter>src\engine\Utilities\Easing</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Utilities\Easing\EasingCommon.h">
+      <Filter>src\engine\Utilities\Easing</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Utilities\FileDialog\FileDialog.h">
+      <Filter>src\engine\Utilities\FileDialog</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Utilities\functions.h">
+      <Filter>src\engine\Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Utilities\Json\JsonManager.h">
+      <Filter>src\engine\Utilities\Json</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Utilities\Logger\ILogSink.h">
+      <Filter>src\engine\Utilities\Logger</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Utilities\Logger\Logger.h">
+      <Filter>src\engine\Utilities\Logger</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Utilities\Logger\LogSinks.h">
+      <Filter>src\engine\Utilities\Logger</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Utilities\Logger\LogTypes.h">
+      <Filter>src\engine\Utilities\Logger</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Utilities\PerlinNoise.h">
+      <Filter>src\engine\Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Utilities\Random\Random.h">
+      <Filter>src\engine\Utilities\Random</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\Window\WindowManager.h">
+      <Filter>src\engine\Window</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <None Include="resources\shaders\Block\versionInfo.md" />
+    <None Include="assets\shaders\Block\1.0.0\BlockMap.hlsli">
+      <Filter>assets\shaders\Block\1.0.0</Filter>
+    </None>
+    <None Include="assets\shaders\Block\1.0.0\BlockMap.PS.hlsl">
+      <Filter>assets\shaders\Block\1.0.0</Filter>
+    </None>
+    <None Include="assets\shaders\Block\1.0.0\BlockMap.VS.hlsl">
+      <Filter>assets\shaders\Block\1.0.0</Filter>
+    </None>
+    <None Include="assets\shaders\Block\1.1.0\Block.PS.hlsl">
+      <Filter>assets\shaders\Block\1.1.0</Filter>
+    </None>
+    <None Include="assets\shaders\Block\1.1.0\Block.VS.hlsl">
+      <Filter>assets\shaders\Block\1.1.0</Filter>
+    </None>
+    <None Include="assets\shaders\Block\2.0.0\Block.MS.hlsl">
+      <Filter>assets\shaders\Block\2.0.0</Filter>
+    </None>
+    <None Include="assets\shaders\Block\2.0.0\Block.PS.hlsl">
+      <Filter>assets\shaders\Block\2.0.0</Filter>
+    </None>
+    <None Include="assets\shaders\Block\2.1.0\Block.MS.hlsl">
+      <Filter>assets\shaders\Block\2.1.0</Filter>
+    </None>
+    <None Include="assets\shaders\Block\2.2.0\Block.MS.hlsl">
+      <Filter>assets\shaders\Block\2.2.0</Filter>
+    </None>
+    <None Include="assets\shaders\Block\3.0.0\Block.CreateMesh.CS.hlsl">
+      <Filter>assets\shaders\Block\3.0.0</Filter>
+    </None>
+    <None Include="assets\shaders\Block\3.0.0\Block.hlsli">
+      <Filter>assets\shaders\Block\3.0.0</Filter>
+    </None>
+    <None Include="assets\shaders\Block\3.0.0\Block.MS.hlsl">
+      <Filter>assets\shaders\Block\3.0.0</Filter>
+    </None>
+    <None Include="assets\shaders\Block\4.0.0\Block.AS.hlsl">
+      <Filter>assets\shaders\Block\4.0.0</Filter>
+    </None>
+    <None Include="assets\shaders\Block\4.0.0\Block.MS.hlsl">
+      <Filter>assets\shaders\Block\4.0.0</Filter>
+    </None>
+    <None Include="assets\shaders\Block\4.1.0\Block.AS.hlsl">
+      <Filter>assets\shaders\Block\4.1.0</Filter>
+    </None>
+    <None Include="assets\shaders\Block\4.2.0\Block.MS.hlsl">
+      <Filter>assets\shaders\Block\4.2.0</Filter>
+    </None>
+    <None Include="assets\shaders\Block\4.2.0\Block.PS.hlsl">
+      <Filter>assets\shaders\Block\4.2.0</Filter>
+    </None>
+    <None Include="assets\shaders\Block\4.3.0\Block.AS.hlsl">
+      <Filter>assets\shaders\Block\4.3.0</Filter>
+    </None>
+    <None Include="assets\shaders\Block\4.3.0\Block.CreateMesh.CS.hlsl">
+      <Filter>assets\shaders\Block\4.3.0</Filter>
+    </None>
+    <None Include="assets\shaders\Block\4.3.0\Block.MS.hlsl">
+      <Filter>assets\shaders\Block\4.3.0</Filter>
+    </None>
+    <None Include="assets\shaders\Block\4.3.0\Block.PS.hlsl">
+      <Filter>assets\shaders\Block\4.3.0</Filter>
+    </None>
+    <None Include="assets\shaders\Block\4.4.0\Block.CreateMesh.Count.CS.hlsl">
+      <Filter>assets\shaders\Block\4.4.0</Filter>
+    </None>
+    <None Include="assets\shaders\Block\4.4.0\Block.CreateMesh.Write.CS.hlsl">
+      <Filter>assets\shaders\Block\4.4.0</Filter>
+    </None>
+    <None Include="assets\shaders\Block\4.4.1\Block.AS.hlsl">
+      <Filter>assets\shaders\Block\4.4.1</Filter>
+    </None>
+    <None Include="assets\shaders\Block\4.4.1\Block.MS.hlsl">
+      <Filter>assets\shaders\Block\4.4.1</Filter>
+    </None>
+    <None Include="assets\shaders\Block\4.4.1\BlockChunkInfo.hlsli">
+      <Filter>assets\shaders\Block\4.4.1</Filter>
+    </None>
+    <None Include="assets\shaders\Block\versionInfo.md">
+      <Filter>assets\shaders\Block</Filter>
+    </None>
+    <None Include="assets\shaders\EnvironmentMap\EnvironmentMap.PS.hlsl">
+      <Filter>assets\shaders\EnvironmentMap</Filter>
+    </None>
+    <None Include="assets\shaders\EnvironmentMap\EnvironmentMap.VS.hlsl">
+      <Filter>assets\shaders\EnvironmentMap</Filter>
+    </None>
+    <None Include="assets\shaders\FullScreen\BoxFilter.PS.hlsl">
+      <Filter>assets\shaders\FullScreen</Filter>
+    </None>
+    <None Include="assets\shaders\FullScreen\CopyImage.PS.hlsl">
+      <Filter>assets\shaders\FullScreen</Filter>
+    </None>
+    <None Include="assets\shaders\FullScreen\DepthBasedOutline.PS.hlsl">
+      <Filter>assets\shaders\FullScreen</Filter>
+    </None>
+    <None Include="assets\shaders\FullScreen\Dissolve.PS.hlsl">
+      <Filter>assets\shaders\FullScreen</Filter>
+    </None>
+    <None Include="assets\shaders\FullScreen\DistanceFog.PS.hlsl">
+      <Filter>assets\shaders\FullScreen</Filter>
+    </None>
+    <None Include="assets\shaders\FullScreen\FullScreen.VS.hlsl">
+      <Filter>assets\shaders\FullScreen</Filter>
+    </None>
+    <None Include="assets\shaders\FullScreen\FullScreenQuad.VS.hlsl">
+      <Filter>assets\shaders\FullScreen</Filter>
+    </None>
+    <None Include="assets\shaders\FullScreen\GaussianFilter.PS.hlsl">
+      <Filter>assets\shaders\FullScreen</Filter>
+    </None>
+    <None Include="assets\shaders\FullScreen\GaussianFilterFirst.PS.hlsl">
+      <Filter>assets\shaders\FullScreen</Filter>
+    </None>
+    <None Include="assets\shaders\FullScreen\GaussianFilterSecond.PS.hlsl">
+      <Filter>assets\shaders\FullScreen</Filter>
+    </None>
+    <None Include="assets\shaders\FullScreen\GrayScale.PS.hlsl">
+      <Filter>assets\shaders\FullScreen</Filter>
+    </None>
+    <None Include="assets\shaders\FullScreen\LuminanceBasedOutline.PS.hlsl">
+      <Filter>assets\shaders\FullScreen</Filter>
+    </None>
+    <None Include="assets\shaders\FullScreen\RadialBlur.PS.hlsl">
+      <Filter>assets\shaders\FullScreen</Filter>
+    </None>
+    <None Include="assets\shaders\FullScreen\RandomNoise.PS.hlsl">
+      <Filter>assets\shaders\FullScreen</Filter>
+    </None>
+    <None Include="assets\shaders\FullScreen\Vignette.PS.hlsl">
+      <Filter>assets\shaders\FullScreen</Filter>
+    </None>
+    <None Include="assets\shaders\Line\Line.MS.hlsl">
+      <Filter>assets\shaders\Line</Filter>
+    </None>
+    <None Include="assets\shaders\Line\Line.PS.hlsl">
+      <Filter>assets\shaders\Line</Filter>
+    </None>
+    <None Include="assets\shaders\Line\Line.VS.hlsl">
+      <Filter>assets\shaders\Line</Filter>
+    </None>
+    <None Include="assets\shaders\MSTest\MSTest.MS.hlsl">
+      <Filter>assets\shaders\MSTest</Filter>
+    </None>
+    <None Include="assets\shaders\Object3d.hlsli">
+      <Filter>assets\shaders</Filter>
+    </None>
+    <None Include="assets\shaders\Object3d.PS.hlsl">
+      <Filter>assets\shaders</Filter>
+    </None>
+    <None Include="assets\shaders\Object3d.VS.hlsl">
+      <Filter>assets\shaders</Filter>
+    </None>
+    <None Include="assets\shaders\Particle\EmitParticle.CS.hlsl">
+      <Filter>assets\shaders\Particle</Filter>
+    </None>
+    <None Include="assets\shaders\Particle\GoTargetCurving\GoTargetCurving.PS.hlsl">
+      <Filter>assets\shaders\Particle\GoTargetCurving</Filter>
+    </None>
+    <None Include="assets\shaders\Particle\GoTargetCurving\GoTargetCurving.VS.hlsl">
+      <Filter>assets\shaders\Particle\GoTargetCurving</Filter>
+    </None>
+    <None Include="assets\shaders\Particle\InitializeParticle.CS.hlsl">
+      <Filter>assets\shaders\Particle</Filter>
+    </None>
+    <None Include="assets\shaders\Particle\Particle.PS.hlsl">
+      <Filter>assets\shaders\Particle</Filter>
+    </None>
+    <None Include="assets\shaders\Particle\Particle.VS.hlsl">
+      <Filter>assets\shaders\Particle</Filter>
+    </None>
+    <None Include="assets\shaders\Particle\UpdateParticle.CS.hlsl">
+      <Filter>assets\shaders\Particle</Filter>
+    </None>
+    <None Include="assets\shaders\PunctualLight\PunctualLight.PS.hlsl">
+      <Filter>assets\shaders\PunctualLight</Filter>
+    </None>
+    <None Include="assets\shaders\PunctualLight\PunctualLight.VS.hlsl">
+      <Filter>assets\shaders\PunctualLight</Filter>
+    </None>
+    <None Include="assets\shaders\SimpleModel\SimpleModel.MS.hlsl">
+      <Filter>assets\shaders\SimpleModel</Filter>
+    </None>
+    <None Include="assets\shaders\SimpleModel\SimpleModel.PS.hlsl">
+      <Filter>assets\shaders\SimpleModel</Filter>
+    </None>
+    <None Include="assets\shaders\SimpleModel\SimpleModel.VS.hlsl">
+      <Filter>assets\shaders\SimpleModel</Filter>
+    </None>
+    <None Include="assets\shaders\SimpleModel\SimpleModelNonIASet.VS.hlsl">
+      <Filter>assets\shaders\SimpleModel</Filter>
+    </None>
+    <None Include="assets\shaders\SimpleModel\SimpleModelNonTexture.PS.hlsl">
+      <Filter>assets\shaders\SimpleModel</Filter>
+    </None>
+    <None Include="assets\shaders\SimpleModel\SimpleModels.PS.hlsl">
+      <Filter>assets\shaders\SimpleModel</Filter>
+    </None>
+    <None Include="assets\shaders\SimpleModel\SimpleModels.VS.hlsl">
+      <Filter>assets\shaders\SimpleModel</Filter>
+    </None>
+    <None Include="assets\shaders\Skinning\Skinning.CS.hlsl">
+      <Filter>assets\shaders\Skinning</Filter>
+    </None>
+    <None Include="assets\shaders\Skinning\Skinning.VS.hlsl">
+      <Filter>assets\shaders\Skinning</Filter>
+    </None>
+    <None Include="assets\shaders\SkyBox\SkyBox.PS.hlsl">
+      <Filter>assets\shaders\SkyBox</Filter>
+    </None>
+    <None Include="assets\shaders\SkyBox\SkyBox.VS.hlsl">
+      <Filter>assets\shaders\SkyBox</Filter>
+    </None>
+    <None Include="assets\shaders\Text\Text.PS.hlsl">
+      <Filter>assets\shaders\Text</Filter>
+    </None>
+    <None Include="assets\shaders\Text\Text.VS.hlsl">
+      <Filter>assets\shaders\Text</Filter>
+    </None>
+    <None Include="assets\shaders\UI\ItemIcon.PS.hlsl">
+      <Filter>assets\shaders\UI</Filter>
+    </None>
+    <None Include="assets\shaders\UI\MiningPointGauge.PS.hlsl">
+      <Filter>assets\shaders\UI</Filter>
+    </None>
+    <None Include="assets\shaders\Utilities\Utilities.hlsli">
+      <Filter>assets\shaders\Utilities</Filter>
+    </None>
+    <None Include="assets\shaders\WaterSurface\WaterSurface.hlsli">
+      <Filter>assets\shaders\WaterSurface</Filter>
+    </None>
+    <None Include="assets\shaders\WaterSurface\WaterSurface.PS.hlsl">
+      <Filter>assets\shaders\WaterSurface</Filter>
+    </None>
+    <None Include="assets\shaders\WaterSurface\WaterSurface.VS.hlsl">
+      <Filter>assets\shaders\WaterSurface</Filter>
+    </None>
   </ItemGroup>
 </Project>

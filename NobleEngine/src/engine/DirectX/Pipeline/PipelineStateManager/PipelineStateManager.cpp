@@ -273,18 +273,22 @@ namespace
     }
 }
 
+
+
+
+
 PipelineStateManager::PipelineStateManager(ID3D12Device2* device)
 	: device_(device)
 {
-    Logger::Log("コンストラクタ実行開始 : PipelineStateManager");
+    Logger::Info("コンストラクタ実行開始 : PipelineStateManager");
 
     InitializeDxc();
 
-    Logger::Log("成功");
+    Logger::Info("成功");
 }
 PipelineStateManager::~PipelineStateManager()
 {
-    Logger::Log("デストラクタ実行成功 : PipelineStateManager");
+    Logger::Info("デストラクタ実行成功 : PipelineStateManager");
 }
 void PipelineStateManager::InitializeDxc()
 {
@@ -313,7 +317,7 @@ ID3D12RootSignature* PipelineStateManager::GetRootSignature(const std::vector<Ro
 	// ルートシグネチャ生成
     auto rs = CreateRootSignature(params);
 	assert(rs);
-	Logger::Log("成功: キー %zu", key);
+	Logger::Info("成功: キー %zu", key);
 
     // キャッシュに保存してから返す
     return rootSignatureCache_.emplace(key, std::move(rs)).first->second.Get();
@@ -334,7 +338,7 @@ ID3D12PipelineState* PipelineStateManager::GetGraphicsPipelineState(const Graphi
     // パイプラインステート生成
     auto pso = CreateGraphicsPipelineState(psoConfig, layout);
     assert(pso);
-    Logger::Log("成功: キー %zu", psoKey);
+    Logger::Info("成功: キー %zu", psoKey);
 
     // キャッシュに保存してから返す
     return graphicsPsoCache_.emplace(psoKey, std::move(pso)).first->second.Get();
@@ -354,7 +358,7 @@ ID3D12PipelineState* PipelineStateManager::GetComputePipelineState(const Compute
     // パイプラインステート生成
     auto pso = CreateComputePipelineState(psoConfig, layout);
     assert(pso);
-    Logger::Log("成功: キー %zu", psoKey);
+    Logger::Info("成功: キー %zu", psoKey);
 
     // キャッシュに保存してから返す
     return computePsoCache_.emplace(psoKey, std::move(pso)).first->second.Get();
@@ -456,7 +460,7 @@ const RootLayout* PipelineStateManager::GetComputeRootLayout(const ComputePSOCon
 // ルートシグネチャ生成
 Microsoft::WRL::ComPtr<ID3D12RootSignature> PipelineStateManager::CreateRootSignature(const std::vector<RootParam>& params)
 {
-    Logger::Log("ルートシグネチャ生成開始");
+    Logger::Info("ルートシグネチャ生成開始");
 
     size_t srvCount = 0;
     size_t cbvCount = 0;
@@ -591,7 +595,6 @@ Microsoft::WRL::ComPtr<ID3D12RootSignature> PipelineStateManager::CreateRootSign
     {
         if (errorBlob)
         {
-            //Logger::Log(reinterpret_cast<char*>(errorBlob->GetBufferPointer()));
             Logger::Error("%s", static_cast<const char*>(errorBlob->GetBufferPointer()));
         }
         assert(false);
@@ -611,8 +614,8 @@ Microsoft::WRL::ComPtr<ID3D12PipelineState> PipelineStateManager::CreateGraphics
     bool isMeshShader = false;
     if (cfg.ms != "unknown") isMeshShader = true;
 
-    if (isMeshShader) Logger::Log("パイプラインステート生成開始: MS=%s, PS=%s", cfg.ms.c_str(), cfg.ps.c_str());
-    else Logger::Log("パイプラインステート生成開始: VS = %s, PS=%s", cfg.vs.c_str(), cfg.ps.c_str());
+    if (isMeshShader) Logger::Info("パイプラインステート生成開始: MS=%s, PS=%s", cfg.ms.c_str(), cfg.ps.c_str());
+    else Logger::Info("パイプラインステート生成開始: VS = %s, PS=%s", cfg.vs.c_str(), cfg.ps.c_str());
 
     HRESULT hr = S_OK;
     CD3DX12PipelineStateStream stream{};
@@ -682,7 +685,7 @@ Microsoft::WRL::ComPtr<ID3D12PipelineState> PipelineStateManager::CreateGraphics
 }
 Microsoft::WRL::ComPtr<ID3D12PipelineState> PipelineStateManager::CreateComputePipelineState(const ComputePSOConfig& cfg, const RootLayout& layout)
 {
-    Logger::Log("パイプラインステート生成開始: CS=%s", cfg.cs.c_str());
+    Logger::Info("パイプラインステート生成開始: CS=%s", cfg.cs.c_str());
 
     std::wstring csPath = StringConverter::Convert(cfg.cs);
     auto csBlob = GetShaderBlob(csPath.c_str(), ShaderType::ComputeShader);
@@ -706,7 +709,7 @@ Microsoft::WRL::ComPtr<IDxcBlob> PipelineStateManager::CompileShader(const std::
     //// 1 hlslファイルを読む
     ///////////////////////////////////////
     /// これからシェーダーをコンパイルする旨をログに出す
-    Logger::Log("シェーダーコンパイル開始 パス:%s", StringConverter::Convert(filePath).c_str());
+    Logger::Info("シェーダーコンパイル開始 パス:%s", StringConverter::Convert(filePath).c_str());
 
     // hlslファイルを読む
     Microsoft::WRL::ComPtr<IDxcBlobEncoding> shaderSource;
@@ -715,7 +718,7 @@ Microsoft::WRL::ComPtr<IDxcBlob> PipelineStateManager::CompileShader(const std::
     // 読めなかったら停止する
     if (FAILED(hr))
     {
-		Logger::Log("ファイルが見つかりませんでした:%s", StringConverter::Convert(filePath).c_str());
+		Logger::Error("ファイルが見つかりませんでした:%s", StringConverter::Convert(filePath).c_str());
         assert(false);
         return nullptr;
 	}

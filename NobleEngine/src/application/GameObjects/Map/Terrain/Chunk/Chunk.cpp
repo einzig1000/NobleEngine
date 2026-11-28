@@ -91,19 +91,17 @@ Chunk::Chunk(const TerrainGenerator& generator, const Vector3int& chunkIndex, Fa
 	// チャンク情報保存
 	chunkIndex_ = chunkIndex;
 
-	chunkInfo_.chunkWorldBlockIndex = Vector3int{
+	chunkInfo_.chunkOriginBlockWorldIndex = Vector3int{
 		chunkIndex.x * Constexprs::kChunkBlockCountX,
 		chunkIndex.y * Constexprs::kChunkBlockCountY,
 		chunkIndex.z * Constexprs::kChunkBlockCountZ };
 
 	// カリング用のAABB
-	const Vector3int chunkBlockMax = chunkInfo_.chunkWorldBlockIndex + Vector3int{
+	const Vector3int chunkBlockMax = chunkInfo_.chunkOriginBlockWorldIndex + Vector3int{
 		Constexprs::kChunkBlockCountX,
 		Constexprs::kChunkBlockCountY,
 		Constexprs::kChunkBlockCountZ };
-	chunkAABB_ = AABB(BlockToWorld(chunkInfo_.chunkWorldBlockIndex), BlockToWorld(chunkBlockMax));
-
-	// blockIds_初期化
+	chunkAABB_ = AABB(BlockToWorld(chunkInfo_.chunkOriginBlockWorldIndex), BlockToWorld(chunkBlockMax));
 
 	// blockIds_初期化
 	std::fill(std::begin(blockIds_), std::end(blockIds_), static_cast<uint32_t>(BlockID::Stone));
