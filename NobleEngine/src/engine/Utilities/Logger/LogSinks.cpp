@@ -45,7 +45,7 @@ namespace Logger
         const std::string_view levelName = magic_enum::enum_name(entry.level);
         if (entry.level >= LogLevel::Warning)
         {
-            OutputUtf8ToDebugger(std::format("{}({}): [{}] {}\n", entry.file, entry.line, levelName, entry.message));
+            OutputUtf8ToDebugger(std::format("[{}  ] {}: {}({})\n", levelName, entry.message, entry.file, entry.line));
         }
         else
         {
