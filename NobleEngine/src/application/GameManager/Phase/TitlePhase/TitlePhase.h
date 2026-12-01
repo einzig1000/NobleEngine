@@ -56,6 +56,11 @@ struct ButtonInfo
 	std::unique_ptr<RenderObject> render_;
 
 	std::function<void()> onClick;
+
+	// 拡縮を始めてからの秒数
+	float pulseTime = 0.0f;
+	// 拡縮の効き具合(0:等倍のまま 1:最大)
+	float pulseWeight = 0.0f;
 };
 
 class TitlePhase :
@@ -103,6 +108,4 @@ private:
 	int32_t buttonModelID_ = -1;
 
 	int32_t selectedButtonIndex_ = -1;
-	float buttonFocusTime_ = 0.0f;
-	bool buttonFocusFrame_ = false;
 };

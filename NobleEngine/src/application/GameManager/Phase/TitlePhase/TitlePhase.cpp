@@ -6,6 +6,8 @@
 #include <Utilities/Json/JsonManager.h>
 #include <Utilities/functions.h>
 #include <GameObjects/UI/UIManager.h>
+#include <algorithm>
+#include <cmath>
 
 namespace
 {
@@ -18,6 +20,13 @@ namespace
 		color.w = 1.0f;
 		return color;
 	}
+
+	// 拡縮の速さ(ラジアン/秒)
+	constexpr float kPulseSpeed = 3.0f;
+	// 拡縮の大きさ(0.15 = ±15%)
+	constexpr float kPulseAmplitude = 0.15f;
+	// 効き始め・効き終わりにかける秒数
+	constexpr float kPulseFadeSec = 0.2f;
 }
 
 TitlePhase::TitlePhase()
@@ -88,47 +97,59 @@ void TitlePhase::Update()
 	Matrix4x4 viewProjection = Game::Camera::Getter::GetViewProjectionMatrix(c_title_);
 	Ray mouseRay = Game::IO::Mouse::GetRay(viewProjection);
 
-	bool isAnyButtonFocused = false;
+	// このフレームにかかった秒数
+	const float deltaSec = Game::Time::GetScaledDeltaTimeMs() * 0.001f;
+
 	for (int32_t i = 0; i < buttons_.size(); ++i)
 	{
-		Matrix4x4 worldMatrix = buttons_[i].worldMatrix;
+		ButtonInfo& button = buttons_[i];
+		Matrix4x4 worldMatrix = button.worldMatrix;
 
 #ifdef _DEBUG
 
-		worldMatrix = Matrix4x4::MakeAffineMatrix(buttons_[i].transforms.scale, buttons_[i].transforms.rotate, buttons_[i].transforms.translate);
+		worldMatrix = Matrix4x4::MakeAffineMatrix(button.transforms.scale, button.transforms.rotate, button.transforms.translate);
 
 #endif
-		
-		if (IsCollision(mouseRay, *buttonColliderModel_, worldMatrix) || i == 0)
+
+		// 当たり判定は拡縮していない大きさで行う(拡縮で当たり外れが切り替わらないように)
+		const bool isHovered = (i != 0) && IsCollision(mouseRay, *buttonColliderModel_, worldMatrix);
+		// ロゴ(0番)は常に拡縮させる
+		const bool isPulsing = (i == 0) || isHovered;
+
+		if (isHovered)
 		{
-			isAnyButtonFocused = true;
 			selectedButtonIndex_ = i;
-			if (Game::IO::Mouse::IsJustPressed(0) && i != 0)
+			if (Game::IO::Mouse::IsJustPressed(0))
 			{
-				buttons_[i].onClick();
+				button.onClick();
 			}
+		}
 
-			if (!buttonFocusFrame_)
-			{
-				buttonFocusTime_ = 0.0f;
-				buttonFocusFrame_ = true;
-			}
-			else
-			{
-				buttonFocusTime_ += Game::Time::GetElapsedSecTime();
-			}
-			Vector3 scale = buttons_[i].transforms.scale;
-			scale *= 1.0f + std::sin(buttonFocusTime_ * 3.0f) * 0.15f;
+		// 効き具合を0～1の間で少しずつ動かす
+		const float weightStep = deltaSec / kPulseFadeSec;
+		button.pulseWeight = std::clamp(button.pulseWeight + (isPulsing ? weightStep : -weightStep), 0.0f, 1.0f);
 
-			worldMatrix = Matrix4x4::MakeAffineMatrix(scale, buttons_[i].transforms.rotate, buttons_[i].transforms.translate);
+		if (button.pulseWeight > 0.0f)
+		{
+			button.pulseTime += deltaSec;
+
+			const float pulse = std::sin(button.pulseTime * kPulseSpeed) * kPulseAmplitude * button.pulseWeight;
+			Vector3 scale = button.transforms.scale;
+			scale *= 1.0f + pulse;
+
+			worldMatrix = Matrix4x4::MakeAffineMatrix(scale, button.transforms.rotate, button.transforms.translate);
+		}
+		else
+		{
+			button.pulseTime = 0.0f;
 		}
 
 		Matrix4x4 wvp = worldMatrix * viewProjection;
-		buttons_[i].render_->SetBRegisterData(0, ShaderType::VertexShader, &wvp);
-		buttons_[i].render_->SetBRegisterData(1, ShaderType::VertexShader, &worldMatrix);
+		button.render_->SetBRegisterData(0, ShaderType::VertexShader, &wvp);
+		button.render_->SetBRegisterData(1, ShaderType::VertexShader, &worldMatrix);
 		Vector4 color = Vector4{ 1.0f, 1.0f, 1.0f, 1.0f };
-		buttons_[i].render_->SetBRegisterData(0, ShaderType::PixelShader, &color);
-		buttons_[i].render_->SetBRegisterData(1, ShaderType::PixelShader, &buttons_[i].textureID);
+		button.render_->SetBRegisterData(0, ShaderType::PixelShader, &color);
+		button.render_->SetBRegisterData(1, ShaderType::PixelShader, &button.textureID);
 	}
 }
 
@@ -182,7 +203,6 @@ void TitlePhase::DrawImGui()
 			ImGui::TreePop();
 		}
 	}
-
 	static ButtonInfo newButton;
 	if (ImGui::TreeNode("New Button"))
 	{
