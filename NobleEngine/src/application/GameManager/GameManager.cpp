@@ -12,7 +12,7 @@ GameManager::GameManager()
 {
 	currentPhase_ = Phase::Phase_None;
 	nextPhase_ = Phase::Phase_ShaderToyTest;
-	nextPhase_ = Phase::Phase_GameScene;
+	nextPhase_ = Phase::Phase_Title;
 
 	//JsonManager::LoadAll("assets/application/json");
 }
