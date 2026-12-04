@@ -11,6 +11,8 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="src\application\GameObjects\Map\Terrain\Lod\LodTerrain.cpp" />
+    <ClCompile Include="src\application\GameObjects\Map\Terrain\Lod\LodNode.cpp" />
     <ClCompile Include="src\engine\Camera\CameraPose.cpp" />
     <ClCompile Include="src\engine\Camera\CameraState\FpsCameraState\FpsCameraState.cpp" />
     <ClCompile Include="src\engine\Camera\CameraState\OrbitCameraState\OrbitCameraState.cpp" />
@@ -191,9 +193,12 @@
     <ClCompile Include="src\application\System\ResourceLoader\Data\UI\Bank\UIDataBank.cpp" />
     <ClCompile Include="src\application\System\ResourceLoader\Data\UI\Loader\UIDataLoader.cpp" />
     <ClCompile Include="src\application\System\ResourceLoader\Data\UI\Saver\UIDataSaver.cpp" />
+    <ClCompile Include="src\application\GameObjects\Map\Terrain\Lod\SurfaceHeightTable.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="src\application\GameObjects\Map\Terrain\Lod\LodTerrain.h" />
     <ClInclude Include="src\application\GameObjects\Character\MiningState\IMiningState.h" />
+    <ClInclude Include="src\application\GameObjects\Map\Terrain\Lod\LodNode.h" />
     <ClInclude Include="src\engine\Camera\CameraState\FpsCameraState\FpsCameraState.h" />
     <ClInclude Include="src\engine\Camera\CameraState\OrbitCameraState\OrbitCameraState.h" />
     <ClInclude Include="src\engine\Camera\CameraPose.h" />
@@ -368,6 +373,7 @@
     <ClInclude Include="src\application\System\ResourceLoader\Data\UI\Bank\UIDataBank.h" />
     <ClInclude Include="src\application\System\ResourceLoader\Data\UI\Loader\UIDataLoader.h" />
     <ClInclude Include="src\application\System\ResourceLoader\Data\UI\Saver\UIDataSaver.h" />
+    <ClInclude Include="src\application\GameObjects\Map\Terrain\Lod\SurfaceHeightTable.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="assets\shaders\Block\1.0.0\BlockMap.hlsli" />

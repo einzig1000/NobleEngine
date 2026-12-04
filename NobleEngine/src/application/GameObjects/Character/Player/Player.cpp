@@ -13,6 +13,10 @@ namespace
 {
 	// 目の位置を体の中心から視線と逆向きにずらす量。0にすると体の中心が目になる
 	constexpr float kEyeBackDistance = 0.1f;
+	// SPACE二回連打とみなす間隔(秒)
+	constexpr float kFlyTapInterval = 0.35f;
+	// 'W'二回連打とみなす間隔(秒)
+	constexpr float kDashTapInterval = 0.35f;
 }
 
 
@@ -62,6 +66,12 @@ void Player::Initialize()
 	jumpPower_ = 24.0f * scale_.value.x;
 	stepUpBlockCount_ = 0;
 
+	flySpeed_ = normalSpeed_ * 2.5f;
+	flyVerticalSpeed_ = normalSpeed_ * 1.75f;
+	isFlying_ = false;
+	flyTapTimer_ = 0.0f;
+
+
 	RegisterToMap();
 
 	AddItem(ItemID::Tool_Hammer, 1);
@@ -83,6 +93,10 @@ void Player::Update(int32_t cameraID)
 
 	// マップ情報を見て適切に移動を適用する
 	ApplyMove();
+
+
+	// 飛行中に床へ降りたら飛行をやめる
+	if (isFlying_ && IsGrounded()) SetFlying(false);
 
 	// 移動後の視線レイ更新
 	ComputeViewRay(cameraID);
@@ -412,15 +426,48 @@ void Player::UpdateInputWASD(int32_t cameraID)
 
  		moveDir.Normalize();
 	}
-	Move(moveDir, speed_);
+	Move(moveDir, isFlying_ ? flySpeed_ : speed_);
 }
 void Player::UpdateInputSpace()
 {
-	// ジャンプ処置
-	if (Game::IO::Key::IsHeld(VK_SPACE))
+	// 二回連打の受付時間を減らす
+	if (flyTapTimer_ > 0.0f) flyTapTimer_ -= Game::Time::GetScaledDeltaTimeMs() * 0.001f;
+
+	if (Game::IO::Key::IsJustPressed(VK_SPACE))
 	{
+		if (flyTapTimer_ > 0.0f)
+		{
+			// 2回目: 飛行を切り替える
+			SetFlying(!isFlying_);
+			flyTapTimer_ = 0.0f;	// 3回目はまた1回目として数える
+		}
+		else
+		{
+			// 1回目: 受付開始
+			flyTapTimer_ = kFlyTapInterval;
+		}
+	}
+
+	if (isFlying_)
+	{
+		// 飛行中: SPACEで上昇、左SHIFTで下降、どちらも押していなければその高さに留まる
+		float moveY = 0.0f;
+		if (Game::IO::Key::IsHeld(VK_SPACE)) moveY += 1.0f;
+		if (Game::IO::Key::IsHeld(VK_LSHIFT)) moveY -= 1.0f;
+		translate_.velocity.y = moveY * flyVerticalSpeed_;
+	}
+	else if (Game::IO::Key::IsHeld(VK_SPACE))
+	{
+		// ジャンプ処理
 		Jump();
 	}
+}
+void Player::SetFlying(bool isFlying)
+{
+	isFlying_ = isFlying;
+	// 飛行中は重力を切る。切り替えた瞬間の上下の勢いは残さない
+	translate_.acceleration.y = isFlying_ ? 0.0f : Constexprs::kGravity;
+	translate_.velocity.y = 0.0f;
 }
 void Player::UpdateInputMouseCursor(int32_t cameraID)
 {

@@ -64,7 +64,11 @@ public:
 	// GPUスロットを借りているか
 	bool HasGpuSlot() const { return gpu_ != nullptr; }
 
+	// カメラに入っているか
 	bool inCamera() const { return inCamera_; }
+
+	// そのまま描ける状態か(描く面が無い場合もtrue)
+	bool IsReadyToDraw() const { return isAllAir_ || !hasOpenCell_ || isBakedOnce_; }
 
 private:
 
@@ -113,7 +117,10 @@ private:
 	bool blockIdsDirty_ = false;
 	// 全部空気か
 	bool isAllAir_ = true;
-
+	// 自分か周囲1ブロックに、空いている所(空気・ガラス)があるか。無ければ全部埋まっていて描く面が無い
+	bool hasOpenCell_ = false;
+	// 1回でも面を作り終わったか
+	bool isBakedOnce_ = false;
 
 	// ベイクの進行状況
 	BakeState bakeState_ = BakeState::Idle;

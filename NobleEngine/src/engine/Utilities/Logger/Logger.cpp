@@ -1,5 +1,6 @@
 #include "Logger.h"
 #include "LogSinks.h"
+#include "LogTypes.h"
 #include <externals/MagicEnum/magic_enum.hpp>
 #include <cstdarg>
 #include <cstdio>

@@ -12,6 +12,7 @@
 class Chunk;
 class ICharacter;
 class EventBus;
+class LodTerrain;
 
 class Terrain
 {
@@ -34,7 +35,8 @@ public:
 
 	void SetEventBus(EventBus* eventBus) { eventBus_ = eventBus; }
 
-
+	// 距離に応じて地形の荒さを変えるようにする
+	void EnableLod();
 	// チャンク一括生成
 	void GenerateChunks(Vector3 pos);
 
@@ -135,6 +137,16 @@ public:
 	const TerrainDataManager* GetTerrainDataManager() const { return &terrainDataManager_; }
 
 private:
+
+	// 周囲の決まった範囲のチャンクを更新/描画する
+	void UpdateBox(int32_t cameraID);
+	void DrawBox(int32_t renderTargetID);
+	// 距離に応じて荒さを変えながら更新/描画する
+	void UpdateLod(int32_t cameraID);
+	void DrawLod(int32_t renderTargetID);
+	// LODを使える状態か
+	bool IsLodReady() const;
+
 	// アンロード待ちのチャンクを消す
 	void UnloadChunks();
 
@@ -185,6 +197,9 @@ private:
 
 	// マップ中心座標
 	Vector3int centerChunkPos_;
+
+	// 距離に応じた荒さの管理
+	std::unique_ptr<LodTerrain> lod_;
 };
 
 

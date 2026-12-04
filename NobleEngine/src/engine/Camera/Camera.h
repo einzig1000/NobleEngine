@@ -144,7 +144,7 @@ private:
     float fovY_ = 0.45f;
     float aspect_;
     float nearZ_ = 0.01f;
-    float farZ_ = 500.0f;
+    float farZ_ = 3000.0f;
 
     // ビュープロジェクション行列
     Matrix4x4 viewProjectionMatrix;

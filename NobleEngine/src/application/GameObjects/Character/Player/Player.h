@@ -35,6 +35,8 @@ public:
 	void UpdateInputWASD(int32_t cameraID);
 	// SPACE入力時の処理
 	void UpdateInputSpace();
+	// 飛行の切り替え
+	void SetFlying(bool isFlying);
 
 	// 採掘モード切り替え
 	void SetMiningPattern(MiningPattern pattern);
@@ -65,6 +67,14 @@ private:
 	bool dash_ = false;
 	float normalSpeed_;
 	float dashSpeed_;
+
+	// 飛行関連
+	bool isFlying_ = false;
+	// SPACE二回連打の残り受付時間(0以下なら次に押したのが1回目)
+	float flyTapTimer_ = 0.0f;
+	// 飛行中の横・縦の速度
+	float flySpeed_ = 0.0f;
+	float flyVerticalSpeed_ = 0.0f;
 
 
 	// 採掘ptの管理

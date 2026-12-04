@@ -57,6 +57,18 @@ public:
 	// チャンクにかかる木を書き込む
 	void PlaceTrees(const Vector3int& chunkIndex, ChunkBlocks& blocks) const;
 
+	// 指定した列が星の中にあるか
+	bool IsInsideStar(int32_t worldX, int32_t worldZ) const;
+	// 根元から木のてっぺんまでの最大の高さ(ブロック)
+	int32_t GetMaxTreeHeight() const;
+
+	/// <summary>
+	/// 粗いボクセルの配列(34x66x34、外周1個ずつはとなりの分)に木を書き込む
+	/// </summary>
+	/// <param name="voxelOrigin">配列の内側の最小の角(ワールドのボクセル番号)</param>
+	/// <param name="voxelSize">1ボクセルの一辺のブロック数</param>
+	/// <param name="voxels">書き込み先</param>
+	void PlaceTreesCoarse(const Vector3int& voxelOrigin, int32_t voxelSize, std::vector<uint32_t>& voxels) const;
 
 private:
 	// 幹・枝(始点から終点へ太さが変わるカプセル。座標はワールドのブロック座標)

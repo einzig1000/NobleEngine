@@ -19,7 +19,7 @@ GameScenePhase::GameScenePhase()
 	// スクリーンドロワー生成
 	screenDrawer_ = std::make_unique<ScreenDrawer>();
 	screenDrawer_->SetEventBus(eventBus_.get());
-	screenDrawer_->SetFogParams(FogParams{ Vector3{ 0.5f, 0.5f, 0.5 }, 0.06f, 20.0f, 50.0f });
+	screenDrawer_->SetFogParams(FogParams{ Vector3{ 0.5f, 0.5f, 0.5 }, 0.0006f, 20.0f, 50.0f });
 	// マップマネージャー生成
 	map_ = std::make_unique<MapManager>();
 	map_->SetEventBus(eventBus_.get());
@@ -46,6 +46,7 @@ void GameScenePhase::Initialize()
 	nextPhase_ = Phase::Phase_None;
 
 	map_->Initialize();
+	map_->GetTerrain()->EnableLod();
 	uiManager_->Initialize();
 	charcterManager_->Initialize();
 }
