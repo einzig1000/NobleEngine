@@ -59,7 +59,7 @@ public:
 
 private:
 	// 1フレームに作っていい最大数
-	static constexpr int32_t kMaxCreatePerFrame = 2;
+	static constexpr int32_t kMaxCreatePerFrame = 4;
 
 
 	// 新しいスロットを作る

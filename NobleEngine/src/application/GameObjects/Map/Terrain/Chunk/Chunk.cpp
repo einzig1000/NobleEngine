@@ -168,8 +168,16 @@ void Chunk::CreateChunkDataFromJson()
 }
 
 /// 新規生成されたチャンクデータを作成
+/// 新規生成されたチャンクデータを作成
 void Chunk::CreateChunkDataNewly(const TerrainGenerator& generator)
 {
+	// となりの1ブロックが地面かどうか(木は含めない。無い方に倒せば面が余分に出るだけで、穴にはならない)
+	auto GetGroundBlock = [&](int32_t worldX, int32_t worldY, int32_t worldZ, int32_t height) -> BlockID
+		{
+			const bool isGround = generator.IsInsideStar(worldX, worldZ) && worldY >= 0 && worldY < height;
+			return isGround ? BlockID::Stone : BlockID::Air;
+		};
+
 	// 1. 地面
 	for (int32_t x = 0; x < Constexprs::kChunkBlockCountX; ++x)
 	{
@@ -185,6 +193,10 @@ void Chunk::CreateChunkDataNewly(const TerrainGenerator& generator)
 			// 土の厚さ
 			int32_t dirtThickness = int32_t(float(height) * 0.1f);
 			if (height - dirtThickness < 0) dirtThickness = height;
+
+			// 上下のとなり1ブロック分
+			SetBlockIDs(Vector3int(x, -1, z), GetGroundBlock(worldX, chunkIndex_.y * Constexprs::kChunkBlockCountY - 1, worldZ, height));
+			SetBlockIDs(Vector3int(x, Constexprs::kChunkBlockCountY, z), GetGroundBlock(worldX, (chunkIndex_.y + 1) * Constexprs::kChunkBlockCountY, worldZ, height));
 
 			for (int32_t y = 0; y < Constexprs::kChunkBlockCountY; ++y)
 			{
@@ -218,6 +230,29 @@ void Chunk::CreateChunkDataNewly(const TerrainGenerator& generator)
 				if (blocks_[x][y][z] != BlockID::Air) isAllAir_ = false;
 			}
 		}
+	}
+
+	// 4. 横のとなり1ブロック分(となりのチャンクが無くても境目の面が正しく出るように、地形の式から埋めておく)
+	const int32_t originX = chunkIndex_.x * Constexprs::kChunkBlockCountX;
+	const int32_t originY = chunkIndex_.y * Constexprs::kChunkBlockCountY;
+	const int32_t originZ = chunkIndex_.z * Constexprs::kChunkBlockCountZ;
+	auto FillColumn = [&](int32_t x, int32_t z)
+		{
+			const int32_t height = generator.SurfaceHeight(originX + x, originZ + z);
+			for (int32_t y = 0; y < Constexprs::kChunkBlockCountY; ++y)
+			{
+				SetBlockIDs(Vector3int(x, y, z), GetGroundBlock(originX + x, originY + y, originZ + z, height));
+			}
+		};
+	for (int32_t i = 0; i < Constexprs::kChunkBlockCountX; ++i)
+	{
+		FillColumn(i, -1);
+		FillColumn(i, Constexprs::kChunkBlockCountZ);
+	}
+	for (int32_t i = 0; i < Constexprs::kChunkBlockCountZ; ++i)
+	{
+		FillColumn(-1, i);
+		FillColumn(Constexprs::kChunkBlockCountX, i);
 	}
 
 	//GenerateOres(param);
@@ -454,8 +489,8 @@ void Chunk::Update(int32_t cameraID)
 	// GPUスロットを借りていなければ借りる
 	if (!gpu_)
 	{
-		// 全部空気のチャンクはGPUを使わない(ブロックが置かれたら借りる)
-		if (isAllAir_) return;
+		// 全部空気・全部地中のチャンクはGPUを使わない(ブロックが変わったら借りる)
+		if (isAllAir_ || !hasOpenCell_) return;
 
 		// 空きスロットを借りる
 		gpu_ = gpuPool_->TryGetFreeSlot();
@@ -540,6 +575,7 @@ void Chunk::FinishBakeWithPageAssignment(uint32_t totalFaces)
 	// 描画面0だったら帰宅
 	if (totalFaces == 0)
 	{
+		isBakedOnce_ = true;
 		SwitchActiveSlot(unactiveSlot);
 		return;
 	}
@@ -581,8 +617,8 @@ void Chunk::FinishBakeWithPageAssignment(uint32_t totalFaces)
 
 	// すぐに切り替える
 	SwitchActiveSlot(unactiveSlot);
+	isBakedOnce_ = true;
 }
-
 
 
 void Chunk::SwitchActiveSlot(int32_t newSlot)
@@ -736,6 +772,9 @@ void Chunk::SetBlockIDs(const Vector3int& localIndex, BlockID id)
 	const int32_t index = (localIndex.x + 1) + ((localIndex.y + 1) * sizeX) + ((localIndex.z + 1) * sizeX * sizeY);
 	blockIds_[index] = static_cast<uint32_t>(id);
 	blockIdsDirty_ = true;
+
+	// 向こうが見えるブロックがあれば描く面があるかもしれない
+	if (id == BlockID::Air || id == BlockID::Glass) hasOpenCell_ = true;
 }
 
 void Chunk::ApplyEdit(const Vector3int& localIndex, BlockID id)

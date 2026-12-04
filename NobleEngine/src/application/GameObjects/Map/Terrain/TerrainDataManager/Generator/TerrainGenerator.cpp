@@ -211,6 +211,122 @@ void TerrainGenerator::ApplyParameter()
 	forestNoise_.SetFractalOctaves(3);
 }
 
+// 指定した列が星の中にあるか
+bool TerrainGenerator::IsInsideStar(int32_t worldX, int32_t worldZ) const
+{
+	constexpr int32_t kHalfX = Constexprs::kStarChunkCount * Constexprs::kChunkBlockCountX / 2;
+	constexpr int32_t kHalfZ = Constexprs::kStarChunkCount * Constexprs::kChunkBlockCountZ / 2;
+	return worldX >= -kHalfX && worldX < kHalfX && worldZ >= -kHalfZ && worldZ < kHalfZ;
+}
+
+// 根元から木のてっぺんまでの最大の高さ(ブロック)
+int32_t TerrainGenerator::GetMaxTreeHeight() const
+{
+	return static_cast<int32_t>(std::ceil(MaxTreeHeight()));
+}
+
+// 粗いボクセルの配列に木を書き込む
+void TerrainGenerator::PlaceTreesCoarse(const Vector3int& voxelOrigin, int32_t voxelSize, std::vector<uint32_t>& voxels) const
+{
+	constexpr int32_t kSizeX = Constexprs::kChunkBlockCountX + 2;
+	constexpr int32_t kSizeY = Constexprs::kChunkBlockCountY + 2;
+	const float size = static_cast<float>(voxelSize);
+
+	// ワールドのブロック座標の範囲を、配列の内側の番号の範囲に直す
+	auto ToRange = [&](float min, float max, int32_t origin, int32_t count, int32_t& first, int32_t& last)
+		{
+			first = std::max(0, static_cast<int32_t>(std::floor(min / size)) - origin);
+			last = std::min(count - 1, static_cast<int32_t>(std::floor(max / size)) - origin);
+		};
+	// 空気のボクセルにだけ書く
+	auto Write = [&](int32_t x, int32_t y, int32_t z, BlockID id)
+		{
+			uint32_t& voxel = voxels[(x + 1) + (y + 1) * kSizeX + (z + 1) * kSizeX * kSizeY];
+			if (voxel == static_cast<uint32_t>(BlockID::Air)) voxel = static_cast<uint32_t>(id);
+		};
+
+	// この範囲に枝や葉が届く可能性のある格子を全部調べる
+	const int32_t cellSize = std::max(tree_.cellSize, 8);
+	const int32_t reach = MaxTreeReach();
+	const int32_t minX = voxelOrigin.x * voxelSize;
+	const int32_t minZ = voxelOrigin.z * voxelSize;
+	const int32_t cellMinX = FloorDiv(minX - reach, cellSize);
+	const int32_t cellMaxX = FloorDiv(minX + Constexprs::kChunkBlockCountX * voxelSize - 1 + reach, cellSize);
+	const int32_t cellMinZ = FloorDiv(minZ - reach, cellSize);
+	const int32_t cellMaxZ = FloorDiv(minZ + Constexprs::kChunkBlockCountZ * voxelSize - 1 + reach, cellSize);
+
+	Tree tree;
+	for (int32_t cellZ = cellMinZ; cellZ <= cellMaxZ; ++cellZ)
+	{
+		for (int32_t cellX = cellMinX; cellX <= cellMaxX; ++cellX)
+		{
+			int32_t rootX = 0, rootY = 0, rootZ = 0;
+			uint32_t hash = Hash3(seed_, static_cast<uint32_t>(cellX), static_cast<uint32_t>(cellZ));
+			if (!FindTreeRoot(cellX, cellZ, rootX, rootY, rootZ, hash)) continue;
+			MakeTree(rootX, rootY, rootZ, hash, tree);
+
+			// 葉(楕円体とボクセルの箱が重なっていれば書く)
+			for (const SphereXYZ& leaf : tree.leaves)
+			{
+				int32_t x0, x1, y0, y1, z0, z1;
+				ToRange(leaf.center.x - leaf.radius.x, leaf.center.x + leaf.radius.x, voxelOrigin.x, Constexprs::kChunkBlockCountX, x0, x1);
+				ToRange(leaf.center.y - leaf.radius.y, leaf.center.y + leaf.radius.y, voxelOrigin.y, Constexprs::kChunkBlockCountY, y0, y1);
+				ToRange(leaf.center.z - leaf.radius.z, leaf.center.z + leaf.radius.z, voxelOrigin.z, Constexprs::kChunkBlockCountZ, z0, z1);
+				for (int32_t z = z0; z <= z1; ++z)
+				{
+					const float boxZ = static_cast<float>(voxelOrigin.z + z) * size;
+					const float dz = (std::clamp(leaf.center.z, boxZ, boxZ + size) - leaf.center.z) / leaf.radius.z;
+					for (int32_t y = y0; y <= y1; ++y)
+					{
+						const float boxY = static_cast<float>(voxelOrigin.y + y) * size;
+						const float dy = (std::clamp(leaf.center.y, boxY, boxY + size) - leaf.center.y) / leaf.radius.y;
+						for (int32_t x = x0; x <= x1; ++x)
+						{
+							const float boxX = static_cast<float>(voxelOrigin.x + x) * size;
+							const float dx = (std::clamp(leaf.center.x, boxX, boxX + size) - leaf.center.x) / leaf.radius.x;
+							if (dx * dx + dy * dy + dz * dz <= 1.0f) Write(x, y, z, BlockID::Leaf);
+						}
+					}
+				}
+			}
+
+			// 幹・枝(カプセルとボクセルの中心の距離で判定する)
+			for (const Capsule& wood : tree.woods)
+			{
+				const float r = std::max(wood.ra, wood.rb);
+				int32_t x0, x1, y0, y1, z0, z1;
+				ToRange(std::min(wood.ax, wood.bx) - r, std::max(wood.ax, wood.bx) + r, voxelOrigin.x, Constexprs::kChunkBlockCountX, x0, x1);
+				ToRange(std::min(wood.ay, wood.by) - r, std::max(wood.ay, wood.by) + r, voxelOrigin.y, Constexprs::kChunkBlockCountY, y0, y1);
+				ToRange(std::min(wood.az, wood.bz) - r, std::max(wood.az, wood.bz) + r, voxelOrigin.z, Constexprs::kChunkBlockCountZ, z0, z1);
+
+				const float abx = wood.bx - wood.ax;
+				const float aby = wood.by - wood.ay;
+				const float abz = wood.bz - wood.az;
+				const float lengthSq = std::max(abx * abx + aby * aby + abz * abz, 0.0001f);
+				for (int32_t z = z0; z <= z1; ++z)
+				{
+					const float pz = (static_cast<float>(voxelOrigin.z + z) + 0.5f) * size - wood.az;
+					for (int32_t y = y0; y <= y1; ++y)
+					{
+						const float py = (static_cast<float>(voxelOrigin.y + y) + 0.5f) * size - wood.ay;
+						for (int32_t x = x0; x <= x1; ++x)
+						{
+							const float px = (static_cast<float>(voxelOrigin.x + x) + 0.5f) * size - wood.ax;
+							const float t = std::clamp((px * abx + py * aby + pz * abz) / lengthSq, 0.0f, 1.0f);
+							const float qx = px - abx * t;
+							const float qy = py - aby * t;
+							const float qz = pz - abz * t;
+							const float radius = wood.ra + (wood.rb - wood.ra) * t + size * 0.5f;
+							if (qx * qx + qy * qy + qz * qz <= radius * radius) Write(x, y, z, BlockID::Wood);
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+// 格子(cellX, cellZ)に木が生えるか
 // 格子(cellX, cellZ)に木が生えるか
 bool TerrainGenerator::FindTreeRoot(int32_t cellX, int32_t cellZ, int32_t& rootX, int32_t& rootY, int32_t& rootZ, uint32_t& hash) const
 {
@@ -225,6 +341,9 @@ bool TerrainGenerator::FindTreeRoot(int32_t cellX, int32_t cellZ, int32_t& rootX
 	const uint32_t span = static_cast<uint32_t>(tree_.cellSize - margin * 2);
 	rootX = cellX * tree_.cellSize + margin + static_cast<int32_t>(random.Next() % span);
 	rootZ = cellZ * tree_.cellSize + margin + static_cast<int32_t>(random.Next() % span);
+
+	// 星の外には生えない
+	if (!IsInsideStar(rootX, rootZ)) return false;
 
 	// 森の外には生えない
 	const float forest = forestNoise_.GetNoise(static_cast<float>(rootX), static_cast<float>(rootZ));

@@ -1120,6 +1120,9 @@
     <ClCompile Include="src\engine\Window\WindowManager.cpp">
       <Filter>src\engine\Window</Filter>
     </ClCompile>
+    <ClCompile Include="src\application\GameObjects\Map\Terrain\Lod\SurfaceHeightTable.cpp" />
+    <ClCompile Include="src\application\GameObjects\Map\Terrain\Lod\LodNode.cpp" />
+    <ClCompile Include="src\application\GameObjects\Map\Terrain\Lod\LodTerrain.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="externals\FastNoiseLite\FastNoiseLite.h">
@@ -1647,6 +1650,9 @@
     <ClInclude Include="src\engine\Window\WindowManager.h">
       <Filter>src\engine\Window</Filter>
     </ClInclude>
+    <ClInclude Include="src\application\GameObjects\Map\Terrain\Lod\SurfaceHeightTable.h" />
+    <ClInclude Include="src\application\GameObjects\Map\Terrain\Lod\LodNode.h" />
+    <ClInclude Include="src\application\GameObjects\Map\Terrain\Lod\LodTerrain.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="assets\shaders\Block\1.0.0\BlockMap.hlsli">

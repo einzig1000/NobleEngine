@@ -45,6 +45,8 @@ public:
 
 	virtual void SetEventBus(EventBus* eventBus) { eventBus_ = eventBus; }
 
+	// 接地判定
+	bool IsGrounded() const { return isGrounded_; }
 	// 移動
 	virtual void Move(const Vector3& direction, float speed);
 	// ジャンプ

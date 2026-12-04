@@ -79,6 +79,11 @@ PSOutput main(PSInput input)
     
     float weight = length(difference);
     weight = saturate(weight);
+    float centerNdcDepth = textures[depthTextureIndex].Sample(gSamplerPoint, input.TexCoord).r;
+    float4 centerViewSpace = mul(float4(0.0f, 0.0f, centerNdcDepth, 1.0f), projectionInverse);
+    float centerViewZ = centerViewSpace.z * rcp(centerViewSpace.w);
+    weight *= 1.0f - smoothstep(50.0f, 1000.0f, centerViewZ);
+
     PSOutput output;
     float4 color = textures[textureIndex].Sample(gSampler, input.TexCoord);
     output.Color.rgb = (1.0f - weight) * color.rgb;
