@@ -46,7 +46,7 @@ void GameScenePhase::Initialize()
 	nextPhase_ = Phase::Phase_None;
 
 	map_->Initialize();
-	map_->GetTerrain()->EnableLod();
+	map_->GetTerrain()->SetSeed(12345);
 	uiManager_->Initialize();
 	charcterManager_->Initialize();
 }

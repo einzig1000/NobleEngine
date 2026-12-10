@@ -9,6 +9,7 @@
 #include <ComputeSystem/ComputeObject/ComputeObject.h>
 #include <iterator>
 #include <Utilities/Easing/EasingCommon.h>
+#include <JobSystem/JobSystem.h>
 
 /// <summary>
 /// ファサードクラス
@@ -849,6 +850,46 @@ namespace Game
 		bool TryGetReadbackResult(int32_t token, void* outData, size_t bytes);
 	}
 
+	/// <summary>
+	/// 別スレッドでの仕事
+	/// </summary>
+	namespace Job
+	{
+		// 仕事の状態
+		using Status = JobStatus;
+
+		// 仕事の結果の引換券
+		template<class T>
+		using Future = JobFuture<T>;
+
+		/// <summary>
+		/// 仕事を投げる
+		/// </summary>
+		/// <param name="name">プロファイラに出す名前</param>
+		/// <param name="func">仕事本体。引数にstd::stop_tokenを取ると取り消しを確かめられる</param>
+		/// <returns>結果の引換券</returns>
+		template<class Func>
+		[[nodiscard]] auto Submit(std::string name, Func func)
+		{
+			return Engine::Instance().GetJobSystem()->Submit(std::move(name), std::move(func));
+		}
+
+		/// <summary>
+		/// デカ重ループを作業スレッド全員で行う。
+		/// </summary>
+		/// <param name="name">プロファイラに出す名前</param>
+		/// <param name="count">回数</param>
+		/// <param name="body">1回分の処理。各回は独立していること</param>
+		/// <returns>全部成功したらtrue</returns>
+		bool ParallelFor(const std::string& name, int32_t count, const std::function<void(int32_t)>& body);
+
+		// 作業スレッドの本数
+		uint32_t GetWorkerCount();
+	}
+
+	/// <summary>
+	/// システム関連の機能
+	/// </summary>
 	namespace System
 	{
 		/// <summary>

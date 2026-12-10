@@ -5,6 +5,7 @@
 #include <DirectX/CommandContextManager/CommandContextManager.h>
 #include <DirectX/RenderTarget/SwapChainManager/SwapChainManager.h>
 #include <DirectX/SynchronizationManager/SynchronizationManager.h>
+#include <filesystem>
 
 ImGuiManager::ImGuiManager(DirectXManager* dxManager, WindowManager* windowManager)
 	: dxManager_(dxManager), windowManager_(windowManager)
@@ -15,10 +16,31 @@ ImGuiManager::ImGuiManager(DirectXManager* dxManager, WindowManager* windowManag
 
 	ImGuiIO& io = ImGui::GetIO();
 	io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
-#ifndef _RELEASE
-	io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable;
+
+	// 開発用の動き(最初から表示・窓を外に出せる・配置をimgui.iniに保存)にするか
+	// Releaseはimgui.iniがある時だけ開発用にする。提出物にはimgui.iniが入らないので、遊ぶ人の環境では非表示のまま
+#ifdef _RELEASE
+	const bool isDevelopMode = std::filesystem::exists(io.IniFilename);
+#else
+	const bool isDevelopMode = true;
 #endif
 
+	if (isDevelopMode)
+	{
+		// 外に出す設定はImGui_ImplDX12_Initより前に決める必要がある
+		io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable;
+	}
+	else
+	{
+		isDraw_ = false;
+
+		// 保存先を無くしてimgui.iniを作らせない(作ると次の起動から開発用になってしまう)
+		io.IniFilename = nullptr;
+	}
+
+#ifdef _RELEASE
+	isDraw_ = false;
+#endif
 
 	// imguiのスタイルを設定
 	ImGui::StyleColorsDark();
@@ -44,15 +66,6 @@ ImGuiManager::ImGuiManager(DirectXManager* dxManager, WindowManager* windowManag
 		dxManager_->GetDescriptorHeapManager()->GetSRV_UAVManager()->GetCPUHandleAt(slot),                    // ImGuiフォントSRV用のCPUハンドル
 		dxManager_->GetDescriptorHeapManager()->GetSRV_UAVManager()->GetGPUHandleAt(slot)                     // ImGuiフォントSRV用のGPUハンドル
 	);
-
-#ifdef _RELEASE
-	isDraw_ = false;
-
-	io.IniFilename = nullptr;
-
-	ImGui::LoadIniSettingsFromDisk("imgui.ini");
-#endif 
-
 }
 
 ImGuiManager::~ImGuiManager()

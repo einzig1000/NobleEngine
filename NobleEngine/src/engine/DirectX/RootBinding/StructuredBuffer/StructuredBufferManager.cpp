@@ -7,6 +7,16 @@
 #include <DirectX/DescriptorHeapManager/SRV_UAV/SRV_UAVManager.h>
 #include <algorithm>
 #include <cstring>
+#include <algorithm>
+#include <cstring>
+#include <Engine.h>
+#include <JobSystem/JobSystem.h>
+
+namespace
+{
+	// この数以上はJobで解放
+	constexpr size_t kJobReleaseCount = 64;
+}
 
 StructuredBufferManager::StructuredBufferManager(ID3D12Device2* device, SwapChainManager* swapChainManager, CommandContextManager* cmdContextManager, SRV_UAVManager* srvUavManager, SynchronizationManager* syncManager)
 	: device_(device), swapChainManager_(swapChainManager), cmdContextManager_(cmdContextManager), srvUavManager_(srvUavManager), syncManager_(syncManager)
@@ -220,21 +230,39 @@ void StructuredBufferManager::Destroy(int32_t resourceID)
 
 void StructuredBufferManager::ProcessPendingReleases()
 {
-	for (auto it = pendingReleases_.begin(); it != pendingReleases_.end();)
+	// 終わった解放Jobの引換券を捨てる
+	std::erase_if(releaseJobs_, [](const JobFuture<void>& job) { return job.IsReady(); });
+
+	// GPUが使い終わった物を後ろに集める
+	const auto released = std::partition(pendingReleases_.begin(), pendingReleases_.end(),
+		[this](const PendingRelease& release) { return !syncManager_->IsFenceValueReached(release.fenceValue); });
+
+	// 記述子は今返し、リソースは1か所に集める
+	std::vector<Microsoft::WRL::ComPtr<ID3D12Resource>> resources;
+	for (auto it = released; it != pendingReleases_.end(); ++it)
 	{
-		if (syncManager_->IsFenceValueReached(it->fenceValue))
+		for (uint32_t index : it->descriptorIndices)
 		{
-			for (uint32_t index : it->descriptorIndices)
-			{
-				srvUavManager_->Free(index);
-			}
-			it = pendingReleases_.erase(it);
+			srvUavManager_->Free(index);
 		}
-		else
+		for (auto& resource : it->resources)
 		{
-			++it;
+			resources.push_back(std::move(resource));
 		}
 	}
+	// まとめて消す
+	pendingReleases_.erase(released, pendingReleases_.end());
+
+	// 少ない時はここで解放
+	if (resources.size() < kJobReleaseCount) return;
+
+	// 多い時は作業スレッドで解放
+	releaseJobs_.push_back(Engine::Instance().GetJobSystem()->Submit("リソース解放",
+		[resources = std::move(resources)]() mutable
+		{
+			// 仕事の中で空にする
+			resources.clear();
+		}));
 }
 
 void StructuredBufferManager::ReleaseAfterGpu(Microsoft::WRL::ComPtr<ID3D12Resource> resource)

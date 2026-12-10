@@ -10,6 +10,7 @@
 #include <imGuiManager/ImGuiManager.h>
 #include <AssetManager/AssetManager.h>
 #include <TimeManager/TimeManager.h>
+#include <JobSystem/JobSystem.h>
 #include <Editor/EngineEditor.h>
 
 #include <windows.h>
@@ -60,10 +61,12 @@ void Engine::Initialize(int32_t width, int32_t height, const std::wstring& title
 	// 例外ハンドラの設定
 	SetUnhandledExceptionFilter(ExportDump);
 
+	jobSystem_ = std::make_unique<JobSystem>();
+
 	windowManager_ = std::make_unique<WindowManager>(width, height, title);
 	dxManager_ = std::make_unique<DirectXManager>(windowManager_->GetHwnd());
 
-	// DirectXを更新
+	// コマンドリストの開始
 	dxManager_->BeginFrame();
 
 	imguiManager_ = std::make_unique<ImGuiManager>(dxManager_.get(), windowManager_.get());
@@ -84,7 +87,8 @@ void Engine::Initialize(int32_t width, int32_t height, const std::wstring& title
 		ioManager_.get(),
 		cameraManager_.get(),
 		assetManager_.get(),
-		timeManager_.get());
+		timeManager_.get(),
+		jobSystem_.get());
 //#endif
 
 	// DirectX終了処理
@@ -109,6 +113,9 @@ bool Engine::ProcessMessage()
 }
 void Engine::BeginFrame()
 {
+	// 仕事のフレーム区切り
+	jobSystem_->BeginFrame();
+
 	// ウィンドウ更新
 	windowManager_->Update();
 
@@ -177,6 +184,10 @@ void Engine::Quit()
 // 終了処理
 void Engine::Finalize()
 {
+	// 仕事を止める
+	jobSystem_->Shutdown();
+
+	// GPUの終了処理が終わるまで待つ
 	dxManager_->GetSynchronizationManager()->WaitForGPU();
 
 	// ImGuiの終了処理
@@ -202,6 +213,8 @@ void Engine::Finalize()
 	dxManager_.reset();
 	// ウィンドウ関連
 	windowManager_.reset();
+	// マルチスレッド関連
+	jobSystem_.reset();
 
 	// COMの終了処理
 	CoUninitialize();

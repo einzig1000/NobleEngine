@@ -14,6 +14,7 @@ class ImGuiManager;
 class AssetManager;
 class TimeManager;
 class EngineEditor;
+class JobSystem;
 
 class Engine
 {
@@ -46,11 +47,14 @@ public:
 	CameraManager* GetCameraManager() { return cameraManager_.get(); }
 	TimeManager* GetTimeManager() { return timeManager_.get(); }
 	ImGuiManager* GetImGuiManager() { return imguiManager_.get(); }
+	JobSystem* GetJobSystem() { return jobSystem_.get(); }
 
 private:
 	Engine() = default;
 	~Engine() = default;
 
+	// マルチスレッド関連
+	std::unique_ptr<JobSystem> jobSystem_;
 	// ウィンドウ関連
 	std::unique_ptr<WindowManager> windowManager_;
 	// DirectX関連

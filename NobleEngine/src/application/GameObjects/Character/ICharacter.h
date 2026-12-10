@@ -112,7 +112,7 @@ protected:
 
 	RenderObject render_;		// 描画データ
 
-	int32_t characterID_ = -1;		// キャラクターID
+	int32_t characterID_ = -1;	// キャラクターID
 
 	Matrix4x4 worldMatrix_;		// 自身のワールド行列
 

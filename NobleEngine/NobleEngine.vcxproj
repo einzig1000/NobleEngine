@@ -11,6 +11,9 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="src\engine\Editor\JobProfilerPanel\JobProfilerPanel.cpp" />
+    <ClCompile Include="src\engine\JobSystem\JobSystem.cpp" />
+    <ClCompile Include="src\engine\JobSystem\JobTask\JobTask.cpp" />
     <ClCompile Include="src\application\GameObjects\Map\Terrain\Lod\LodTerrain.cpp" />
     <ClCompile Include="src\application\GameObjects\Map\Terrain\Lod\LodNode.cpp" />
     <ClCompile Include="src\engine\Camera\CameraPose.cpp" />
@@ -196,6 +199,10 @@
     <ClCompile Include="src\application\GameObjects\Map\Terrain\Lod\SurfaceHeightTable.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="src\engine\Editor\JobProfilerPanel\JobProfilerPanel.h" />
+    <ClInclude Include="src\engine\JobSystem\JobFuture.h" />
+    <ClInclude Include="src\engine\JobSystem\JobSystem.h" />
+    <ClInclude Include="src\engine\JobSystem\JobTask\JobTask.h" />
     <ClInclude Include="src\application\GameObjects\Map\Terrain\Lod\LodTerrain.h" />
     <ClInclude Include="src\application\GameObjects\Character\MiningState\IMiningState.h" />
     <ClInclude Include="src\application\GameObjects\Map\Terrain\Lod\LodNode.h" />

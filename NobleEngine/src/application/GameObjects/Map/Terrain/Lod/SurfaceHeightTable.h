@@ -1,9 +1,10 @@
 #pragma once
+#include <Game.h>
 #include <definition/definition.h>
 #include <GameObjects/Map/Terrain/TerrainDataManager/Generator/TerrainGenerator.h>
 #include <atomic>
 #include <cstdint>
-#include <thread>
+#include <stop_token>
 #include <vector>
 
 /// <summary>
@@ -46,15 +47,16 @@ private:
 		std::vector<uint16_t> max;
 	};
 
-	// 表を作る(別スレッド)
-	void Build();
+	// 表を作る
+	void Build(std::stop_token stopToken);
 
 	// 別スレッドから使うので複製を持つ(途中でシード値を変えられても影響を受けない)
 	TerrainGenerator generator_;
 	// [0] = kMinLevel の段
 	std::vector<Layer> layers_;
 
-	std::thread thread_;
 	std::atomic<bool> isReady_ = false;
-	std::atomic<bool> isCancelled_ = false;
+
+	// 表を作る仕事
+	Game::Job::Future<void> buildTask_;
 };

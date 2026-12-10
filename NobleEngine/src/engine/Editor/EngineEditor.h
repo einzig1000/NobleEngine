@@ -9,6 +9,7 @@ class IOManager;
 class CameraManager;
 class AssetManager;
 class TimeManager;
+class JobSystem;
 
 class IEditorPanel;
 
@@ -22,7 +23,8 @@ public:
 		IOManager* ioManager,
 		CameraManager* cameraManager,
 		AssetManager* assetManager,
-		TimeManager* timeManager);
+		TimeManager* timeManager,
+		JobSystem* jobSystem);
 	~EngineEditor();
 
 	void Initialize();

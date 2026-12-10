@@ -2,7 +2,6 @@
 #include <Game.h>
 #include <definition/definition.h>
 #include <GameObjects/Map/Terrain/Chunk/Chunk.h>
-#include <future>
 #include <vector>
 
 class SurfaceHeightTable;
@@ -39,7 +38,7 @@ private:
 		Finished,			// 完成
 	};
 
-	// ボクセルを作る(別スレッド)
+	// ボクセルを作る
 	static std::vector<uint32_t> CreateVoxels(const TerrainGenerator& generator, const SurfaceHeightTable& heightTable, int32_t level, Vector3int voxelOrigin);
 
 	void DispatchCount();
@@ -52,7 +51,6 @@ private:
 	ChunkGpuSlot* gpu_ = nullptr;
 
 	State state_ = State::Generating;
-	std::future<std::vector<uint32_t>> voxelTask_;
 	std::vector<uint32_t> voxels_;
 
 	ChunkInfo chunkInfo_;
@@ -64,4 +62,7 @@ private:
 	uint32_t voxelsSrv_ = UINT32_MAX;
 	uint32_t lastWriteFrame_ = 0;
 	std::vector<uint32_t> pages_;
+
+	// 別スレッドでボクセルを作るためのFuture
+	Game::Job::Future<std::vector<uint32_t>> voxelTask_;
 };
