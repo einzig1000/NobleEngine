@@ -640,6 +640,19 @@ namespace Game
 		}
 	}
 
+	namespace Job
+	{
+		bool ParallelFor(const std::string& name, int32_t count, const std::function<void(int32_t)>& body)
+		{
+			return Engine::Instance().GetJobSystem()->ParallelFor(name, count, body);
+		}
+
+		uint32_t GetWorkerCount()
+		{
+			return Engine::Instance().GetJobSystem()->GetWorkerCount();
+		}
+	}
+
 	namespace System
 	{
 		void Quit()

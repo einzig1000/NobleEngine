@@ -27,22 +27,12 @@ public:
 
 	Terrain();
 	~Terrain();
-
 	void Initialize();
+	void SetEventBus(EventBus* eventBus) { eventBus_ = eventBus; }
+
 	void Update(int32_t cameraID, Vector3 centerPos);
 	void Draw(int32_t renderTargetID);
 	void DrawImGui();
-
-	void SetEventBus(EventBus* eventBus) { eventBus_ = eventBus; }
-
-	// 距離に応じて地形の荒さを変えるようにする
-	void EnableLod();
-	// チャンク一括生成
-	void GenerateChunks(Vector3 pos);
-
-	// チャンクの更新/描画範囲を設定する
-	void SetDrawRadius(const Vector3int& r) { drawRadius_ = r; }
-	void SetUpdateRadius(const Vector3int& r) { updateRadius_ = r; }
 
 	// マップのシード値を設定する
 	void SetSeed(uint32_t seed);
@@ -138,14 +128,9 @@ public:
 
 private:
 
-	// 周囲の決まった範囲のチャンクを更新/描画する
-	void UpdateBox(int32_t cameraID);
-	void DrawBox(int32_t renderTargetID);
 	// 距離に応じて荒さを変えながら更新/描画する
 	void UpdateLod(int32_t cameraID);
 	void DrawLod(int32_t renderTargetID);
-	// LODを使える状態か
-	bool IsLodReady() const;
 
 	// アンロード待ちのチャンクを消す
 	void UnloadChunks();
@@ -188,9 +173,9 @@ private:
 	int32_t drawCount_ = 0;
 
 	// パラメータ
-	Vector3int drawRadius_;		// 描画半径（チャンク単位）
-	Vector3int updateRadius_;   // 更新半径（チャンク単位）
-	Vector3int unloadMargin_;	// アンロードマージン（チャンク単位）
+	//Vector3int drawRadius_;		// 描画半径（チャンク単位）
+	//Vector3int updateRadius_;   // 更新半径（チャンク単位）
+	//Vector3int unloadMargin_;	// アンロードマージン（チャンク単位）
 
 	// マップ生成器
 	TerrainDataManager terrainDataManager_;

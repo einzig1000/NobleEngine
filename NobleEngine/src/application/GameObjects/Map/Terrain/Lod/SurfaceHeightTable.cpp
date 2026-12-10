@@ -5,13 +5,14 @@
 SurfaceHeightTable::SurfaceHeightTable(const TerrainGenerator& generator)
 	: generator_(generator)
 {
-	thread_ = std::thread(&SurfaceHeightTable::Build, this);
+	buildTask_ = Game::Job::Submit("高さの表の作成", [this](std::stop_token stopToken) { Build(stopToken); });
 }
 
 SurfaceHeightTable::~SurfaceHeightTable()
 {
-	isCancelled_ = true;
-	if (thread_.joinable()) thread_.join();
+	// 作成中なら取り消して、終わるまで待つ(仕事がthisを使っているため)
+	buildTask_.Cancel();
+	buildTask_.Wait();
 }
 
 SurfaceHeightTable::Range SurfaceHeightTable::GetRange(int32_t level, int32_t voxelX, int32_t voxelZ) const
@@ -27,54 +28,45 @@ SurfaceHeightTable::Range SurfaceHeightTable::GetRange(int32_t level, int32_t vo
 	return Range{ layer.min[index], layer.max[index] };
 }
 
-void SurfaceHeightTable::Build()
+void SurfaceHeightTable::Build(std::stop_token stopToken)
 {
 	constexpr int32_t kStep = 1 << kMinLevel;
 	constexpr int32_t kStarBlockCount = Constexprs::kStarChunkCount * Constexprs::kChunkBlockCountX;
 
-	// 1. 一番細かい段(8x8列ごとの最小・最大)を、空いているスレッド全部で手分けして作る
+	// 1. 一番細かい段(8x8列ごとの最小・最大)を、作業スレッド全員で1行ずつ手分けして作る
 	Layer base;
 	base.size = kStarBlockCount / kStep;
 	base.min.resize(static_cast<size_t>(base.size) * base.size);
 	base.max.resize(static_cast<size_t>(base.size) * base.size);
 
-	std::atomic<int32_t> nextRow = 0;
-	auto BuildRows = [&]()
+	const bool isSucceeded = Game::Job::ParallelFor("高さの表の行", base.size, [this, &base, &stopToken](int32_t row)
 		{
-			for (;;)
+			// 取り消されたら残りの行は何もしない
+			if (stopToken.stop_requested()) return;
+
+			for (int32_t column = 0; column < base.size; ++column)
 			{
-				const int32_t row = nextRow++;
-				if (row >= base.size || isCancelled_) return;
+				const int32_t originX = row * kStep - kStarBlockCount / 2;
+				const int32_t originZ = column * kStep - kStarBlockCount / 2;
 
-				for (int32_t column = 0; column < base.size; ++column)
+				Range range{ std::numeric_limits<int32_t>::max(), 0 };
+				for (int32_t x = 0; x < kStep; ++x)
 				{
-					const int32_t originX = row * kStep - kStarBlockCount / 2;
-					const int32_t originZ = column * kStep - kStarBlockCount / 2;
-
-					Range range{ std::numeric_limits<int32_t>::max(), 0 };
-					for (int32_t x = 0; x < kStep; ++x)
+					for (int32_t z = 0; z < kStep; ++z)
 					{
-						for (int32_t z = 0; z < kStep; ++z)
-						{
-							const int32_t height = generator_.SurfaceHeight(originX + x, originZ + z);
-							range.min = std::min(range.min, height);
-							range.max = std::max(range.max, height);
-						}
+						const int32_t height = generator_.SurfaceHeight(originX + x, originZ + z);
+						range.min = std::min(range.min, height);
+						range.max = std::max(range.max, height);
 					}
-
-					const size_t index = static_cast<size_t>(row) * base.size + column;
-					base.min[index] = static_cast<uint16_t>(range.min);
-					base.max[index] = static_cast<uint16_t>(range.max);
 				}
-			}
-		};
 
-	// メインスレッドの分を1つ残す
-	const uint32_t threadCount = std::max(2u, std::thread::hardware_concurrency()) - 1u;
-	std::vector<std::thread> threads;
-	for (uint32_t i = 0; i < threadCount; ++i) threads.emplace_back(BuildRows);
-	for (std::thread& thread : threads) thread.join();
-	if (isCancelled_) return;
+				// 行ごとに書く場所が別なので、同時に書いても混ざらない
+				const size_t index = static_cast<size_t>(row) * base.size + column;
+				base.min[index] = static_cast<uint16_t>(range.min);
+				base.max[index] = static_cast<uint16_t>(range.max);
+			}
+		});
+	if (!isSucceeded || stopToken.stop_requested()) return;
 
 	layers_.push_back(std::move(base));
 

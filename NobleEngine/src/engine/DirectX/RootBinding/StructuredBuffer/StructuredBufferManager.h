@@ -7,6 +7,7 @@
 #include <EngineDefinition/EngineConstexprs.h>
 #include <DirectX/DescriptorHeapManager/SRV_UAV/SRV_UAVManager.h>
 #include <DirectX/ResourceUtilities/ResourceUtilities.h>
+#include <JobSystem/JobFuture.h>
 
 class SwapChainManager;
 class CommandContextManager;
@@ -173,6 +174,7 @@ private:
 	int32_t nextReadbackToken_ = 0;
 	std::unordered_map<int32_t, PendingReadback> pendingReadbacks_{};
 	std::vector<PendingRelease> pendingReleases_{};
+	std::vector<JobFuture<void>> releaseJobs_{};
 
 
 	//// TextureLoaderにもmodelLoaderにもある中間リソース　いつか統合。毎フレーム解放
@@ -192,7 +194,6 @@ private:
 	void ReleaseAfterGpu(Microsoft::WRL::ComPtr<ID3D12Resource> resource);
 	// 0埋め用バッファを bytes 以上の大きさで用意する
 	void EnsureZeroUpload(size_t bytes);
-
 
 };
 

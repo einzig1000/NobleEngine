@@ -61,18 +61,23 @@ void TitlePhase::Initialize()
 	// フェーズ初期化
 	nextPhase_ = Phase::Phase_None;
 
+	// 初期化・新規生成
 	map_->Initialize();
-	map_->GetTerrain()->SetDrawRadius(Vector3int{9,2,13});
-	//map_->GetTerrain()->SetDrawRadius(Vector3int{ 3,1,3 });
 	map_->GetTerrain()->SetSeed(12345);
 
-
+	// マウスカーソル表示
 	Game::IO::Mouse::ShowCursor(true);
+
+	// カメラデバッグ操作無効化
+	Game::Camera::Setter::EnableControl(c_title_, false);
+
+	// カメラをタイトル画面用の位置に移動
 	MoveCamera(Stage::Title, 0);
 
+	// ボタンデータ読み込み
 	LoadButtonData();
 
-	map_->GetTerrain()->GenerateChunks(generateCenterPosition_);
+	//map_->GetTerrain()->GenerateChunks(generateCenterPosition_);
 }
 
 

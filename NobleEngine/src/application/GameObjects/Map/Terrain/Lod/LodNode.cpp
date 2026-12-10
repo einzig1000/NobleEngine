@@ -5,7 +5,6 @@
 #include <Utilities/Logger/Logger.h>
 #include <App.h>
 #include <algorithm>
-#include <chrono>
 #include <limits>
 
 LodNode::LodNode(const TerrainGenerator& generator, const SurfaceHeightTable& heightTable, int32_t level, const Vector3int& nodeIndex,
@@ -33,13 +32,14 @@ LodNode::LodNode(const TerrainGenerator& generator, const SurfaceHeightTable& he
 	aabb_ = AABB(min, min + size);
 
 	// ボクセルは別スレッドで作る
-	voxelTask_ = std::async(std::launch::async, &LodNode::CreateVoxels, std::cref(generator), std::cref(heightTable), level, voxelOrigin);
+	voxelTask_ = Game::Job::Submit(
+		"LODのボクセル作成",
+		[&generator, &heightTable, level, voxelOrigin]() { return CreateVoxels(generator, heightTable, level, voxelOrigin);} 
+	);
 }
 
 LodNode::~LodNode()
 {
-	// ボクセルを作っている途中なら、voxelTask_のデストラクタが終わるまで待つ
-
 	if (!pages_.empty()) pagePool_->Release(pages_);
 	if (gpu_) gpuPool_->Release(gpu_);
 }
@@ -119,17 +119,31 @@ void LodNode::UpdateBake()
 	switch (state_)
 	{
 	case State::Generating:
-		if (voxelTask_.wait_for(std::chrono::seconds(0)) != std::future_status::ready) return;
-		voxels_ = voxelTask_.get();
+	{
+		// まだ作業が終わってない
+		if (!voxelTask_.IsReady())
+		{
+			return;
+		}
+		// 作業が正常に終わらなかった
+		if (voxelTask_.GetStatus() != Game::Job::Status::Finished)
+		{
+			state_ = State::Finished;
+			__debugbreak();
+			return;
+		}
+		// 作業が正常に終わった
+		voxels_ = voxelTask_.Get();
 		state_ = State::WaitingForSlot;
 		[[fallthrough]];
-
+	}
 	case State::WaitingForSlot:
+	{
 		if (!gpu_) gpu_ = gpuPool_->TryGetFreeSlot();
 		if (!gpu_) return;
 		DispatchCount();
 		break;
-
+	}
 	case State::WaitingForCount:
 	{
 		uint32_t totalFaces = 0;
@@ -211,7 +225,7 @@ bool LodNode::PrepareUnload()
 	// 別スレッドの作業が終わるまで待つ
 	if (state_ == State::Generating)
 	{
-		return voxelTask_.wait_for(std::chrono::seconds(0)) == std::future_status::ready;
+		return voxelTask_.IsReady();
 	}
 	// 読み戻しを受け取るまで待つ
 	if (state_ == State::WaitingForCount)
