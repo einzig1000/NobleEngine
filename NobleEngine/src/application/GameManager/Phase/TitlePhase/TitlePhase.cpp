@@ -35,7 +35,8 @@ TitlePhase::TitlePhase()
 	cameraController_ = std::make_unique<CameraController>();
 	// スクリーンドロワー生成
 	screenDrawer_ = std::make_unique<ScreenDrawer>();
-	screenDrawer_->SetFogParams(FogParams{ Vector3{ 0.5f, 0.5f, 0.5 }, 0.01f, 20.0f, 50.0f });
+	//screenDrawer_->SetFogParams(FogParams{ Vector3{ 0.5f, 0.5f, 0.5 }, 0.01f, 20.0f, 50.0f });
+	screenDrawer_->SetFogParams(FogParams{ Vector3{ 0.5f, 0.5f, 0.5 }, 0.0006f, 20.0f, 50.0f });
 	// マップマネージャー生成
 	map_ = std::make_unique<MapManager>();
 	// UIマネージャー生成
@@ -45,12 +46,9 @@ TitlePhase::TitlePhase()
 	// カメラ作成
 	c_title_ = cameraController_->AddCamera("TitlePhaseCamera");
 
-	//buttonModelID_ = Game::Asset::Model::Load("assets/application/model/buttonPlane/buttonPlane.obj");
 	buttonColliderModelID_ = Game::Asset::Model::Load("assets/engine/model/plane/plane.obj");
 	buttonModelID_ = buttonColliderModelID_;
 	buttonColliderModel_ = Game::Asset::Model::GetData(buttonColliderModelID_);
-
-	generateCenterPosition_ = Vector3{ 0.0f, 150.000, 3.0f };
 }
 
 TitlePhase::~TitlePhase()
@@ -76,15 +74,13 @@ void TitlePhase::Initialize()
 
 	// ボタンデータ読み込み
 	LoadButtonData();
-
-	//map_->GetTerrain()->GenerateChunks(generateCenterPosition_);
 }
 
 
 void TitlePhase::Update()
 {
 	// マップ更新
-	map_->Update(c_title_, generateCenterPosition_);
+	map_->Update(c_title_);//, Game::Camera::Getter::GetEyePosition(c_title_));
 	// UI更新
 	uiManager_->Update(c_title_);
 	// ポストエフェクト更新
@@ -109,12 +105,6 @@ void TitlePhase::Update()
 	{
 		ButtonInfo& button = buttons_[i];
 		Matrix4x4 worldMatrix = button.worldMatrix;
-
-#ifdef _DEBUG
-
-		worldMatrix = Matrix4x4::MakeAffineMatrix(button.transforms.scale, button.transforms.rotate, button.transforms.translate);
-
-#endif
 
 		// 当たり判定は拡縮していない大きさで行う(拡縮で当たり外れが切り替わらないように)
 		const bool isHovered = (i != 0) && IsCollision(mouseRay, *buttonColliderModel_, worldMatrix);

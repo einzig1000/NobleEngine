@@ -488,12 +488,12 @@ namespace Game
 	{
 		namespace Getter
 		{
-			/// <returns>カメラが向いてる座標</returns>
+			/// <returns>カメラの注視点座標</returns>
 			Vector3 GetCenter(int32_t cameraID);
 			/// <returns>カメラの向き</returns>
 			Vector3 GetCameraDirection(int32_t cameraID);
 			/// <returns>カメラのワールド座標</returns>
-			Vector3 GetWorldPosition(int32_t cameraID);
+			Vector3 GetEyePosition(int32_t cameraID);
 			/// <returns>カメラのCenterまでの距離</returns>
 			float GetDistance(int32_t cameraID);
 			/// <returns>カメラのPhi</returns>

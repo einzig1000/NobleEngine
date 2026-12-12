@@ -18,10 +18,10 @@ void MapManager::Initialize()
 	terrain_->Initialize();
 }
 
-void MapManager::Update(int32_t cameraID, Vector3 cameraPos)
+void MapManager::Update(int32_t cameraID)
 {
 	skyBox_->Update(cameraID);
-	terrain_->Update(cameraID, cameraPos);
+	terrain_->Update(cameraID);
 }
 
 void MapManager::Draw(int32_t rt_Background, int32_t rt_Terrain)

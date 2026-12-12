@@ -25,7 +25,13 @@ namespace
 		return (a >= 0) ? (a / b) : -((-a + b - 1) / b);
 	}
 
-
+	// 34x66x34の配列の番号(x,y,zはチャンク内の番号。外周は-1とブロック数)
+	size_t ToVoxelIndex(int32_t x, int32_t y, int32_t z)
+	{
+		constexpr int32_t kSizeX = Constexprs::kChunkBlockCountX + 2;
+		constexpr int32_t kSizeY = Constexprs::kChunkBlockCountY + 2;
+		return static_cast<size_t>((x + 1) + (y + 1) * kSizeX + (z + 1) * kSizeX * kSizeY);
+	}
 
 	// ハッシュ関数
 	uint32_t Hash3(uint32_t a, uint32_t b, uint32_t c)
@@ -105,26 +111,69 @@ int32_t TerrainGenerator::SurfaceHeight(int32_t worldX, int32_t worldZ) const
 	return std::clamp(static_cast<int32_t>(std::round(height)), 0, Constexprs::kWorldMaxY);
 }
 
+// チャンク1個分の正確なブロックを作る
+void TerrainGenerator::CreateChunkVoxels(const Vector3int& chunkIndex, std::span<uint32_t> voxels) const
+{
+	const Vector3int chunkMin(
+		chunkIndex.x * Constexprs::kChunkBlockCountX,
+		chunkIndex.y * Constexprs::kChunkBlockCountY,
+		chunkIndex.z * Constexprs::kChunkBlockCountZ);
+
+	// 1. 地面
+	for (int32_t z = -1; z <= Constexprs::kChunkBlockCountZ; ++z)
+	{
+		for (int32_t x = -1; x <= Constexprs::kChunkBlockCountX; ++x)
+		{
+			const int32_t worldX = chunkMin.x + x;
+			const int32_t worldZ = chunkMin.z + z;
+
+			// 星の外は空気
+			const bool isInsideStar = IsInsideStar(worldX, worldZ);
+			// この列の地表の高さ(y < height がブロック)
+			const int32_t height = isInsideStar ? SurfaceHeight(worldX, worldZ) : 0;
+			// 土の厚さ
+			const int32_t dirtThickness = static_cast<int32_t>(static_cast<float>(height) * 0.1f);
+
+			for (int32_t y = -1; y <= Constexprs::kChunkBlockCountY; ++y)
+			{
+				const int32_t worldY = chunkMin.y + y;
+				BlockID id = BlockID::Air;
+				if (!isInsideStar || worldY < 0)			id = BlockID::Air;
+				else if (worldY == 0)						id = BlockID::Bedrock;
+				else if (worldY < height - dirtThickness)	id = BlockID::Stone;
+				else if (worldY < height - 1)				id = BlockID::Dirt;
+				else if (worldY < height)					id = BlockID::Grass;
+				voxels[ToVoxelIndex(x, y, z)] = static_cast<uint32_t>(id);
+			}
+		}
+	}
+
+	// 2. 木
+	PlaceTrees(chunkIndex, voxels);
+}
+
 // チャンクにかかる木を書き込む
-void TerrainGenerator::PlaceTrees(const Vector3int& chunkIndex, ChunkBlocks& blocks) const
+void TerrainGenerator::PlaceTrees(const Vector3int& chunkIndex, std::span<uint32_t> voxels) const
 {
 	// このチャンクのブロックの範囲(ワールドのブロック座標。min以上、max未満)
 	const Vector3int chunkMin(
 		chunkIndex.x * Constexprs::kChunkBlockCountX,
 		chunkIndex.y * Constexprs::kChunkBlockCountY,
 		chunkIndex.z * Constexprs::kChunkBlockCountZ);
-	const Vector3int chunkMax(
-		chunkMin.x + Constexprs::kChunkBlockCountX,
-		chunkMin.y + Constexprs::kChunkBlockCountY,
-		chunkMin.z + Constexprs::kChunkBlockCountZ);
+	// 外周1個ずつ広げた書き込む範囲
+	const Vector3int boxMin(chunkMin.x - 1, chunkMin.y - 1, chunkMin.z - 1);
+	const Vector3int boxMax(
+		chunkMin.x + Constexprs::kChunkBlockCountX + 1,
+		chunkMin.y + Constexprs::kChunkBlockCountY + 1,
+		chunkMin.z + Constexprs::kChunkBlockCountZ + 1);
 
-	// このチャンクに枝や葉が届く可能性のある格子を全部調べる
+	// この範囲に枝や葉が届く可能性のある格子を全部調べる
 	const int32_t cellSize = std::max(tree_.cellSize, 8);
 	const int32_t reach = MaxTreeReach();
-	const int32_t cellMinX = FloorDiv(chunkMin.x - reach, cellSize);
-	const int32_t cellMaxX = FloorDiv(chunkMax.x - 1 + reach, cellSize);
-	const int32_t cellMinZ = FloorDiv(chunkMin.z - reach, cellSize);
-	const int32_t cellMaxZ = FloorDiv(chunkMax.z - 1 + reach, cellSize);
+	const int32_t cellMinX = FloorDiv(boxMin.x - reach, cellSize);
+	const int32_t cellMaxX = FloorDiv(boxMax.x - 1 + reach, cellSize);
+	const int32_t cellMinZ = FloorDiv(boxMin.z - reach, cellSize);
+	const int32_t cellMaxZ = FloorDiv(boxMax.z - 1 + reach, cellSize);
 
 	Tree tree;
 	for (int32_t cellZ = cellMinZ; cellZ <= cellMaxZ; ++cellZ)
@@ -138,19 +187,19 @@ void TerrainGenerator::PlaceTrees(const Vector3int& chunkIndex, ChunkBlocks& blo
 
 			MakeTree(rootX, rootY, rootZ, hash, tree);
 
-			// このチャンクにかからない木は飛ばす
-			if (tree.maxX < static_cast<float>(chunkMin.x) || tree.minX >= static_cast<float>(chunkMax.x)) continue;
-			if (tree.maxY < static_cast<float>(chunkMin.y) || tree.minY >= static_cast<float>(chunkMax.y)) continue;
-			if (tree.maxZ < static_cast<float>(chunkMin.z) || tree.minZ >= static_cast<float>(chunkMax.z)) continue;
+			// この範囲にかからない木は飛ばす
+			if (tree.maxX < static_cast<float>(boxMin.x) || tree.minX >= static_cast<float>(boxMax.x)) continue;
+			if (tree.maxY < static_cast<float>(boxMin.y) || tree.minY >= static_cast<float>(boxMax.y)) continue;
+			if (tree.maxZ < static_cast<float>(boxMin.z) || tree.minZ >= static_cast<float>(boxMax.z)) continue;
 
 			// 葉を先に、幹と枝を後に書く(幹と枝は葉を上書きする)
 			for (const SphereXYZ& leaf : tree.leaves)
 			{
-				DrawLeaf(leaf, tree.hash, chunkMin, blocks);
+				DrawLeaf(leaf, tree.hash, chunkMin, voxels);
 			}
 			for (const Capsule& wood : tree.woods)
 			{
-				DrawWood(wood, chunkMin, blocks);
+				DrawWood(wood, chunkMin, voxels);
 			}
 		}
 	}
@@ -475,13 +524,13 @@ float TerrainGenerator::MaxTreeHeight() const
 }
 
 // 葉の塊をチャンクに書く
-void TerrainGenerator::DrawLeaf(const SphereXYZ& leaf, uint32_t treeHash, const Vector3int& chunkMin, ChunkBlocks& blocks) const
+void TerrainGenerator::DrawLeaf(const SphereXYZ& leaf, uint32_t treeHash, const Vector3int& chunkMin, std::span<uint32_t> voxels) const
 {
-	// 楕円体を囲む箱と、チャンクの重なり(チャンク内の番号)
-	const int32_t x0 = std::max(0, static_cast<int32_t>(std::floor(leaf.center.x - leaf.radius.x)) - chunkMin.x);
-	const int32_t x1 = std::min(Constexprs::kChunkBlockCountX - 1, static_cast<int32_t>(std::floor(leaf.center.x + leaf.radius.x)) - chunkMin.x);
-	const int32_t z0 = std::max(0, static_cast<int32_t>(std::floor(leaf.center.z - leaf.radius.z)) - chunkMin.z);
-	const int32_t z1 = std::min(Constexprs::kChunkBlockCountZ - 1, static_cast<int32_t>(std::floor(leaf.center.z + leaf.radius.z)) - chunkMin.z);
+	// 楕円体を囲む箱と配列の重なり(チャンク内の番号。外周の-1とブロック数も含む)
+	const int32_t x0 = std::max(-1, static_cast<int32_t>(std::floor(leaf.center.x - leaf.radius.x)) - chunkMin.x);
+	const int32_t x1 = std::min(Constexprs::kChunkBlockCountX, static_cast<int32_t>(std::floor(leaf.center.x + leaf.radius.x)) - chunkMin.x);
+	const int32_t z0 = std::max(-1, static_cast<int32_t>(std::floor(leaf.center.z - leaf.radius.z)) - chunkMin.z);
+	const int32_t z1 = std::min(Constexprs::kChunkBlockCountZ, static_cast<int32_t>(std::floor(leaf.center.z + leaf.radius.z)) - chunkMin.z);
 
 	for (int32_t lx = x0; lx <= x1; ++lx)
 	{
@@ -494,12 +543,12 @@ void TerrainGenerator::DrawLeaf(const SphereXYZ& leaf, uint32_t treeHash, const 
 
 			// この列で楕円体の中に入る高さの範囲
 			const float halfHeight = leaf.radius.y * std::sqrt(rest);
-			const int32_t y0 = std::max(0, static_cast<int32_t>(std::ceil(leaf.center.y - halfHeight - 0.5f)) - chunkMin.y);
-			const int32_t y1 = std::min(Constexprs::kChunkBlockCountY - 1, static_cast<int32_t>(std::floor(leaf.center.y + halfHeight - 0.5f)) - chunkMin.y);
+			const int32_t y0 = std::max(-1, static_cast<int32_t>(std::ceil(leaf.center.y - halfHeight - 0.5f)) - chunkMin.y);
+			const int32_t y1 = std::min(Constexprs::kChunkBlockCountY, static_cast<int32_t>(std::floor(leaf.center.y + halfHeight - 0.5f)) - chunkMin.y);
 			for (int32_t ly = y0; ly <= y1; ++ly)
 			{
-				BlockID& block = blocks[lx][ly][lz];
-				if (block != BlockID::Air) continue;
+				uint32_t& block = voxels[ToVoxelIndex(lx, ly, lz)];
+				if (block != static_cast<uint32_t>(BlockID::Air)) continue;
 
 				// 外側ほど間引いてガサガサにする(端では7割が抜ける)
 				const float dy = (static_cast<float>(chunkMin.y + ly) + 0.5f - leaf.center.y) / leaf.radius.y;
@@ -510,23 +559,23 @@ void TerrainGenerator::DrawLeaf(const SphereXYZ& leaf, uint32_t treeHash, const 
 					const float dropRate = (distanceSq - 0.55f) / 0.45f * 0.7f;
 					if (static_cast<float>(h & 0xFFFFu) * (1.0f / 65536.0f) < dropRate) continue;
 				}
-				block = BlockID::Leaf;
+				block = static_cast<uint32_t>(BlockID::Leaf);
 			}
 		}
 	}
 }
 
 // 幹・枝をチャンクに書く
-void TerrainGenerator::DrawWood(const Capsule& wood, const Vector3int& chunkMin, ChunkBlocks& blocks) const
+void TerrainGenerator::DrawWood(const Capsule& wood, const Vector3int& chunkMin, std::span<uint32_t> voxels) const
 {
-	// カプセルを囲む箱と、チャンクの重なり(チャンク内の番号)
+	// カプセルを囲む箱と配列の重なり(チャンク内の番号。外周の-1とブロック数も含む)
 	const float r = std::max(wood.ra, wood.rb);
-	const int32_t x0 = std::max(0, static_cast<int32_t>(std::floor(std::min(wood.ax, wood.bx) - r)) - chunkMin.x);
-	const int32_t x1 = std::min(Constexprs::kChunkBlockCountX - 1, static_cast<int32_t>(std::floor(std::max(wood.ax, wood.bx) + r)) - chunkMin.x);
-	const int32_t y0 = std::max(0, static_cast<int32_t>(std::floor(std::min(wood.ay, wood.by) - r)) - chunkMin.y);
-	const int32_t y1 = std::min(Constexprs::kChunkBlockCountY - 1, static_cast<int32_t>(std::floor(std::max(wood.ay, wood.by) + r)) - chunkMin.y);
-	const int32_t z0 = std::max(0, static_cast<int32_t>(std::floor(std::min(wood.az, wood.bz) - r)) - chunkMin.z);
-	const int32_t z1 = std::min(Constexprs::kChunkBlockCountZ - 1, static_cast<int32_t>(std::floor(std::max(wood.az, wood.bz) + r)) - chunkMin.z);
+	const int32_t x0 = std::max(-1, static_cast<int32_t>(std::floor(std::min(wood.ax, wood.bx) - r)) - chunkMin.x);
+	const int32_t x1 = std::min(Constexprs::kChunkBlockCountX, static_cast<int32_t>(std::floor(std::max(wood.ax, wood.bx) + r)) - chunkMin.x);
+	const int32_t y0 = std::max(-1, static_cast<int32_t>(std::floor(std::min(wood.ay, wood.by) - r)) - chunkMin.y);
+	const int32_t y1 = std::min(Constexprs::kChunkBlockCountY, static_cast<int32_t>(std::floor(std::max(wood.ay, wood.by) + r)) - chunkMin.y);
+	const int32_t z0 = std::max(-1, static_cast<int32_t>(std::floor(std::min(wood.az, wood.bz) - r)) - chunkMin.z);
+	const int32_t z1 = std::min(Constexprs::kChunkBlockCountZ, static_cast<int32_t>(std::floor(std::max(wood.az, wood.bz) + r)) - chunkMin.z);
 
 	// 始点→終点のベクトル
 	const float abx = wood.bx - wood.ax;
@@ -542,10 +591,10 @@ void TerrainGenerator::DrawWood(const Capsule& wood, const Vector3int& chunkMin,
 			const float py = static_cast<float>(chunkMin.y + ly) + 0.5f - wood.ay;
 			for (int32_t lz = z0; lz <= z1; ++lz)
 			{
-				BlockID& block = blocks[lx][ly][lz];
-				if (block != BlockID::Air && block != BlockID::Leaf) continue;
+				uint32_t& block = voxels[ToVoxelIndex(lx, ly, lz)];
+				if (block != static_cast<uint32_t>(BlockID::Air) && block != static_cast<uint32_t>(BlockID::Leaf)) continue;
 
-				// 線分の上で一番近い点(0 = 始点、1 = 終点)と、そこでの太さ
+				// 線分の上で一番近い点(0 = 始点、1 = 終点)とそこでの太さ
 				const float pz = static_cast<float>(chunkMin.z + lz) + 0.5f - wood.az;
 				const float t = std::clamp((px * abx + py * aby + pz * abz) / lengthSq, 0.0f, 1.0f);
 				const float qx = px - abx * t;
@@ -554,7 +603,7 @@ void TerrainGenerator::DrawWood(const Capsule& wood, const Vector3int& chunkMin,
 				const float radius = wood.ra + (wood.rb - wood.ra) * t;
 				if (qx * qx + qy * qy + qz * qz <= radius * radius)
 				{
-					block = BlockID::Wood;
+					block = static_cast<uint32_t>(BlockID::Wood);
 				}
 			}
 		}

@@ -358,9 +358,9 @@ namespace Game
 			{
 				return Engine::Instance().GetCameraManager()->GetCamera(cameraID)->GetCameraDirection();
 			}
-			Vector3 GetWorldPosition(int32_t cameraID)
+			Vector3 GetEyePosition(int32_t cameraID)
 			{
-				return Engine::Instance().GetCameraManager()->GetCamera(cameraID)->GetTranslate();
+				return Engine::Instance().GetCameraManager()->GetCamera(cameraID)->GetEyePosition();
 			}
 			float GetDistance(int32_t cameraID)
 			{

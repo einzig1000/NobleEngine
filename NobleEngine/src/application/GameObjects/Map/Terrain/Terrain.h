@@ -7,7 +7,8 @@
 #include <definition/definition.h>
 #include <GameObjects/Map/Terrain/TerrainDataManager/TerrainDataManager.h>
 #include <GameObjects/Map/Terrain/FaceDataPagePool/FaceDataPagePool.h>
-#include <GameObjects/Map/Terrain/ChunkGpuSlotPool/ChunkGpuSlotPool.h>
+#include <GameObjects/Map/Terrain/VoxelGpuPool/VoxelGpuPool.h>
+#include <GameObjects/Map/Terrain/VoxelMesh/VoxelDrawList.h>
 
 class Chunk;
 class ICharacter;
@@ -30,7 +31,7 @@ public:
 	void Initialize();
 	void SetEventBus(EventBus* eventBus) { eventBus_ = eventBus; }
 
-	void Update(int32_t cameraID, Vector3 centerPos);
+	void Update(int32_t cameraID);
 	void Draw(int32_t renderTargetID);
 	void DrawImGui();
 
@@ -130,7 +131,6 @@ private:
 
 	// 距離に応じて荒さを変えながら更新/描画する
 	void UpdateLod(int32_t cameraID);
-	void DrawLod(int32_t renderTargetID);
 
 	// アンロード待ちのチャンクを消す
 	void UnloadChunks();
@@ -153,9 +153,10 @@ private:
 
 	// 露出面データプール
 	std::unique_ptr<FaceDataPagePool> facePagePool_;
-	// チャンクのGPUリソースのプール
-	std::unique_ptr<ChunkGpuSlotPool> gpuSlotPool_;
-
+	// 面を作る・描くためのGPUリソースのプール
+	std::unique_ptr<VoxelGpuPool> gpuPool_;
+	// 地形をまとめて描く描画表
+	std::unique_ptr<VoxelDrawList> drawList_;
 
 	// 1フレームでチャンク生成に使ってよい時間(ms)
 	float generationBudgetMs_ = 3.0f;
@@ -167,15 +168,6 @@ private:
 
 	// キャラクター管理
 	std::vector<ICharacter*> characters_;
-
-
-	// リアルタイム描画数
-	int32_t drawCount_ = 0;
-
-	// パラメータ
-	//Vector3int drawRadius_;		// 描画半径（チャンク単位）
-	//Vector3int updateRadius_;   // 更新半径（チャンク単位）
-	//Vector3int unloadMargin_;	// アンロードマージン（チャンク単位）
 
 	// マップ生成器
 	TerrainDataManager terrainDataManager_;

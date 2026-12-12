@@ -1,6 +1,7 @@
 #pragma once
 #include <cstdint>
 #include <vector>
+#include <span>
 #include <definition/definition.h>
 #include <externals/FastNoiseLite/FastNoiseLite.h>
 
@@ -12,9 +13,6 @@
 class TerrainGenerator
 {
 public:
-	// チャンクのブロック配列([x][y][z])
-	using ChunkBlocks = BlockID[Constexprs::kChunkBlockCountX][Constexprs::kChunkBlockCountY][Constexprs::kChunkBlockCountZ];
-
 	// 地表の高さのパラメータ(長さの単位はすべてブロック)
 	struct HeightParameter
 	{
@@ -54,13 +52,18 @@ public:
 	// 指定した列の地表の高さ
 	int32_t SurfaceHeight(int32_t worldX, int32_t worldZ) const;
 
-	// チャンクにかかる木を書き込む
-	void PlaceTrees(const Vector3int& chunkIndex, ChunkBlocks& blocks) const;
-
 	// 指定した列が星の中にあるか
 	bool IsInsideStar(int32_t worldX, int32_t worldZ) const;
 	// 根元から木のてっぺんまでの最大の高さ(ブロック)
 	int32_t GetMaxTreeHeight() const;
+
+	/// <summary>
+	/// チャンク1個分の正確なブロック(34x66x34、外周1個ずつはとなりの分)を作る
+	/// 外周も同じ式で作るので、となりのチャンクの端と必ず一致する
+	/// </summary>
+	/// <param name="chunkIndex">チャンクの番号</param>
+	/// <param name="voxels">書き込み先(Constexprs::kMaxBlocksPerChunkPlusHalo個)</param>
+	void CreateChunkVoxels(const Vector3int& chunkIndex, std::span<uint32_t> voxels) const;
 
 	/// <summary>
 	/// 粗いボクセルの配列(34x66x34、外周1個ずつはとなりの分)に木を書き込む
@@ -98,10 +101,12 @@ private:
 	int32_t MaxTreeReach() const;
 	// 根元から木のてっぺんまでの最大の高さ
 	float MaxTreeHeight() const;
+	// チャンクにかかる木を書き込む(外周1個ずつも含む)
+	void PlaceTrees(const Vector3int& chunkIndex, std::span<uint32_t> voxels) const;
 	// 葉の塊をチャンクに書く(chunkMin = チャンクの最小の角のワールドのブロック座標)
-	void DrawLeaf(const SphereXYZ& leaf, uint32_t treeHash, const Vector3int& chunkMin, ChunkBlocks& blocks) const;
+	void DrawLeaf(const SphereXYZ& leaf, uint32_t treeHash, const Vector3int& chunkMin, std::span<uint32_t> voxels) const;
 	// 幹・枝をチャンクに書く
-	void DrawWood(const Capsule& wood, const Vector3int& chunkMin, ChunkBlocks& blocks) const;
+	void DrawWood(const Capsule& wood, const Vector3int& chunkMin, std::span<uint32_t> voxels) const;
 
 	// シード値
 	uint32_t seed_ = 0;

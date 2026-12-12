@@ -29,6 +29,7 @@ private:
 		bool useMeshShader = false;			// メッシュシェーダを使うかどうか
 		int32_t modelID = -1;				// モデルID
 		uint32_t instanceNum = 1;			// インスタンス描画数
+		uint32_t meshGroupCountY = 1;		// メッシュシェーダーの時のDispatchMeshのY
 		uint32_t rootValuePoolOffset = 0;	// DrawSystem::rootParamValuePool_のどこからこのDrawPacketのルートパラメータ値が始まるか
 		uint32_t rootValuePoolSize = 0;		// DrawSystem::rootParamValuePool_のこのDrawPacketのルートパラメータ値の個数
 	};
