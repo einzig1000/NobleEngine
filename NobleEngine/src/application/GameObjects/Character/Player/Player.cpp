@@ -13,10 +13,8 @@ namespace
 {
 	// 目の位置を体の中心から視線と逆向きにずらす量。0にすると体の中心が目になる
 	constexpr float kEyeBackDistance = 0.1f;
-	// SPACE二回連打とみなす間隔(秒)
-	constexpr float kFlyTapInterval = 0.35f;
-	// 'W'二回連打とみなす間隔(秒)
-	constexpr float kDashTapInterval = 0.35f;
+	// 二回連打とみなす間隔(秒)
+	constexpr float kTapInterval = 0.35f;
 }
 
 
@@ -61,13 +59,11 @@ void Player::Initialize()
 	rotate_.acceleration = Vector3{ 0.0f, 0.0f, 0.0f };
 
 	normalSpeed_ = 13.0f * scale_.value.x;
-	dashSpeed_ = 13.0f * scale_.value.x;
+	dashSpeed_ = 100.0f * scale_.value.x;
 	speed_ = normalSpeed_;
 	jumpPower_ = 24.0f * scale_.value.x;
 	stepUpBlockCount_ = 0;
 
-	flySpeed_ = normalSpeed_ * 2.5f;
-	flyVerticalSpeed_ = normalSpeed_ * 1.75f;
 	isFlying_ = false;
 	flyTapTimer_ = 0.0f;
 
@@ -276,6 +272,7 @@ void Player::DrawImGui()
 	miningPointGauge_.DrawImGui();
 
 	ImGui::Begin("Player Info");
+	ImGui::DragFloat("Speed", &speed_, 0.1f);
 	ImGui::DragFloat3("Position", &translate_.value.x, 1.0f);
 	ImGui::DragFloat3("Scale", &scale_.value.x, 0.1f);
 	ImGui::DragFloat3("Velocity", &translate_.velocity.x, 1.0f);
@@ -366,28 +363,29 @@ void Player::UpdateInput(int32_t cameraID)
 
 void Player::UpdateInputWASD(int32_t cameraID)
 {
-	// ダッシュ解除
-	if (dash_ && Game::IO::Key::IsJustReleased('W'))
-	{
-		dash_ = false;
-		speed_ = normalSpeed_;
-	}
+	// 二回連打の受付時間を減らす
+	if (dashTapTimer_ > 0.0f) dashTapTimer_ -= Game::Time::GetScaledDeltaTimeMs() * 0.001f;
 
-	// ダッシュ開始可能
-	if (dashBufferTimer_.GetProgress() < 1.0f)
+	if (Game::IO::Key::IsJustPressed('W'))
 	{
-		// ダッシュ開始
-		if (Game::IO::Key::IsJustPressed('W'))
+		if (dashTapTimer_ > 0.0f)
 		{
-			dash_ = true;
- 			speed_ = dashSpeed_;
+			// 2回目: スピードを上げる
+			speed_ = dashSpeed_;
+			isDash_ = !isDash_;
+			dashTapTimer_ = 0.0f;
+		}
+		else
+		{
+			// 1回目: 受付開始
+			dashTapTimer_ = kTapInterval;
 		}
 	}
-	// 10/60秒以内の単タップを検知したら
-	else if (Game::IO::Key::TestTapLong(5.0f / 60.0f, 'W'))
+
+	if (Game::IO::Key::IsJustReleased('W'))
 	{
-		// ダッシュ開始可能タイマーをセット
-		dashBufferTimer_.Initialize(1.0f);
+		speed_ = normalSpeed_;
+		isDash_ = false;
 	}
 
 	// 移動処理
@@ -426,7 +424,7 @@ void Player::UpdateInputWASD(int32_t cameraID)
 
  		moveDir.Normalize();
 	}
-	Move(moveDir, isFlying_ ? flySpeed_ : speed_);
+	Move(moveDir, speed_);
 }
 void Player::UpdateInputSpace()
 {
@@ -444,17 +442,16 @@ void Player::UpdateInputSpace()
 		else
 		{
 			// 1回目: 受付開始
-			flyTapTimer_ = kFlyTapInterval;
+			flyTapTimer_ = kTapInterval;
 		}
 	}
 
 	if (isFlying_)
 	{
-		// 飛行中: SPACEで上昇、左SHIFTで下降、どちらも押していなければその高さに留まる
 		float moveY = 0.0f;
 		if (Game::IO::Key::IsHeld(VK_SPACE)) moveY += 1.0f;
-		if (Game::IO::Key::IsHeld(VK_LSHIFT)) moveY -= 1.0f;
-		translate_.velocity.y = moveY * flyVerticalSpeed_;
+		if (Game::IO::Key::IsHeld(VK_CONTROL)) moveY -= 1.0f;
+		translate_.velocity.y = moveY * speed_;
 	}
 	else if (Game::IO::Key::IsHeld(VK_SPACE))
 	{

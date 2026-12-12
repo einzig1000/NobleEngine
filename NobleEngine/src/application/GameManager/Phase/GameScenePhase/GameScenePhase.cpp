@@ -56,12 +56,11 @@ void GameScenePhase::Update()
 	eventBus_->Update();
 
 	int32_t targetCameraID = c_player_;
-	Vector3 cameraPos = Game::Camera::Getter::GetWorldPosition(targetCameraID);
 
 	// キャラクターマネージャー更新
 	charcterManager_->Update(targetCameraID);
 	// マップ更新
-	map_->Update(targetCameraID, cameraPos);
+	map_->Update(targetCameraID);
 	// UI更新
 	uiManager_->Update(targetCameraID);
 

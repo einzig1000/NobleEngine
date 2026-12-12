@@ -453,7 +453,7 @@ void TestPhase::Update_Water()
 	waterColorCB_.motionIntensity = waterWaveCB_.motionIntensity;
 	waterColorCB_.mixProgress = 0.1f;
 
-	waterCameraCB_.cameraPositionWS = Game::Camera::Getter::GetWorldPosition(c_main_);
+	waterCameraCB_.cameraPositionWS = Game::Camera::Getter::GetEyePosition(c_main_);
 
 	water_->SetBRegisterData(0, ShaderType::VertexShader, &waterTransformCB_);
 	water_->SetBRegisterData(1, ShaderType::VertexShader, &waterWaveCB_);

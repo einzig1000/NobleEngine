@@ -64,7 +64,9 @@ private:
 
 	// 速度関連
 	CounterSec dashBufferTimer_;
-	bool dash_ = false;
+	// W二回連打の残り受付時間(0以下なら次に押したのが1回目)
+	float dashTapTimer_ = 0.0f;
+	bool isDash_ = false;
 	float normalSpeed_;
 	float dashSpeed_;
 
@@ -72,9 +74,6 @@ private:
 	bool isFlying_ = false;
 	// SPACE二回連打の残り受付時間(0以下なら次に押したのが1回目)
 	float flyTapTimer_ = 0.0f;
-	// 飛行中の横・縦の速度
-	float flySpeed_ = 0.0f;
-	float flyVerticalSpeed_ = 0.0f;
 
 
 	// 採掘ptの管理

@@ -197,6 +197,10 @@
     <ClCompile Include="src\application\System\ResourceLoader\Data\UI\Loader\UIDataLoader.cpp" />
     <ClCompile Include="src\application\System\ResourceLoader\Data\UI\Saver\UIDataSaver.cpp" />
     <ClCompile Include="src\application\GameObjects\Map\Terrain\Lod\SurfaceHeightTable.cpp" />
+    <ClCompile Include="src\application\GameObjects\Map\Terrain\VoxelMesh\VoxelMesh.cpp" />
+    <ClCompile Include="src\application\GameObjects\Map\Terrain\VoxelMesh\VoxelDrawList.cpp" />
+    <ClCompile Include="src\application\GameObjects\Map\Terrain\VoxelGpuPool\VoxelGpuPool.cpp" />
+    <ClCompile Include="src\application\GameObjects\Map\Terrain\VoxelSource\VoxelSource.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\engine\Editor\JobProfilerPanel\JobProfilerPanel.h" />
@@ -381,6 +385,10 @@
     <ClInclude Include="src\application\System\ResourceLoader\Data\UI\Loader\UIDataLoader.h" />
     <ClInclude Include="src\application\System\ResourceLoader\Data\UI\Saver\UIDataSaver.h" />
     <ClInclude Include="src\application\GameObjects\Map\Terrain\Lod\SurfaceHeightTable.h" />
+    <ClInclude Include="src\application\GameObjects\Map\Terrain\VoxelMesh\VoxelMesh.h" />
+    <ClInclude Include="src\application\GameObjects\Map\Terrain\VoxelMesh\VoxelDrawList.h" />
+    <ClInclude Include="src\application\GameObjects\Map\Terrain\VoxelGpuPool\VoxelGpuPool.h" />
+    <ClInclude Include="src\application\GameObjects\Map\Terrain\VoxelSource\VoxelSource.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="assets\shaders\Block\1.0.0\BlockMap.hlsli" />

@@ -65,9 +65,11 @@ namespace
 Terrain::Terrain()
 {
 	// 露出面ページを生成(1ページ = 48面)
-	facePagePool_ = std::make_unique<FaceDataPagePool>(240000);
-	// GPUスロットプールを生成
-	gpuSlotPool_ = std::make_unique<ChunkGpuSlotPool>(facePagePool_.get());
+	facePagePool_ = std::make_unique<FaceDataPagePool>(400000);
+	// 面を作る・描くためのGPUリソースを生成(区画 = 描く物の最大数、作業場 = 同時に面を作る最大数)
+	gpuPool_ = std::make_unique<VoxelGpuPool>(facePagePool_.get(), 3072, 64);
+	// 地形をまとめて描く描画表を生成
+	drawList_ = std::make_unique<VoxelDrawList>(facePagePool_.get(), gpuPool_.get());
 }
 
 Terrain::~Terrain()
@@ -85,13 +87,13 @@ void Terrain::Initialize()
 	chunkScheduled_.clear();
 }
 
-void Terrain::Update(int32_t cameraID, Vector3 centerPos)
+void Terrain::Update(int32_t cameraID)
 {
 	// 中心チャンク座標を更新
-	centerChunkPos_ = ChunkIndexByPosition(centerPos);
+	centerChunkPos_ = ChunkIndexByPosition(Game::Camera::Getter::GetEyePosition(cameraID));
 
-	// GPUスロットプールのフレーム開始
-	gpuSlotPool_->BeginFrame();
+	// GPUが使い終わった物をプールに戻す
+	gpuPool_->Update();
 
 	// アンロード待ちのチャンクを消す
 	UnloadChunks();
@@ -100,13 +102,18 @@ void Terrain::Update(int32_t cameraID, Vector3 centerPos)
 	ProcessChunkGenerationWithBudget();
 
 	if (lod_ && lod_->IsReady()) UpdateLod(cameraID);
+
+	// 描画表にカメラの行列を渡す
+	drawList_->UpdateCamera(cameraID);
 }
 
 void Terrain::Draw(int32_t renderTargetID)
 {
-	drawCount_ = 0;
-
-	if (lod_ && lod_->IsReady()) DrawLod(renderTargetID);
+	if (lod_ && lod_->IsReady())
+	{
+		lod_->Draw(*drawList_);
+		drawList_->Draw(renderTargetID);
+	}
 }
 
 void Terrain::UpdateLod(int32_t cameraID)
@@ -117,30 +124,23 @@ void Terrain::UpdateLod(int32_t cameraID)
 
 	std::erase_if(chunkScheduled_, [&](const Vector3int& chunkPos) { return !activeChunks.contains(chunkPos); });
 
+	// 無いチャンクを予約する
 	for (const Vector3int& chunkPos : activeChunks)
 	{
-		Chunk* chunk = GetChunk(chunkPos);
-		if (!chunk)
-		{
-			EnsureChunkScheduled(chunkPos);
-			continue;
-		}
-
-		const bool wasReady = chunk->IsReadyToDraw();
-		chunk->Update(cameraID);
-		// 描けるようになったら選び直す
-		if (!wasReady && chunk->IsReadyToDraw()) lod_->MarkDirty();
+		EnsureChunkScheduled(chunkPos);
 	}
-}
 
-void Terrain::DrawLod(int32_t renderTargetID)
-{
-	for (const Vector3int& chunkPos : lod_->GetVisibleChunks())
+	// 書き換わったチャンクを段0のノードに作り直してもらう
+	std::vector<Vector3int> changedChunks;
+	for (const auto& [chunkPos, chunk] : chunks)
 	{
-		Chunk* chunk = GetChunk(chunkPos);
-		if (chunk) { chunk->Draw(renderTargetID); drawCount_++; }
+		if (chunk->IsBlockIdsDirty()) changedChunks.push_back(chunkPos);
 	}
-	lod_->Draw(renderTargetID);
+	if (changedChunks.empty() || !lod_->TryBeginRebake(changedChunks, chunks)) return;
+	for (const Vector3int& chunkPos : changedChunks)
+	{
+		chunks.at(chunkPos)->ClearBlockIdsDirty();
+	}
 }
 
 void Terrain::DrawImGui()
@@ -148,39 +148,17 @@ void Terrain::DrawImGui()
 	ImGui::Begin("Terrain");
 	ImGui::Text("生成済みチャンク数 : %zu", chunks.size());
 	ImGui::Text("生成待ちチャンク数: %zu", chunkScheduled_.size());
-	ImGui::Text("描画中のチャンク数 : %d", drawCount_);
 	ImGui::Text("空きページ数 : %d", facePagePool_->GetFreePageCount());
 	ImGui::Text("ページ : 使用 %u / %u (最大使用 %u)", facePagePool_->GetUsedPageCount(), facePagePool_->GetTotalPageCount(), facePagePool_->GetPeakUsedPageCount());
-	ImGui::Text("GPUスロット : %zu 個 (空き %zu)", gpuSlotPool_->GetTotalCount(), gpuSlotPool_->GetFreeCount());
+	ImGui::Text("面数の区画 : 使用 %u / %u", gpuPool_->GetUsedRegionCount(), gpuPool_->GetRegionCount());
+	ImGui::Text("作業場 : 空き %zu / %zu", gpuPool_->GetFreeWorkspaceCount(), gpuPool_->GetWorkspaceCount());
+	ImGui::Text("描画表の行数 : %u", drawList_->GetLastRowCount());
 	ImGui::Text("このフレームの生成 : %d 個 / %.2f ms", lastGeneratedCount_, lastGenerationMs_);
 	ImGui::DragFloat("生成の時間予算(ms)", &generationBudgetMs_, 0.1f, 0.1f, 16.0f);
 	ImGui::Text("変更を記録したチャンク数 : %zu", editedBlocks_.size());
 	if (lod_) lod_->DrawImGui();
-
-
-	if (ImGui::Button("Save Map"))
-	{
-		for (int32_t dx = -10; dx <= 10; ++dx)
-		{
-			for (int32_t dy = -10; dy <= 10; ++dy)
-			{
-				for (int32_t dz = -10; dz <= 10; ++dz)
-				{
-					if (centerChunkPos_.y + dy < 0 || centerChunkPos_.y + dy >= Constexprs::kChunkStackHeight)
-					{
-						continue;
-					}
-
-					Vector3int chunkPos(dx, dy, dz);
-					EnsureChunkScheduled(chunkPos);
-				}
-			}
-		}
-	}
-
 	ImGui::End();
 }
-
 
 
 // マップのシード値を設定する
@@ -200,11 +178,8 @@ void Terrain::SetSeed(uint32_t seed)
 
 	terrainDataManager_.GetGenerator().SetSeed(seed);
 
-	lod_ = std::make_unique<LodTerrain>(terrainDataManager_.GetGenerator(), facePagePool_.get(), gpuSlotPool_.get());
-
-	gpuSlotPool_->CreateSlots(2500);
+	lod_ = std::make_unique<LodTerrain>(terrainDataManager_.GetGenerator(), facePagePool_.get(), gpuPool_.get());
 }
-
 
 // チャンク取得/生成
 Chunk* Terrain::GetChunk(const Vector3int& chunkPos) const
@@ -241,7 +216,7 @@ void Terrain::ProcessChunkGeneration(const Vector3int& cameraChunkPos)
 		chunkScheduled_.erase(pos);
 
 		// 新規生成
-		std::unique_ptr<Chunk> chunk = std::make_unique<Chunk>(terrainDataManager_.GetGenerator(), pos, facePagePool_.get(), gpuSlotPool_.get());
+		std::unique_ptr<Chunk> chunk = std::make_unique<Chunk>(terrainDataManager_.GetGenerator(), pos);
 
 
 		// 過去の編集を適用。一時敵な機能
@@ -270,52 +245,21 @@ void Terrain::ProcessChunkGeneration(const Vector3int& cameraChunkPos)
 
 		// チャンク登録
 		chunks[pos] = std::move(chunk);
-		if (lod_) lod_->MarkDirty();
 	}
 }
-
-// チャンク一括生成
-//void Terrain::GenerateChunks(Vector3 pos)
-//{
-//	centerChunkPos_ = ChunkIndexByPosition(pos);
-//
-//	// チャンク一括生成
-//	for (int32_t dx = -drawRadius_.x; dx <= drawRadius_.x; ++dx)
-//	{
-//		for (int32_t dy = -drawRadius_.y; dy <= drawRadius_.y; ++dy)
-//		{
-//			for (int32_t dz = -drawRadius_.z; dz <= drawRadius_.z; ++dz)
-//			{
-//				if (centerChunkPos_.y + dy < 0 || centerChunkPos_.y + dy >= Constexprs::kChunkStackHeight)
-//				{
-//					continue;
-//				}
-//	
-//				Vector3int chunkPos(centerChunkPos_.x + dx, centerChunkPos_.y + dy, centerChunkPos_.z + dz);
-//				Chunk* chunk = GetChunk(chunkPos);
-//				if (!chunk)
-//				{
-//					EnsureChunkScheduled(chunkPos);
-//					ProcessChunkGeneration(centerChunkPos_);
-//				}
-//			}
-//		}
-//	}
-//
-//	// GPUリソース一括確保
-//	size_t needSlotCount = 0;
-//	for (const auto& [chunkPos, chunk] : chunks)
-//	{
-//		if (!chunk->IsAllAir() && !chunk->HasGpuSlot()) ++needSlotCount;
-//	}
-//	gpuSlotPool_->CreateSlots(needSlotCount);
-//}
 
 // このチャンクを消すべきか
 bool Terrain::ShouldUnload(const Vector3int& chunkPos) const
 {
-	// 描いている・これから描くチャンクは消さない
+	// プレイヤーの周りのチャンクは消さない
 	if (lod_ && lod_->IsReady() && lod_->GetActiveChunks().contains(chunkPos)) return false;
+
+	// 掘ったチャンクとそのとなりは消さない
+	if (editedBlocks_.contains(chunkPos)) return false;
+	for (int32_t dir = 0; dir < 6; ++dir)
+	{
+		if (editedBlocks_.contains(chunkPos + kDirOffsets[dir])) return false;
+	}
 
 	return true;
 
@@ -323,16 +267,16 @@ bool Terrain::ShouldUnload(const Vector3int& chunkPos) const
 	//	std::abs(chunkPos.y - centerChunkPos_.y) > drawRadius_.y + unloadMargin_.y ||
 	//	std::abs(chunkPos.z - centerChunkPos_.z) > drawRadius_.z + unloadMargin_.z;
 }
+
 // アンロード待ちのチャンクを消す
 void Terrain::UnloadChunks()
 {
 	for (auto it = chunks.begin(); it != chunks.end();)
 	{
 		const Vector3int pos = it->first;
-		Chunk* chunk = it->second.get();
 
-		// 消す対象でない、またはGPUの処理待ちで今は消せないなら次へ(消せるようになるまで毎フレーム試す)
-		if (!ShouldUnload(pos) || !chunk->PrepareUnload())
+		// 消す対象でないなら次へ
+		if (!ShouldUnload(pos))
 		{
 			++it;
 			continue;
@@ -347,9 +291,7 @@ void Terrain::UnloadChunks()
 			}
 		}
 
-		// ~Chunk でページとGPUスロットが返る
 		it = chunks.erase(it);
-		if (lod_) lod_->MarkDirty();
 	}
 }
 

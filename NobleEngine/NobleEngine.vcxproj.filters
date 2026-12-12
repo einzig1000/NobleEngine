@@ -1126,6 +1126,10 @@
     <ClCompile Include="src\engine\JobSystem\JobTask\JobTask.cpp" />
     <ClCompile Include="src\engine\JobSystem\JobSystem.cpp" />
     <ClCompile Include="src\engine\Editor\JobProfilerPanel\JobProfilerPanel.cpp" />
+    <ClCompile Include="src\application\GameObjects\Map\Terrain\VoxelMesh\VoxelMesh.cpp" />
+    <ClCompile Include="src\application\GameObjects\Map\Terrain\VoxelGpuPool\VoxelGpuPool.cpp" />
+    <ClCompile Include="src\application\GameObjects\Map\Terrain\VoxelMesh\VoxelDrawList.cpp" />
+    <ClCompile Include="src\application\GameObjects\Map\Terrain\VoxelSource\VoxelSource.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="externals\FastNoiseLite\FastNoiseLite.h">
@@ -1660,6 +1664,10 @@
     <ClInclude Include="src\engine\JobSystem\JobSystem.h" />
     <ClInclude Include="src\engine\JobSystem\JobFuture.h" />
     <ClInclude Include="src\engine\Editor\JobProfilerPanel\JobProfilerPanel.h" />
+    <ClInclude Include="src\application\GameObjects\Map\Terrain\VoxelMesh\VoxelMesh.h" />
+    <ClInclude Include="src\application\GameObjects\Map\Terrain\VoxelGpuPool\VoxelGpuPool.h" />
+    <ClInclude Include="src\application\GameObjects\Map\Terrain\VoxelMesh\VoxelDrawList.h" />
+    <ClInclude Include="src\application\GameObjects\Map\Terrain\VoxelSource\VoxelSource.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="assets\shaders\Block\1.0.0\BlockMap.hlsli">

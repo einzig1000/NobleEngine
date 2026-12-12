@@ -1,10 +1,7 @@
 #include "Chunk.h"
-#include <GameObjects/Map/Terrain/FaceDataPagePool/FaceDataPagePool.h>
-#include <GameObjects/Map/Terrain/ChunkGpuSlotPool/ChunkGpuSlotPool.h>
 #include <Utilities/Json/JsonManager.h>
 #include <Utilities/Logger/Logger.h>
 #include <Utilities/functions.h>
-#include <App.h>
 #include <algorithm>
 
 namespace
@@ -41,94 +38,23 @@ namespace
 		return dist(rng);
 	}
 
-	AABB CreateAABB(const AABB& aabb, const Matrix4x4& worldMatrix)
+	// ブロックID配列(となり1ブロック分も含む)の番号
+	int32_t ToHaloIndex(const Vector3int& localIndex)
 	{
-		AABB result;
-
-		// ローカルAABBの8頂点
-		Vector3 corners[8] = {
-			{aabb.min.x, aabb.min.y, aabb.min.z},
-			{aabb.max.x, aabb.min.y, aabb.min.z},
-			{aabb.min.x, aabb.max.y, aabb.min.z},
-			{aabb.max.x, aabb.max.y, aabb.min.z},
-			{aabb.min.x, aabb.min.y, aabb.max.z},
-			{aabb.max.x, aabb.min.y, aabb.max.z},
-			{aabb.min.x, aabb.max.y, aabb.max.z},
-			{aabb.max.x, aabb.max.y, aabb.max.z},
-		};
-
-		// 8頂点をワールド空間に変換
-		Vector3 worldMin = Transform(corners[0], worldMatrix);
-		Vector3 worldMax = worldMin;
-		for (int32_t i = 1; i < 8; ++i)
-		{
-			Vector3 v = Transform(corners[i], worldMatrix);
-			worldMin.x = std::min(worldMin.x, v.x);
-			worldMin.y = std::min(worldMin.y, v.y);
-			worldMin.z = std::min(worldMin.z, v.z);
-			worldMax.x = std::max(worldMax.x, v.x);
-			worldMax.y = std::max(worldMax.y, v.y);
-			worldMax.z = std::max(worldMax.z, v.z);
-		}
-		result = AABB(worldMin, worldMax);
-
-		return result;
-	}
-
-	// ブロック単位の整数座標をワールド座標に変換する(シェーダーのBlockToWorld参照)
-	Vector3 BlockToWorld(const Vector3int& blockPos)
-	{
-		return Vector3{
-			static_cast<float>(blockPos.x) * Constexprs::kBlockSize,
-			static_cast<float>(blockPos.y) * Constexprs::kBlockSize,
-			static_cast<float>(blockPos.z) * Constexprs::kBlockSize };
+		const int32_t sizeX = Constexprs::kChunkBlockCountX + 2;
+		const int32_t sizeY = Constexprs::kChunkBlockCountY + 2;
+		return (localIndex.x + 1) + ((localIndex.y + 1) * sizeX) + ((localIndex.z + 1) * sizeX * sizeY);
 	}
 }
 
-Chunk::Chunk(const TerrainGenerator& generator, const Vector3int& chunkIndex, FaceDataPagePool* pagePool, ChunkGpuSlotPool* gpuPool)
-	: pagePool_(pagePool), gpuPool_(gpuPool)
+Chunk::Chunk(const TerrainGenerator& generator, const Vector3int& chunkIndex)
+	: chunkIndex_(chunkIndex)
 {
-	// チャンク情報保存
-	chunkIndex_ = chunkIndex;
-
-	chunkInfo_.chunkOriginBlockWorldIndex = Vector3int{
-		chunkIndex.x * Constexprs::kChunkBlockCountX,
-		chunkIndex.y * Constexprs::kChunkBlockCountY,
-		chunkIndex.z * Constexprs::kChunkBlockCountZ };
-
-	// カリング用のAABB
-	const Vector3int chunkBlockMax = chunkInfo_.chunkOriginBlockWorldIndex + Vector3int{
-		Constexprs::kChunkBlockCountX,
-		Constexprs::kChunkBlockCountY,
-		Constexprs::kChunkBlockCountZ };
-	chunkAABB_ = AABB(BlockToWorld(chunkInfo_.chunkOriginBlockWorldIndex), BlockToWorld(chunkBlockMax));
-
-	// blockIds_初期化
-	std::fill(std::begin(blockIds_), std::end(blockIds_), static_cast<uint32_t>(BlockID::Stone));
-
 	// 地形生成
 	CreateChunkData(generator);
 }
 
-Chunk::~Chunk()
-{
-	// 保有ページを返す
-	for (auto& pages : myPages_)
-	{
-		if (!pages.empty())
-		{
-			pagePool_->Release(pages);
-			pages.clear();
-		}
-	}
-
-	// GPUスロットを返す
-	if (gpu_)
-	{
-		gpuPool_->Release(gpu_);
-		gpu_ = nullptr;
-	}
-}
+Chunk::~Chunk() {}
 
 #pragma region 地形生成
 
@@ -139,9 +65,6 @@ void Chunk::CreateChunkData(const TerrainGenerator& generator)
 	//CreateChunkDataFromJson();
 	// 新規生成の場合							(ノイズに沿ってチャンクデータを生成)
 	CreateChunkDataNewly(generator);
-
-	// 初回なので無条件でメッシュ生成
-	blockIdsDirty_ = true;
 }
 
 // Jsonから読み込まれたデータを元にチャンクデータを生成
@@ -168,91 +91,21 @@ void Chunk::CreateChunkDataFromJson()
 }
 
 /// 新規生成されたチャンクデータを作成
-/// 新規生成されたチャンクデータを作成
 void Chunk::CreateChunkDataNewly(const TerrainGenerator& generator)
 {
-	// となりの1ブロックが地面かどうか(木は含めない。無い方に倒せば面が余分に出るだけで、穴にはならない)
-	auto GetGroundBlock = [&](int32_t worldX, int32_t worldY, int32_t worldZ, int32_t height) -> BlockID
-		{
-			const bool isGround = generator.IsInsideStar(worldX, worldZ) && worldY >= 0 && worldY < height;
-			return isGround ? BlockID::Stone : BlockID::Air;
-		};
+	// 段0のノードと同じ式で作る
+	generator.CreateChunkVoxels(chunkIndex_, blockIds_);
 
-	// 1. 地面
-	for (int32_t x = 0; x < Constexprs::kChunkBlockCountX; ++x)
-	{
-		for (int32_t z = 0; z < Constexprs::kChunkBlockCountZ; ++z)
-		{
-			// ワールド座標でのブロックインデックス
-			const int32_t worldX = chunkIndex_.x * Constexprs::kChunkBlockCountX + x;
-			const int32_t worldZ = chunkIndex_.z * Constexprs::kChunkBlockCountZ + z;
-
-			// この列の地表の高さ(y < height がブロック)
-			const int32_t height = generator.SurfaceHeight(worldX, worldZ);
-
-			// 土の厚さ
-			int32_t dirtThickness = int32_t(float(height) * 0.1f);
-			if (height - dirtThickness < 0) dirtThickness = height;
-
-			// 上下のとなり1ブロック分
-			SetBlockIDs(Vector3int(x, -1, z), GetGroundBlock(worldX, chunkIndex_.y * Constexprs::kChunkBlockCountY - 1, worldZ, height));
-			SetBlockIDs(Vector3int(x, Constexprs::kChunkBlockCountY, z), GetGroundBlock(worldX, (chunkIndex_.y + 1) * Constexprs::kChunkBlockCountY, worldZ, height));
-
-			for (int32_t y = 0; y < Constexprs::kChunkBlockCountY; ++y)
-			{
-				int32_t globalY = chunkIndex_.y * Constexprs::kChunkBlockCountY + y;
-				if (globalY < -1)
-				{
-					continue;
-				}
-				BlockID id;
-				if (globalY == 0)							id = BlockID::Bedrock;
-				else if (globalY < height - dirtThickness)	id = BlockID::Stone;
-				else if (globalY < height - 1)				id = BlockID::Dirt;
-				else if (globalY < height)					id = BlockID::Grass;
-				else										id = BlockID::Air;
-				blocks_[x][y][z] = id;
-			}
-		}
-	}
-
-	// 2. 木
-	generator.PlaceTrees(chunkIndex_, blocks_);
-
-	// 3. blockIds_に反映
+	// 3次元配列に写す
 	for (int32_t x = 0; x < Constexprs::kChunkBlockCountX; ++x)
 	{
 		for (int32_t y = 0; y < Constexprs::kChunkBlockCountY; ++y)
 		{
 			for (int32_t z = 0; z < Constexprs::kChunkBlockCountZ; ++z)
 			{
-				SetBlockIDs(Vector3int(x, y, z), blocks_[x][y][z]);
-				if (blocks_[x][y][z] != BlockID::Air) isAllAir_ = false;
+				blocks_[x][y][z] = static_cast<BlockID>(blockIds_[ToHaloIndex(Vector3int(x, y, z))]);
 			}
 		}
-	}
-
-	// 4. 横のとなり1ブロック分(となりのチャンクが無くても境目の面が正しく出るように、地形の式から埋めておく)
-	const int32_t originX = chunkIndex_.x * Constexprs::kChunkBlockCountX;
-	const int32_t originY = chunkIndex_.y * Constexprs::kChunkBlockCountY;
-	const int32_t originZ = chunkIndex_.z * Constexprs::kChunkBlockCountZ;
-	auto FillColumn = [&](int32_t x, int32_t z)
-		{
-			const int32_t height = generator.SurfaceHeight(originX + x, originZ + z);
-			for (int32_t y = 0; y < Constexprs::kChunkBlockCountY; ++y)
-			{
-				SetBlockIDs(Vector3int(x, y, z), GetGroundBlock(originX + x, originY + y, originZ + z, height));
-			}
-		};
-	for (int32_t i = 0; i < Constexprs::kChunkBlockCountX; ++i)
-	{
-		FillColumn(i, -1);
-		FillColumn(i, Constexprs::kChunkBlockCountZ);
-	}
-	for (int32_t i = 0; i < Constexprs::kChunkBlockCountZ; ++i)
-	{
-		FillColumn(-1, i);
-		FillColumn(Constexprs::kChunkBlockCountX, i);
 	}
 
 	//GenerateOres(param);
@@ -481,211 +334,6 @@ bool Chunk::IsNeighborExist(DirectionXYZ direction)
 
 #pragma endregion
 
-void Chunk::Update(int32_t cameraID)
-{
-	viewProjectionMatrix_ = Game::Camera::Getter::GetViewProjectionMatrix(cameraID);
-	inCamera_ = Game::Camera::InCamera(chunkAABB_, cameraID);
-
-	// GPUスロットを借りていなければ借りる
-	if (!gpu_)
-	{
-		// 全部空気・全部地中のチャンクはGPUを使わない(ブロックが変わったら借りる)
-		if (isAllAir_ || !hasOpenCell_) return;
-
-		// 空きスロットを借りる
-		gpu_ = gpuPool_->TryGetFreeSlot();
-		if (!gpu_) return;
-
-		// データ更新フラグ
-		blockIdsDirty_ = true;
-	}
-
-	switch (bakeState_)
-	{
-	case BakeState::Idle:
-	{
-		// ブロック配列に更新が来ている かつ 直前のWrite.CSをGPUが実行し終えている
-		// (Write.CSが読むblockIdsのアップロードバッファを、読み終わる前に上書きしないため)		
-		if (blockIdsDirty_ && IsLastWriteFinished())
-		{
-			blockIdsDirty_ = false;
-			DispatchCountPhase();
-		}
-		break;
-	}
-	case BakeState::WaitingForCount:
-	{
-		uint32_t totalFaces = 0;
-		// 面数の計算が終わったら
-		if (Game::Resource::TryGetReadbackResult(pendingReadbackToken_, &totalFaces, sizeof(uint32_t)))
-		{
-			// ページに面を書きこむ
-			FinishBakeWithPageAssignment(totalFaces);
-		}
-		break;
-	}
-	}
-}
-
-
-
-void Chunk::DispatchCountPhase()
-{
-	// blockIds_を更新
-	Game::Resource::UpdateData(gpu_->blockIDsResourceID, blockIds_);
-	// このベイクで使うblockIdsのSRVを記録
-	bakeBlockIdsSrv_ = Game::Resource::GetSRV(gpu_->blockIDsResourceID);
-
-
-	// 表示されてない側のスロットを更新
-	const int32_t unactiveSlot = 1 - activeSlot_;
-
-	// 面カウンタを0にリセット
-	Game::Resource::ZeroFillCompute(gpu_->faceWriteCounterResourceID, sizeof(uint32_t));
-
-
-
-	// このチャンクの総面数を計算
-	Vector2uint csHeapSlotTable = Vector2uint(
-		App::Data::Item::GetBlockInfoTableHeapSlot(),
-		bakeBlockIdsSrv_);
-	Vector3int toCSChunkInfo = Vector3int(Constexprs::kChunkBlockCountX, Constexprs::kChunkBlockCountY, Constexprs::kChunkBlockCountZ);
-	gpu_->countCompute->SetBRegisterData(0, &csHeapSlotTable);
-	gpu_->countCompute->SetBRegisterData(1, &toCSChunkInfo);
-	gpu_->countCompute->SetURegisterData(0, Game::Resource::GetUAV(gpu_->faceCountResourceID[unactiveSlot]));
-	gpu_->countCompute->SetURegisterData(1, Game::Resource::GetUAV(gpu_->faceWriteCounterResourceID));
-	gpu_->countCompute->SetURegisterData(2, Game::Resource::GetUAV(gpu_->groupOffsetResourceID[unactiveSlot]));
-	gpu_->countCompute->Dispatch();
-
-	// カウントした総面数をReadBack要請
-	pendingReadbackToken_ = Game::Resource::RequestReadback(gpu_->faceWriteCounterResourceID, sizeof(uint32_t));
-
-	// カウント待ち(ReadBack待ち)状態に遷移
-	bakeState_ = BakeState::WaitingForCount;
-}
-
-void Chunk::FinishBakeWithPageAssignment(uint32_t totalFaces)
-{
-	// 待機状態に遷移
-	bakeState_ = BakeState::Idle;
-
-	// 表示されてない側のスロットを更新
-	const int32_t unactiveSlot = 1 - activeSlot_;
-
-	// 描画面0だったら帰宅
-	if (totalFaces == 0)
-	{
-		isBakedOnce_ = true;
-		SwitchActiveSlot(unactiveSlot);
-		return;
-	}
-
-	// 最低限必要なページ数を計算して確保
-	uint32_t needPages = (totalFaces + FaceDataPagePool::kPageSize - 1) / FaceDataPagePool::kPageSize;
-	std::vector<uint32_t> pages = pagePool_->ClaimPages(needPages);
-	if (pages.empty())
-	{
-		Logger::Log("面ページが足りません。FaceDataPagePoolのページ数を増やしてください。");
-		blockIdsDirty_ = true;
-		return;
-	}
-
-	myPages_[unactiveSlot] = std::move(pages);
-
-
-	// ページ番号一覧を、このフレーム用のバッファに書き込む
-	Game::Resource::UpdateData(gpu_->myPagesResourceID[unactiveSlot], myPages_[unactiveSlot]);
-
-	// 取得したページに面を書きこむ
-	Vector4uint writeHeapSlotTable = Vector4uint(
-		App::Data::Item::GetBlockInfoTableHeapSlot(),
-		bakeBlockIdsSrv_,
-		Game::Resource::GetSRV(gpu_->groupOffsetResourceID[unactiveSlot]),
-		Game::Resource::GetSRV(gpu_->myPagesResourceID[unactiveSlot]));
-	Vector4uint writeChunkInfo = Vector4uint(
-		Constexprs::kChunkBlockCountX,
-		Constexprs::kChunkBlockCountY,
-		Constexprs::kChunkBlockCountZ,
-		FaceDataPagePool::kPageSize);
-	gpu_->writeCompute->SetBRegisterData(0, &writeHeapSlotTable);
-	gpu_->writeCompute->SetBRegisterData(1, &writeChunkInfo);
-	gpu_->writeCompute->SetURegisterData(0, Game::Resource::GetUAV(pagePool_->GetSharedResourceID()));
-	gpu_->writeCompute->Dispatch();
-
-	// GPUがWrite.CSを実行したフレーム番号を記録
-	lastWriteFrame_ = Game::Time::GetElapsedFrameTime();
-
-	// すぐに切り替える
-	SwitchActiveSlot(unactiveSlot);
-	isBakedOnce_ = true;
-}
-
-
-void Chunk::SwitchActiveSlot(int32_t newSlot)
-{
-	const int32_t oldSlot = activeSlot_;
-	if (oldSlot != newSlot && !myPages_[oldSlot].empty())
-	{
-		pagePool_->Release(myPages_[oldSlot]);
-		myPages_[oldSlot].clear();
-	}
-	activeSlot_ = newSlot;
-}
-
-bool Chunk::IsLastWriteFinished() const
-{
-	const uint32_t now = Game::Time::GetElapsedFrameTime();
-	return now - lastWriteFrame_ >= Constexprs::kFrameCount;
-}
-
-bool Chunk::PrepareUnload()
-{
-	if (bakeState_ == BakeState::WaitingForCount)
-	{
-		uint32_t discarded = 0;
-		if (!Game::Resource::TryGetReadbackResult(pendingReadbackToken_, &discarded, sizeof(uint32_t))) return false;
-		bakeState_ = BakeState::Idle;
-	}
-
-	// 最後のWrite.CSをGPUが実行し終わるまで待つ
-	return IsLastWriteFinished();
-}
-
-
-
-
-
-void Chunk::Draw(int32_t renderTargetID)
-{
-	// GPUスロットが無い || 画面外 || 面が無い
-	if (!gpu_ || !inCamera_ || myPages_[activeSlot_].empty()) return;
-
-
-	Game::Resource::UpdateData(gpu_->myPagesResourceID[activeSlot_], myPages_[activeSlot_]);
-
-
-
-	uint32_t asHeapSlotTable = Game::Resource::GetSRV(gpu_->faceCountResourceID[activeSlot_]);
-	gpu_->render->SetBRegisterData(0, ShaderType::AmplificationShader, &asHeapSlotTable);
-	gpu_->render->SetBRegisterData(1, ShaderType::AmplificationShader, &chunkInfo_);
-	gpu_->render->SetBRegisterData(2, ShaderType::AmplificationShader, &viewProjectionMatrix_);
-
-	Vector4uint msSrvIndexTable = Vector4uint(
-		App::Data::Item::GetBlockInfoTableHeapSlot(),
-		Game::Resource::GetSRV(pagePool_->GetSharedResourceID()),
-		Game::Resource::GetSRV(gpu_->faceCountResourceID[activeSlot_]),
-		Game::Resource::GetSRV(gpu_->groupOffsetResourceID[activeSlot_]));
-	Vector2uint msPagePoolTable = Vector2uint(
-		Game::Resource::GetSRV(gpu_->myPagesResourceID[activeSlot_]),
-		FaceDataPagePool::kPageSize);
-	gpu_->render->SetBRegisterData(0, ShaderType::MeshShader, &msSrvIndexTable);
-	gpu_->render->SetBRegisterData(1, ShaderType::MeshShader, &chunkInfo_);
-	gpu_->render->SetBRegisterData(2, ShaderType::MeshShader, &viewProjectionMatrix_);
-	gpu_->render->SetBRegisterData(3, ShaderType::MeshShader, &msPagePoolTable);
-
-	gpu_->render->Draw(renderTargetID);
-}
-
 BlockID* Chunk::GetBlockID(const Vector3int& pos)
 {
 	return &blocks_[pos.x][pos.y][pos.z];
@@ -746,12 +394,6 @@ BlockID* Chunk::GetBlockIDHelloNeighbor(const Vector3int& index)
 
 void Chunk::SetBlock(const Vector3int& localIndex, const BlockID id)
 {
-	// チャンク更新フラグ
-	blockIdsDirty_ = true;
-
-	// 空気以外が置かれたら次のUpdateでGPUスロットを借りる
-	if (id != BlockID::Air) isAllAir_ = false;
-
 	// 3次元配列に入れる
 	blocks_[localIndex.x][localIndex.y][localIndex.z] = id;
 	// 1次元配列に入れる
@@ -767,19 +409,16 @@ void Chunk::SetBlock(const Vector3int& localIndex, const BlockID id)
 }
 void Chunk::SetBlockIDs(const Vector3int& localIndex, BlockID id)
 {
-	const int32_t sizeX = Constexprs::kChunkBlockCountX + 2;
-	const int32_t sizeY = Constexprs::kChunkBlockCountY + 2;
-	const int32_t index = (localIndex.x + 1) + ((localIndex.y + 1) * sizeX) + ((localIndex.z + 1) * sizeX * sizeY);
-	blockIds_[index] = static_cast<uint32_t>(id);
-	blockIdsDirty_ = true;
+	// 変わらない時は作り直さない(となりとつないだ時に、同じ値を写すことが多い)
+	uint32_t& blockId = blockIds_[ToHaloIndex(localIndex)];
+	if (blockId == static_cast<uint32_t>(id)) return;
 
-	// 向こうが見えるブロックがあれば描く面があるかもしれない
-	if (id == BlockID::Air || id == BlockID::Glass) hasOpenCell_ = true;
+	blockId = static_cast<uint32_t>(id);
+	blockIdsDirty_ = true;
 }
 
 void Chunk::ApplyEdit(const Vector3int& localIndex, BlockID id)
 {
-	if (id != BlockID::Air) isAllAir_ = false;
 	blocks_[localIndex.x][localIndex.y][localIndex.z] = id;
 	SetBlockIDs(localIndex, id);
 }

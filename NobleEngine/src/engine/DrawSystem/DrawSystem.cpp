@@ -82,6 +82,7 @@ DrawSystem::DrawPacket DrawSystem::BuildDrawPacket(const RenderObject* renderObj
 	packet.useMeshShader = (renderObject->psoConfig_.ms != "unknown");
 	packet.modelID = renderObject->modelID_;
 	packet.instanceNum = renderObject->instanceNum_;
+	packet.meshGroupCountY = renderObject->meshGroupCountY_;
 	packet.rootValuePoolOffset = static_cast<uint32_t>(rootParamValuePool_.size());
 	packet.rootValuePoolSize = static_cast<uint32_t>(values.size());
 
@@ -127,7 +128,7 @@ void DrawSystem::DrawObject(const DrawPacket* packet)
 	// メッシュシェーダ使用かで分岐
 	if (packet->useMeshShader)
 	{
-		cmdList->DispatchMesh(packet->instanceNum, 1, 1);
+		cmdList->DispatchMesh(packet->instanceNum, packet->meshGroupCountY, 1);
 	}
 	else
 	{

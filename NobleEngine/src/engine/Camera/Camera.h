@@ -62,7 +62,7 @@ public:
     Matrix4x4 GetOrthoProjectionMatrix() const { return orthoProjectionMatrix_; }
     Matrix4x4 GetBillboardMatrix() const { return billboardMatrix_; }
     Vector3 GetCenter() const { return pose_.center; }
-    Vector3 GetTranslate() const { return pose_.eye; }
+    Vector3 GetEyePosition() const { return pose_.eye; }
     Vector3 GetCameraDirection() const { return cameraDirection_; }
     float GetDistance() const { return pose_.spherical.radius; }
     float GetPhi() const { return pose_.spherical.phi; }

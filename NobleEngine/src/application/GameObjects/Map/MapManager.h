@@ -12,7 +12,7 @@ public:
 	~MapManager();
 
 	void Initialize();
-	void Update(int32_t cameraID, Vector3 cameraPos);
+	void Update(int32_t cameraID);
 	void Draw(int32_t rt_Background, int32_t rt_Terrain);
 	void DrawImGui();
 

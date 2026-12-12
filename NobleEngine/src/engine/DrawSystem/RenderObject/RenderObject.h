@@ -30,8 +30,10 @@ public:
 public:
 	// PSO設定
 	GraphicsPSOConfig psoConfig_{};
-	// インスタンス数
+	// インスタンス数(メッシュシェーダーの時はDispatchMeshのX)
 	uint32_t instanceNum_ = 1;
+	// メッシュシェーダーの時のDispatchMeshのY
+	uint32_t meshGroupCountY_ = 1;
 	// モデルID
 	int32_t modelID_ = -1;
 
