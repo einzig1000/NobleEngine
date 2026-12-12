@@ -45,7 +45,8 @@ Player::~Player()
 
 void Player::Initialize()
 {
-	translate_.value = Vector3{ 0.0f, 200.0f, 0.0f };
+	//translate_.value = Vector3{ 0.0f, 200.0f, 0.0f };
+	translate_.value = Vector3{ 0.0f, 1000.0f, 0.0f };
 	translate_.velocity = Vector3{ 0.0f, -0.0f, 0.0f };
 	translate_.acceleration = Vector3{ 0.0f, Constexprs::kGravity, 0.0f };
 
@@ -67,6 +68,8 @@ void Player::Initialize()
 	isFlying_ = false;
 	flyTapTimer_ = 0.0f;
 
+	viewTheta_ = 0.0f;
+	viewPhi_ = 1.57f;
 
 	RegisterToMap();
 
@@ -335,6 +338,13 @@ void Player::SetViewCamera(int32_t cameraID)
 	c_viewCameraID_ = cameraID;
 	Game::Camera::Setter::CameraMode(CameraMode_ORBIT_FPS::FPS, c_viewCameraID_);
 	Game::Camera::Setter::EnableControl(false, c_viewCameraID_);
+}
+
+void Player::SyncViewCamera(int32_t cameraID)
+{
+	Game::Camera::Setter::ThetaTarget(viewTheta_, 0.0f, EaseType::LINEAR, cameraID);
+	Game::Camera::Setter::PhiTarget(viewPhi_, 0.0f, EaseType::LINEAR, cameraID);
+	Game::Camera::Setter::EyeTarget(ComputeEyePosition(), 0, EaseType::IN_BACK, cameraID);
 }
 
 Vector3 Player::ComputeEyePosition() const

@@ -36,5 +36,6 @@ private:
 	std::vector<std::unique_ptr<ICharacter>> enemies_;
 
 	bool ableMoveAll_ = true;
+	// 地形が完成したか(完成までキャラは更新しない)
+	bool isTerrainReady_ = false;
 };
-

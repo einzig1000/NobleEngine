@@ -27,6 +27,9 @@ enum class EventType
 	// 全モブの移動可能フラグ
 	AbleMoveAllCharacters,
 
+	// プレイヤー周りの地形が完成した
+	TerrainReady,
+
 	// ブロックが壊された
 	BlockDestroyed,
 

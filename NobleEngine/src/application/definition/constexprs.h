@@ -29,7 +29,8 @@ namespace Constexprs
 	static constexpr int32_t kLodRadiusXZ = 8;
 	static constexpr int32_t kLodRadiusY = 2;
 
-
+	// 落下速度の最大値
+	static constexpr float kMaxFallSpeed = 50.0f;
 
 	// ブロックのサイズ
 	static constexpr float kBlockSize = 0.1f;

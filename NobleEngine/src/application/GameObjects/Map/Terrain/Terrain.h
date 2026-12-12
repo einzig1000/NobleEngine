@@ -143,6 +143,8 @@ private:
 
 private:
 	EventBus* eventBus_ = nullptr;
+	// 地形の完成を知らせたか
+	bool isReadyNotified_ = false;
 
 	// マップデータ
 	std::unordered_map<Vector3int, std::unique_ptr<Chunk>, Vector3intHash> chunks;

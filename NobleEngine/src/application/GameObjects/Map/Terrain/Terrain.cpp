@@ -85,6 +85,8 @@ void Terrain::Initialize()
 	chunks.clear();
 	// chunkScheduled_ を clear
 	chunkScheduled_.clear();
+	// 完成をもう一度知らせる
+	isReadyNotified_ = false;
 }
 
 void Terrain::Update(int32_t cameraID)
@@ -101,7 +103,22 @@ void Terrain::Update(int32_t cameraID)
 	// 予約されているチャンクをgenerationBudgetMs_以内に最大限作る
 	ProcessChunkGenerationWithBudget();
 
-	if (lod_ && lod_->IsReady()) UpdateLod(cameraID);
+	if (lod_ && lod_->IsReady())
+	{
+		UpdateLod(cameraID);
+
+		// 読み込むチャンクが全部できたら1回だけ知らせる
+		if (!isReadyNotified_ && chunkScheduled_.empty())
+		{
+			isReadyNotified_ = true;
+			if (eventBus_)
+			{
+				Event event;
+				event.type = EventType::TerrainReady;
+				eventBus_->Notify(event);
+			}
+		}
+	}
 
 	// 描画表にカメラの行列を渡す
 	drawList_->UpdateCamera(cameraID);

@@ -43,6 +43,8 @@ public:
 	MiningPattern GetMiningPattern() const { return currentMining_->GetPattern(); }
 
 	void SetViewCamera(int32_t cameraID);
+	// 視点カメラだけをプレイヤーの目に合わせる
+	void SyncViewCamera(int32_t cameraID);
 
 	const Vector3& GetPosition() const { return translate_.value; }
 

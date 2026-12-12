@@ -79,6 +79,7 @@ void ICharacter::ApplyMove()
 	aabb = aabb + translate_.value;
 
 	translate_.velocity += translate_.acceleration * dt;	// 加速度を速度に反映
+	translate_.velocity.y = std::clamp(translate_.velocity.y, -Constexprs::kMaxFallSpeed, Constexprs::kMaxFallSpeed);
 	Vector3 movement = translate_.velocity * dt;			// 移動量を計算
 	const float requestedY = movement.y;					// 修正前のY軸移動量
 	const float stepUpHeight = stepUpBlockCount_ * Constexprs::kBlockSize;		// 自動で登れる段差の高さ

@@ -220,7 +220,7 @@ void HaveItem::Update(int32_t cameraID)
 
 void HaveItem::Draw(int32_t renderTextureID)
 {
-	if (render_->modelID_ >= 0)
+	if (render_->modelID_ >= 0 && Game::IO::Mouse::IsHeld(0))
 	{
 		render_->SetTRegisterData(0, ShaderType::VertexShader, modelData_->vertexHeapSlot);
 		render_->SetBRegisterData(0, ShaderType::VertexShader, &wvpMatrix_);

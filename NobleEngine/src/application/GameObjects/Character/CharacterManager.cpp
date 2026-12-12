@@ -17,6 +17,7 @@ CharacterManager::~CharacterManager()
 void CharacterManager::Initialize()
 {
 	enemies_.clear();
+	isTerrainReady_ = false;
 }
 
 void CharacterManager::SetViewCamera(int32_t cameraID)
@@ -36,8 +37,21 @@ void CharacterManager::Update(int32_t cameraID)
 			if (!flag) continue;
 			ableMoveAll_ = *flag;
 		}
+
+		// 地形完成イベント
+		if (!eventBus_->GetEvents(EventType::TerrainReady).empty())
+		{
+			isTerrainReady_ = true;
+		}
 	}
 	player_->CheckExternalEvents();
+
+	// 地形完成まではカメラだけ合わせる(地形はカメラ周りから作られるため)
+	if (!isTerrainReady_)
+	{
+		player_->SyncViewCamera(cameraID);
+		return;
+	}
 
 	// キャラ更新
 	if (ableMoveAll_)
