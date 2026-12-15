@@ -14,7 +14,7 @@
 AudioLoader::AudioLoader(AudioBank* bank)
 	: bank_(bank)
 {
-	defaultAudioID = LoadAudio("assets/engine/audio/SE/オーラ1.mp3");
+	defaultAudioID = LoadAudio("assets/engine/audio/bgm/AlwaysOnTheWay.mp3");
 }
 
 AudioLoader::~AudioLoader() {}
@@ -25,21 +25,21 @@ int32_t AudioLoader::LoadAudio(const std::string & filePath)
     int32_t audioID = bank_->IsAudioDataExist(filePath);
     if (audioID != -1) return audioID;
 
-    Logger::Log("オーディオ読み込み開始 :%s", filePath.c_str());
+    Logger::Info("オーディオ読み込み開始 :%s", filePath.c_str());
 
     std::unique_ptr<AudioData> data = std::make_unique<AudioData>();
 
 	// オーディオデータの読み込み
 	if (!LoadAudioFile(filePath, data.get()))
 	{
-        Logger::Log("読み込み失敗しました。デフォルトオーディオが使用されます。");
+        Logger::Warning("読み込み失敗しました。デフォルトオーディオが使用されます。");
 		return defaultAudioID;
 	}
 
     // マップに格納
     int32_t id = bank_->AllocateAudioID();
     bank_->AddAudioData(filePath, id, std::move(data));
-    Logger::Log("成功 ID: %u", id);
+    Logger::Info("成功 ID: %u", id);
 
     return id;
 }
@@ -53,56 +53,39 @@ bool AudioLoader::LoadAudioFile(const std::string& filePath, AudioData* data)
     // ソースリーダー(オーディオデータを読み取るためのインターフェース)の作成
     std::wstring wFilePath = StringConverter::Convert(filePath);
     hr = MFCreateSourceReaderFromURL(wFilePath.c_str(), nullptr, &pSourceReader);
-    if (FAILED(hr))
-    {
-        Logger::Log("オーディオファイルを開けませんでした: %s", filePath); return false; 
-
-    }
+    if (FAILED(hr)) { Logger::Error("オーディオファイルを開けませんでした: %s", filePath); return false; }
 
     // メディアファイルには 複数のストリーム（音声・動画・字幕など） が含まれていることがあるため音声を取得するよと設定しているらしい
     hr = pSourceReader->SetStreamSelection((DWORD)MF_SOURCE_READER_FIRST_AUDIO_STREAM, TRUE);
-    if (FAILED(hr)) { Logger::Log("取得ストリームの設定に失敗: %s", Logger::HrToString(hr)); return false; }
+    if (FAILED(hr)) { Logger::Error("取得ストリームの設定に失敗: %s", Logger::HrToString(hr)); return false; }
 
     // Media Foundation に対して、オーディオストリームをPCM形式にデコードするように要求
     Microsoft::WRL::ComPtr<IMFMediaType> pOutputMediaType;
     hr = MFCreateMediaType(&pOutputMediaType);
-    if (FAILED(hr)) { Logger::Log("PCM出力MFMediaTypeの作成に失敗: %s", Logger::HrToString(hr)); return false; }
+    if (FAILED(hr)) { Logger::Error("PCM出力MFMediaTypeの作成に失敗: %s", Logger::HrToString(hr)); return false; }
 
 
     hr = pOutputMediaType->SetGUID(MF_MT_MAJOR_TYPE, MFMediaType_Audio);
-    if (FAILED(hr)) { Logger::Log("PCM出力の主要タイプ設定に失敗: %s", Logger::HrToString(hr)); return false; }
+    if (FAILED(hr)) { Logger::Error("PCM出力の主要タイプ設定に失敗: %s", Logger::HrToString(hr)); return false; }
 
     hr = pOutputMediaType->SetGUID(MF_MT_SUBTYPE, MFAudioFormat_PCM);
-    if (FAILED(hr)) { Logger::Log("PCM出力のサブタイプ設定に失敗: %s", Logger::HrToString(hr)); return false; }
+    if (FAILED(hr)) { Logger::Error("PCM出力のサブタイプ設定に失敗: %s", Logger::HrToString(hr)); return false; }
 
     // 音声データがどんな形式(MP3,WAV,AACとか)で保存されているかを調べる
     hr = pSourceReader->SetCurrentMediaType((DWORD)MF_SOURCE_READER_FIRST_AUDIO_STREAM, nullptr, pOutputMediaType.Get());
-    if (FAILED(hr)) { Logger::Log("出力タイプをPCMに設定できませんでした: %s", Logger::HrToString(hr)); return false; }
+    if (FAILED(hr)) { Logger::Error("出力タイプをPCMに設定できませんでした: %s", Logger::HrToString(hr)); return false; }
 
     // Media FoundationがPCMフォーマットに変えたはずなので確認
     Microsoft::WRL::ComPtr<IMFMediaType> pActualMediaType;
     hr = pSourceReader->GetCurrentMediaType((DWORD)MF_SOURCE_READER_FIRST_AUDIO_STREAM, &pActualMediaType);
-    if (FAILED(hr)) { Logger::Log("実際のメディアタイプ取得に失敗: %s", Logger::HrToString(hr)); return false; }
+    if (FAILED(hr)) { Logger::Error("実際のメディアタイプ取得に失敗: %s", Logger::HrToString(hr)); return false; }
 
     UINT32 formatSize = 0;
     WAVEFORMATEX* wfx = nullptr;
     hr = MFCreateWaveFormatExFromMFMediaType(pActualMediaType.Get(), &wfx, &formatSize, 0);
-    if (FAILED(hr)) { Logger::Log("実際のメディアタイプのWAVEFORMATEX変換に失敗: %s", Logger::HrToString(hr)); return false; }
+    if (FAILED(hr)) { Logger::Error("実際のメディアタイプのWAVEFORMATEX変換に失敗: %s", Logger::HrToString(hr)); return false; }
     data->pWfx = wfx;
     data->wfxSize = formatSize;
-
-
-
-    //Logger::Log("--- WAVEFORMATEX Debug Info ---");
-    //Logger::Log("wFormatTag: 0x%X", data->pWfx->wFormatTag);
-    //Logger::Log("nChannels: %u", data->pWfx->nChannels);
-    //Logger::Log("nSamplesPerSec: %u", data->pWfx->nSamplesPerSec);
-    //Logger::Log("nAvgBytesPerSec: %u", data->pWfx->nAvgBytesPerSec);
-    //Logger::Log("nBlockAlign: %u", data->pWfx->nBlockAlign);
-    //Logger::Log("wBitsPerSample: %u", data->pWfx->wBitsPerSample);
-    //Logger::Log("cbSize: %u", data->pWfx->cbSize);
-    //Logger::Log("-------------------------------");
-
 
     // オーディオデータの読み込み
     DWORD currentBufferLength = 0;
@@ -130,30 +113,30 @@ bool AudioLoader::LoadAudioFile(const std::string& filePath, AudioData* data)
 
         if (FAILED(hr))
         {
-            Logger::Log("ReadSample FAILED: %s", Logger::HrToString(hr));
+            Logger::Error("ReadSample FAILED: %s", Logger::HrToString(hr));
             break;
         }
         if (streamFlags & MF_SOURCE_READERF_ENDOFSTREAM)
         {
-            Logger::Log("End of stream reached.");
+            Logger::Debug("End of stream reached.");
             break;
         }
         if (!pSample)
         {
-            Logger::Log("pSample is null but not end of stream.");
+            Logger::Warning("pSample is null but not end of stream.");
             break;
         }
 
 
         Microsoft::WRL::ComPtr<IMFMediaBuffer> pBuffer;
         hr = pSample->ConvertToContiguousBuffer(&pBuffer);
-        if (FAILED(hr)) { Logger::Log("ConvertToContiguousBuffer FAILED: %s", Logger::HrToString(hr)); break; }
+        if (FAILED(hr)) { Logger::Error("ConvertToContiguousBuffer FAILED: %s", Logger::HrToString(hr)); break; }
 
 
 
         BYTE* pAudioData = nullptr;
         hr = pBuffer->Lock(&pAudioData, nullptr, &currentBufferLength);
-        if (FAILED(hr)) { Logger::Log("Buffer Lock FAILED: %s", Logger::HrToString(hr)); break; }
+        if (FAILED(hr)) { Logger::Error("Buffer Lock FAILED: %s", Logger::HrToString(hr)); break; }
 
         if (currentBufferLength > 0)
         {
@@ -162,20 +145,15 @@ bool AudioLoader::LoadAudioFile(const std::string& filePath, AudioData* data)
             data->audioData.resize(cur + currentBufferLength);
             memcpy(data->audioData.data() + cur, pAudioData, currentBufferLength);
             totalAudioDataSize += currentBufferLength;
-            //Logger::Log("Read chunk: %u bytes. Total: %u bytes.", currentBufferLength, totalAudioDataSize);
         }
 
         hr = pBuffer->Unlock();
-        if (FAILED(hr)) { Logger::Log("Buffer Unlock FAILED: %s", Logger::HrToString(hr)); break; }
+        if (FAILED(hr)) { Logger::Error("Buffer Unlock FAILED: %s", Logger::HrToString(hr)); break; }
     }
-
-
-    //Logger::Log("Actual total audio data loaded: %u", totalAudioDataSize);
-    //Logger::Log("Final audioData.size(): %u", (uint32_t)data->audioData.size());
 
     if (hr != S_OK && hr != MF_E_END_OF_STREAM)
     {
-        Logger::Log("LoadAudioの失敗 HRESULT: 0x%X", hr);
+        Logger::Error("LoadAudioの失敗 HRESULT: 0x%X", hr);
         if (data->pWfx) { CoTaskMemFree(data->pWfx); data->pWfx = nullptr; data->wfxSize = 0; }
         return false;
     }

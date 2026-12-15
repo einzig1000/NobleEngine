@@ -27,7 +27,7 @@ int32_t StructuredBufferManager::CreateStatic(const void* data, size_t elementSi
 {
 	if (data == nullptr || elementSize == 0 || elementCount == 0)
 	{
-		Logger::Log("StructuredBufferManager::CreateStatic() dataがnullptr、またはelementSize/elementCountが0です");
+		Logger::Error("StructuredBufferManager::CreateStatic() dataがnullptr、またはelementSize/elementCountが0です");
 		return -1;
 	}
 
@@ -65,7 +65,7 @@ int32_t StructuredBufferManager::CreateCompute(size_t elementSize, size_t elemen
 {
 	if (elementSize == 0 || elementCount == 0)
 	{
-		Logger::Log("StructuredBufferManager::CreateCompute() elementSize/elementCountが0です");
+		Logger::Error("StructuredBufferManager::CreateCompute() elementSize/elementCountが0です");
 		return -1;
 	}
 
@@ -92,13 +92,13 @@ void StructuredBufferManager::UpdateData(int32_t resourceID, const void* data, s
 {
 	if (bufferTypeMap_.find(resourceID) == bufferTypeMap_.end())
 	{
-		Logger::Log("存在しないハンドルのStructuredBufferを更新しようとしました。");
+		Logger::Error("存在しないハンドルのStructuredBufferを更新しようとしました。");
 		return;
 	}
 	
 	if (bufferTypeMap_.at(resourceID) != BufferType::Dynamic)
 	{
-		Logger::Log("Dynamicのバッファ以外はUpdateDataできません");
+		Logger::Error("Dynamicのバッファ以外はUpdateDataできません");
 		return;
 	}
 
@@ -137,13 +137,13 @@ void StructuredBufferManager::ZeroFillCompute(int32_t resourceID, size_t bytes)
 {
 	if (bufferTypeMap_.find(resourceID) == bufferTypeMap_.end())
 	{
-		Logger::Log("存在しないハンドルのComputeOutputバッファをゼロクリアしようとしました。");
+		Logger::Error("存在しないハンドルのComputeOutputバッファをゼロクリアしようとしました。");
 		__debugbreak();
 		return;
 	}
 	if (bufferTypeMap_.at(resourceID) != BufferType::ComputeOutput)
 	{
-		Logger::Log("ComputeOutput以外のバッファはZeroFillComputeOutputできません");
+		Logger::Error("ComputeOutput以外のバッファはZeroFillComputeOutputできません");
 		__debugbreak();
 		return;
 	}
@@ -170,7 +170,7 @@ void StructuredBufferManager::Destroy(int32_t resourceID)
 	auto type = bufferTypeMap_.find(resourceID);
 	if (type == bufferTypeMap_.end())
 	{
-		Logger::Log("存在しないハンドルのStructuredBufferを解放しようとしました。");
+		Logger::Error("存在しないハンドルのStructuredBufferを解放しようとしました。");
 		return;
 	}
 
@@ -302,7 +302,7 @@ uint32_t StructuredBufferManager::GetSRV(int32_t resourceID) const
 	auto it = bufferTypeMap_.find(resourceID);
 	if (it == bufferTypeMap_.end())
 	{
-		Logger::Log("存在しないハンドルのStructuredBufferのSRVを取得しようとしました。");
+		Logger::Error("存在しないハンドルのStructuredBufferのSRVを取得しようとしました。");
 		__debugbreak();
 		return UINT32_MAX;
 	}
@@ -323,14 +323,14 @@ uint32_t StructuredBufferManager::GetUAV(int32_t resourceID) const
 	auto it = bufferTypeMap_.find(resourceID);
 	if (it == bufferTypeMap_.end())
 	{
-		Logger::Log("存在しないハンドルのStructuredBufferのUAVを取得しようとしました。");
+		Logger::Error("存在しないハンドルのStructuredBufferのUAVを取得しようとしました。");
 		__debugbreak();
 		return UINT32_MAX;
 	}
 
 	if (it->second != BufferType::ComputeOutput)
 	{
-		Logger::Log("ComputeOutputのバッファ以外はUAVを取得できません");
+		Logger::Error("ComputeOutputのバッファ以外はUAVを取得できません");
 		__debugbreak();
 		return UINT32_MAX;
 	}
@@ -342,7 +342,7 @@ ID3D12Resource* StructuredBufferManager::GetResource(int32_t resourceID) const
 {
 	if (bufferTypeMap_.find(resourceID) == bufferTypeMap_.end())
 	{
-		Logger::Log("存在しないハンドルのStructuredBufferのResourceを取得しようとしました。");
+		Logger::Error("存在しないハンドルのStructuredBufferのResourceを取得しようとしました。");
 		return nullptr;
 	}
 
@@ -362,12 +362,12 @@ int32_t StructuredBufferManager::RequestReadback(int32_t resourceID, size_t byte
 {
 	if (bufferTypeMap_.find(resourceID) == bufferTypeMap_.end())
 	{
-		Logger::Log("存在しないハンドルの読み戻しを要求しようとしました。");
+		Logger::Error("存在しないハンドルの読み戻しを要求しようとしました。");
 		return -1;
 	}
 	if (bufferTypeMap_.at(resourceID) != BufferType::ComputeOutput)
 	{
-		Logger::Log("ComputeOutput以外のバッファは読み戻しできません");
+		Logger::Error("ComputeOutput以外のバッファは読み戻しできません");
 		return -1;
 	}
 
@@ -438,7 +438,7 @@ bool StructuredBufferManager::TryGetReadbackResult(int32_t readbackToken, void* 
 	HRESULT hr = pending.readbackResource->Map(0, &readRange, &mapped);
 	if (FAILED(hr))
 	{
-		Logger::Log("読み戻しバッファのMapに失敗しました。");
+		Logger::Error("読み戻しバッファのMapに失敗しました。");
 		pendingReadbacks_.erase(it);
 		return false;
 	}
@@ -460,13 +460,13 @@ void StructuredBufferManager::TransitionToUAV(int32_t resourceID, ID3D12Graphics
 {
 	if (bufferTypeMap_.find(resourceID) == bufferTypeMap_.end())
 	{
-		Logger::Log("存在しないハンドルのStructuredBufferをUAVに遷移しようとしました。");
+		Logger::Error("存在しないハンドルのStructuredBufferをUAVに遷移しようとしました。");
 		return;
 	}
 
 	if (bufferTypeMap_.at(resourceID) != BufferType::ComputeOutput)
 	{
-		Logger::Log("ComputeOutputのバッファ以外はUAVに遷移できません");
+		Logger::Error("ComputeOutputのバッファ以外はUAVに遷移できません");
 		return;
 	}
 
@@ -483,13 +483,13 @@ void StructuredBufferManager::TransitionToSRV(int32_t resourceID, ID3D12Graphics
 {
 	if (bufferTypeMap_.find(resourceID) == bufferTypeMap_.end())
 	{
-		Logger::Log("存在しないハンドルのStructuredBufferをSRVに遷移しようとしました。");
+		Logger::Error("存在しないハンドルのStructuredBufferをSRVに遷移しようとしました。");
 		return;
 	}
 
 	if (bufferTypeMap_.at(resourceID) != BufferType::ComputeOutput)
 	{
-		Logger::Log("ComputeOutputのバッファ以外はSRVに遷移できません");
+		Logger::Error("ComputeOutputのバッファ以外はSRVに遷移できません");
 		return;
 	}
 

@@ -633,6 +633,8 @@ Microsoft::WRL::ComPtr<ID3D12PipelineState> PipelineStateManager::CreateGraphics
     rtvFormats.NumRenderTargets = 1;
     rtvFormats.RTFormats[0] = DXGI_FORMAT_R8G8B8A8_UNORM_SRGB;
     stream.pRTVFormats = rtvFormats;
+    // メッシュシェーダーでも必ず入れる(古いWindowsのD3D12は未設定のままだとPSOの作成に失敗する)
+    stream.PrimitiveTopologyType = ToTopologyType(cfg.topology);
 
     std::vector<InputElement> inputLayout;
     std::vector<D3D12_INPUT_ELEMENT_DESC> inputElementDescs;
@@ -655,7 +657,6 @@ Microsoft::WRL::ComPtr<ID3D12PipelineState> PipelineStateManager::CreateGraphics
         std::wstring vsPath = StringConverter::Convert(cfg.vs);
         auto vsBlob = GetShaderBlob(vsPath.c_str(), ShaderType::VertexShader);
         stream.VS = CD3DX12_SHADER_BYTECODE(vsBlob->GetBufferPointer(), vsBlob->GetBufferSize());
-        stream.PrimitiveTopologyType = ToTopologyType(cfg.topology);
 
         inputLayout = ShaderReflection::GetInputLayoutFromShader(vsBlob.Get());
         inputElementDescs;
@@ -767,7 +768,7 @@ Microsoft::WRL::ComPtr<IDxcBlob> PipelineStateManager::CompileShader(const std::
     // コンパイルエラーではなくdxcが起動出来ないなど致命的な状況
 	if (FAILED(hr))
 	{
-		Logger::Log("シェーダーのコンパイルに失敗しました。多分dxcが起動できていません。");
+		Logger::Error("シェーダーのコンパイルに失敗しました。多分dxcが起動できていません。");
 		assert(false);
 		return nullptr;
 	}
@@ -782,7 +783,7 @@ Microsoft::WRL::ComPtr<IDxcBlob> PipelineStateManager::CompileShader(const std::
 
     if (shaderError != nullptr && shaderError->GetStringLength() != 0)
     {
-		Logger::Log("シェーダーのコンパイルに警告・エラーが出ました。%s", (const char*)shaderError->GetStringPointer());
+		Logger::Error("シェーダーのコンパイルに警告・エラーが出ました。%s", (const char*)shaderError->GetStringPointer());
         assert(false);
     }
 
@@ -803,12 +804,12 @@ Microsoft::WRL::ComPtr<IDxcBlob> PipelineStateManager::CompileShader(const std::
     }
     if (FAILED(hr) || shaderBlob == nullptr)
     {
-        Logger::Log("シェーダーのコンパイルに失敗しました。");
+        Logger::Error("シェーダーのコンパイルに失敗しました。");
         assert(false);
         return nullptr;
     }
     // 成功したログを出す;
-    Logger::Log("成功");
+    Logger::Info("成功");
     // 実行用のバイナリを返却
     return shaderBlob;
 }
@@ -825,7 +826,7 @@ RootLayout PipelineStateManager::BuildRootLayout(std::vector<RootParam> params, 
         const bool inserted = layout.hashToIndex.emplace(layout.params[i].hash, i).second;
         if (!inserted)
         {
-            Logger::Log("PipelineStateManager::BuildRootLayout() ルートパラメータのハッシュが衝突しました");
+            Logger::Error("PipelineStateManager::BuildRootLayout() ルートパラメータのハッシュが衝突しました");
             assert(false);
         }
     }

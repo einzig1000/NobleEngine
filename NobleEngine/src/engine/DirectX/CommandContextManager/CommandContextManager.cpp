@@ -3,7 +3,7 @@
 
 CommandContextManager::CommandContextManager(ID3D12Device2* device)
 {
-    Logger::Log("コンストラクタ実行開始 : CommandContextManager");
+    Logger::Info("コンストラクタ実行開始 : CommandContextManager");
 
     D3D12_COMMAND_QUEUE_DESC commandQueueDesc = {};
     commandQueueDesc.Type = D3D12_COMMAND_LIST_TYPE_DIRECT;
@@ -15,21 +15,33 @@ CommandContextManager::CommandContextManager(ID3D12Device2* device)
     for (UINT i = 0; i < Constexprs::kFrameCount; ++i)
     {
         hr = device->CreateCommandAllocator(D3D12_COMMAND_LIST_TYPE_DIRECT, IID_PPV_ARGS(&commandAllocators[i]));
-        assert(SUCCEEDED(hr));
+		if (FAILED(hr))
+		{
+			Logger::Error("CommandAllocatorの作成に失敗しました。");
+			continue;
+		}
 
 		hr = device->CreateCommandList(0, D3D12_COMMAND_LIST_TYPE_DIRECT, commandAllocators[i].Get(), nullptr, IID_PPV_ARGS(&commandList[i]));
-		assert(SUCCEEDED(hr));
+        if (FAILED(hr))
+        {
+			Logger::Error("CommandListの作成に失敗しました。");
+			continue;
+        }
 
 		hr = commandList[i]->Close();    // コマンドリストは最初クローズしておく
-        assert(SUCCEEDED(hr));
+        if (FAILED(hr))
+        {
+            Logger::Error("CommandListのクローズに失敗しました。");
+            continue;
+        }
     }
 
-    Logger::Log("成功");
+    Logger::Info("成功");
 }
 
 CommandContextManager::~CommandContextManager()
 {
-    Logger::Log("デストラクタ実行成功 : CommandContextManager");
+    Logger::Info("デストラクタ実行成功 : CommandContextManager");
 }
 
 void CommandContextManager::ResetCommandList(UINT frameIndex)

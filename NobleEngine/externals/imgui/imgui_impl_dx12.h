@@ -64,6 +64,17 @@ IMGUI_IMPL_API bool     ImGui_ImplDX12_Init(ID3D12Device* device, int num_frames
 IMGUI_IMPL_API bool     ImGui_ImplDX12_CreateDeviceObjects();
 IMGUI_IMPL_API void     ImGui_ImplDX12_InvalidateDeviceObjects();
 
+// NobleEngine: sync with the application's main queue for secondary viewports.
+// Pass a pointer to this as the 2nd argument of ImGui::RenderPlatformWindowsDefault().
+// - Each viewport queue waits (on GPU) until MainFence reaches MainFenceValue before drawing.
+// - MainQueue waits (on GPU) until each viewport has finished drawing, before the next frame's work.
+struct ImGui_ImplDX12_RenderWindowArgs
+{
+    ID3D12CommandQueue* MainQueue;
+    ID3D12Fence* MainFence;
+    UINT64                      MainFenceValue;
+};
+
 // [BETA] Selected render state data shared with callbacks.
 // This is temporarily stored in GetPlatformIO().Renderer_RenderState during the ImGui_ImplDX12_RenderDrawData() call.
 // (Please open an issue if you feel you need access to more data)

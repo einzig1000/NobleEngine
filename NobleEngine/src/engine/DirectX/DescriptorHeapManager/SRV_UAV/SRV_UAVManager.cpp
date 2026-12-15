@@ -4,7 +4,7 @@
 
 SRV_UAVManager::SRV_UAVManager(ID3D12Device2* device)
     : device_(device)
-    , heap_(device, D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV, 1024 * 16 * 8, true, "SRV/UAV")
+    , heap_(device, D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV, 1024, true, "SRV/UAV")
 {
     Logger::Info("コンストラクタ実行成功 : SRV_UAVManager");
 }

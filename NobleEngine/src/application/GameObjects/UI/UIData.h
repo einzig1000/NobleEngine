@@ -28,6 +28,7 @@ enum class UIElementType
 	Pause,
 	MiningMode,
 	MiningPointGauge,
+	ControlsGuide,
 
 	MAX
 };

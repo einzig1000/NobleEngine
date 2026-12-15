@@ -39,7 +39,7 @@ ImGuiManager::ImGuiManager(DirectXManager* dxManager, WindowManager* windowManag
 	}
 
 #ifdef _RELEASE
-	isDraw_ = false;
+	//isDraw_ = false;
 #endif
 
 	// imguiのスタイルを設定
@@ -100,17 +100,54 @@ void ImGuiManager::Draw()
 
 void ImGuiManager::DrawPlatformWindows()
 {
+	// マルチビューポート関連の更新を行う
 	ImGui::UpdatePlatformWindows();
 
-	// Viewports[0]はゲームのウィンドウ自身。1つしか無い = 外に出ている窓が無い
-	if (ImGui::GetPlatformIO().Viewports.Size <= 1) return;
+	ImGuiPlatformIO& platformIO = ImGui::GetPlatformIO();
 
-	// 外の窓はImGuiが窓ごとに作った別のコマンドキューで描かれ、メインのキューの完了を待たない。
-	// ゲーム画面のレンダーテクスチャを外の窓に映した時に書き込み途中を読まないよう、ここでGPUを待つ
-	dxManager_->GetSynchronizationManager()->WaitForGPU();
+	const bool isSwitched = (isDraw_ != wasDraw_);
+	wasDraw_ = isDraw_;
+
+	// Viewports[0]はゲームのウィンドウ自身。 Viewports[1]以降をImGuiが占有する
+	for (int i = 1; i < platformIO.Viewports.Size; i++)
+	{
+		HWND hwnd = static_cast<HWND>(platformIO.Viewports[i]->PlatformHandle);
+		if (hwnd == nullptr) continue;
+
+		if (isDraw_)
+		{
+			// 変更した瞬間だけShowWindowする
+			if (isSwitched)
+			{
+				// フォーカスを奪わないようにSW_SHOWNAで出す
+				ShowWindow(hwnd, SW_SHOWNA);
+			}
+		}
+		else
+		{
+			// 隠すのは毎フレーム確かめる
+			if (IsWindowVisible(hwnd) != FALSE)
+			{
+				ShowWindow(hwnd, SW_HIDE);
+			}
+		}
+	}
+
+	if (!isDraw_) return;
+
+	// 外に出ている窓が無い
+	if (platformIO.Viewports.Size <= 1) return;
+
+	// 外の窓のキューとメインのキューをGPU上で待ち合わせる(CPUは止めない)
+	// ・外の窓は、メインがこのフレームのRTを書き終わってから読む
+	// ・メインの次のフレームは、外の窓がRTを読み終わってから書く
+	ImGui_ImplDX12_RenderWindowArgs args = {};
+	args.MainQueue = dxManager_->GetCommandContextManager()->GetCommandQueue();
+	args.MainFence = dxManager_->GetSynchronizationManager()->GetFence();
+	args.MainFenceValue = dxManager_->GetSynchronizationManager()->GetCurrentFenceValue();
 
 	// 外に出た窓の描画とPresent
-	ImGui::RenderPlatformWindowsDefault();
+	ImGui::RenderPlatformWindowsDefault(nullptr, &args);
 }
 
 void ImGuiManager::Finalize()

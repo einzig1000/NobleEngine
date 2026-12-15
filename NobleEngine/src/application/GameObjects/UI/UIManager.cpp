@@ -16,6 +16,7 @@
 #include "UIElement/MiningMode/MiningMode.h"
 #include "UIElement/MiningPointGauge/MiningPointGaugeUI.h"
 #include "UIElement/SkillTree/SkillTree.h"
+#include "UIElement/ControlsGuide/ControlsGuide.h"
 
 
 UIManager::UIManager()
@@ -31,6 +32,7 @@ UIManager::UIManager()
 	elements_[static_cast<size_t>(UIElementType::MiningMode)] = std::make_unique<MiningMode>();
 	elements_[static_cast<size_t>(UIElementType::MiningPointGauge)] = std::make_unique<MiningPointGaugeUI>();
 	elements_[static_cast<size_t>(UIElementType::SkillTree)] = std::make_unique<SkillTree>();
+	elements_[static_cast<size_t>(UIElementType::ControlsGuide)] = std::make_unique<ControlsGuide>();
 
 
 
@@ -100,6 +102,12 @@ void UIManager::Initialize()
 
 void UIManager::Update(int32_t cameraID)
 {
+	// 今の画面に関係なく、全要素にイベントを読ませる
+	for (const auto& element : elements_)
+	{
+		element->ReadEvents();
+	}
+
 	if (currentScreen_)
 	{
 		currentScreen_->Update(cameraID);

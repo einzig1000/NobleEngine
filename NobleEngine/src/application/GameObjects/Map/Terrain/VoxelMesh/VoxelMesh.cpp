@@ -146,7 +146,7 @@ bool VoxelMesh::DispatchWrite(uint32_t totalFaces)
 	std::vector<uint32_t> pages = pagePool_->ClaimPages(needPages);
 	if (pages.empty())
 	{
-		Logger::Log("面ページが足りません。FaceDataPagePoolのページ数を増やしてください。");
+		Logger::Error("面ページが足りません。FaceDataPagePoolのページ数を増やしてください。");
 		gpuPool_->ReleaseRegion(bakingRegion_);
 		bakingRegion_ = -1;
 		return false;

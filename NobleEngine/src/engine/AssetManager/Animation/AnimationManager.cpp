@@ -3,16 +3,16 @@
 
 AnimationManager::AnimationManager(DirectXManager* dxManager)
 {
-	Logger::Log("コンストラクタ実行開始 : AnimationManager");
+	Logger::Info("コンストラクタ実行開始 : AnimationManager");
 
 	bank_ = std::make_unique<AnimationBank>();
 	loader_ = std::make_unique<AnimationLoader>(dxManager, bank_.get());
 	computer_ = std::make_unique<AnimationComputer>(bank_.get());
 
-	Logger::Log("成功");
+	Logger::Info("成功");
 }
 
 AnimationManager::~AnimationManager()
 {
-	Logger::Log("デストラクタ実行成功 : AnimationManager");
+	Logger::Info("デストラクタ実行成功 : AnimationManager");
 }

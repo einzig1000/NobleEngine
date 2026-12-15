@@ -110,9 +110,10 @@ struct ImGui_ImplDX12_RenderBuffers
 // Buffers used for secondary viewports created by the multi-viewports systems
 struct ImGui_ImplDX12_FrameContext
 {
-    ID3D12CommandAllocator*         CommandAllocator;
-    ID3D12Resource*                 RenderTarget;
+    ID3D12CommandAllocator* CommandAllocator;
+    ID3D12Resource* RenderTarget;
     D3D12_CPU_DESCRIPTOR_HANDLE     RenderTargetCpuDescriptors;
+    UINT64                          FenceValue;     // NobleEngine: fence value signaled when the GPU finished this slot
 };
 
 // Helper structure we store in the void* RendererUserData field of each ImGuiViewport to easily retrieve our backend data.
@@ -121,19 +122,20 @@ struct ImGui_ImplDX12_FrameContext
 struct ImGui_ImplDX12_ViewportData
 {
     // Window
-    ID3D12CommandQueue*             CommandQueue;
-    ID3D12GraphicsCommandList*      CommandList;
-    ID3D12DescriptorHeap*           RtvDescHeap;
-    IDXGISwapChain3*                SwapChain;
-    ID3D12Fence*                    Fence;
+    ID3D12CommandQueue* CommandQueue;
+    ID3D12GraphicsCommandList* CommandList;
+    ID3D12DescriptorHeap* RtvDescHeap;
+    IDXGISwapChain3* SwapChain;
+    ID3D12Fence* Fence;
     UINT64                          FenceSignaledValue;
     HANDLE                          FenceEvent;
     UINT                            NumFramesInFlight;
-    ImGui_ImplDX12_FrameContext*    FrameCtx;
+    ImGui_ImplDX12_FrameContext* FrameCtx;
+    ID3D12CommandQueue* MainQueue;      // NobleEngine: main queue that waited on our fence (not owned)
 
     // Render buffers
     UINT                            FrameIndex;
-    ImGui_ImplDX12_RenderBuffers*   FrameRenderBuffers;
+    ImGui_ImplDX12_RenderBuffers* FrameRenderBuffers;
 
     ImGui_ImplDX12_ViewportData(UINT num_frames_in_flight)
     {
@@ -146,6 +148,7 @@ struct ImGui_ImplDX12_ViewportData
         FenceEvent = nullptr;
         NumFramesInFlight = num_frames_in_flight;
         FrameCtx = new ImGui_ImplDX12_FrameContext[NumFramesInFlight];
+        MainQueue = nullptr;
         FrameIndex = UINT_MAX;
         FrameRenderBuffers = new ImGui_ImplDX12_RenderBuffers[NumFramesInFlight];
 
@@ -153,6 +156,7 @@ struct ImGui_ImplDX12_ViewportData
         {
             FrameCtx[i].CommandAllocator = nullptr;
             FrameCtx[i].RenderTarget = nullptr;
+            FrameCtx[i].FenceValue = 0;
 
             // Create buffers with a default size (they will later be grown as needed)
             FrameRenderBuffers[i].IndexBuffer = nullptr;
@@ -1073,6 +1077,14 @@ static void ImGui_ImplDX12_DestroyWindow(ImGuiViewport* viewport)
     {
         ImGui_WaitForPendingOperations(vd);
 
+        // NobleEngine: the main queue may still have a pending Wait() on our fence. Let it pass before releasing the fence.
+        if (vd->MainQueue != nullptr && vd->Fence != nullptr && vd->FenceEvent != nullptr)
+        {
+            vd->MainQueue->Signal(vd->Fence, ++vd->FenceSignaledValue);
+            vd->Fence->SetEventOnCompletion(vd->FenceSignaledValue, vd->FenceEvent);
+            ::WaitForSingleObject(vd->FenceEvent, INFINITE);
+        }
+
         SafeRelease(vd->CommandQueue);
         SafeRelease(vd->CommandList);
         SafeRelease(vd->SwapChain);
@@ -1115,12 +1127,23 @@ static void ImGui_ImplDX12_SetWindowSize(ImGuiViewport* viewport, ImVec2 size)
     }
 }
 
-static void ImGui_ImplDX12_RenderWindow(ImGuiViewport* viewport, void*)
+static void ImGui_ImplDX12_RenderWindow(ImGuiViewport* viewport, void* renderer_render_arg)
 {
     ImGui_ImplDX12_Data* bd = ImGui_ImplDX12_GetBackendData();
     ImGui_ImplDX12_ViewportData* vd = (ImGui_ImplDX12_ViewportData*)viewport->RendererUserData;
+    const ImGui_ImplDX12_RenderWindowArgs* args = (const ImGui_ImplDX12_RenderWindowArgs*)renderer_render_arg; // NobleEngine
 
-    ImGui_ImplDX12_FrameContext* frame_context = &vd->FrameCtx[vd->FrameIndex % bd->numFramesInFlight];
+    // NobleEngine: use the same slot as ImGui_ImplDX12_RenderDrawData() (it increments FrameIndex first),
+    // so one wait covers both the command allocator and the vertex/index buffers.
+    ImGui_ImplDX12_FrameContext* frame_context = &vd->FrameCtx[(vd->FrameIndex + 1) % bd->numFramesInFlight];
+
+    // NobleEngine: wait only until the GPU finished the previous use of this slot (not the whole queue)
+    if (vd->Fence->GetCompletedValue() < frame_context->FenceValue)
+    {
+        vd->Fence->SetEventOnCompletion(frame_context->FenceValue, vd->FenceEvent);
+        ::WaitForSingleObject(vd->FenceEvent, INFINITE);
+    }
+
     UINT back_buffer_idx = vd->SwapChain->GetCurrentBackBufferIndex();
 
     const ImVec4 clear_color = ImVec4(0.0f, 0.0f, 0.0f, 1.0f);
@@ -1150,18 +1173,27 @@ static void ImGui_ImplDX12_RenderWindow(ImGuiViewport* viewport, void*)
     cmd_list->ResourceBarrier(1, &barrier);
     cmd_list->Close();
 
-    vd->CommandQueue->Wait(vd->Fence, vd->FenceSignaledValue);
+    // NobleEngine: do not read render textures before the main queue finished writing them (GPU-side wait, CPU keeps going)
+    if (args != nullptr)
+        vd->CommandQueue->Wait(args->MainFence, args->MainFenceValue);
     vd->CommandQueue->ExecuteCommandLists(1, (ID3D12CommandList* const*)&cmd_list);
     vd->CommandQueue->Signal(vd->Fence, ++vd->FenceSignaledValue);
+    frame_context->FenceValue = vd->FenceSignaledValue;
+
+    // NobleEngine: the main queue's next frame must not overwrite those render textures while we are still reading them
+    if (args != nullptr)
+    {
+        args->MainQueue->Wait(vd->Fence, vd->FenceSignaledValue);
+        vd->MainQueue = args->MainQueue;
+    }
 }
 
 static void ImGui_ImplDX12_SwapBuffers(ImGuiViewport* viewport, void*)
 {
     ImGui_ImplDX12_ViewportData* vd = (ImGui_ImplDX12_ViewportData*)viewport->RendererUserData;
 
+    // NobleEngine: no busy wait here. RenderWindow() waits per slot instead.
     vd->SwapChain->Present(0, 0);
-    while (vd->Fence->GetCompletedValue() < vd->FenceSignaledValue)
-        ::SwitchToThread();
 }
 
 void ImGui_ImplDX12_InitPlatformInterface()

@@ -29,5 +29,6 @@ private:
 	DirectXManager* dxManager_ = nullptr;
 	WindowManager* windowManager_ = nullptr;
 	bool isDraw_ = true;
+	bool wasDraw_ = true;
 };
 

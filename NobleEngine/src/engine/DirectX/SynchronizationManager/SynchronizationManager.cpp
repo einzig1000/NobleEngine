@@ -4,7 +4,7 @@
 SynchronizationManager::SynchronizationManager(ID3D12Device2* device)
     : currentFenceValue(0)
 {
-    Logger::Log("コンストラクタ実行開始 : SynchronizationManager");
+    Logger::Info("コンストラクタ実行開始 : SynchronizationManager");
     
     HRESULT hr = device->CreateFence(
         currentFenceValue,
@@ -18,7 +18,7 @@ SynchronizationManager::SynchronizationManager(ID3D12Device2* device)
     fenceEvent = CreateEvent(NULL, FALSE, FALSE, NULL);
     assert(fenceEvent != nullptr);
 
-    Logger::Log("成功");
+    Logger::Info("成功");
 }
 
 SynchronizationManager::~SynchronizationManager()
@@ -27,7 +27,7 @@ SynchronizationManager::~SynchronizationManager()
     {
         CloseHandle(fenceEvent);
     }
-    Logger::Log("デストラクタ実行成功 : SynchronizationManager");
+    Logger::Info("デストラクタ実行成功 : SynchronizationManager");
 }
 
 void SynchronizationManager::Signal(ID3D12CommandQueue* commandQueue, UINT frameIndex)

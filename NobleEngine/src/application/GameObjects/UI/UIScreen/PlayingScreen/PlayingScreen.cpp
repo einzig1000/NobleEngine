@@ -6,6 +6,7 @@ PlayingScreen::PlayingScreen()
 {
 	elementTypes_.push_back(UIElementType::Hotbar);
 	elementTypes_.push_back(UIElementType::MiningPointGauge);
+	elementTypes_.push_back(UIElementType::ControlsGuide);
 }
 
 PlayingScreen::~PlayingScreen()
