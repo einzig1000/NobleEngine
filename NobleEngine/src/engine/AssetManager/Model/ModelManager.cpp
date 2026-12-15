@@ -3,7 +3,7 @@
 
 ModelManager::ModelManager(DirectXManager* dxManager)
 {
-	Logger::Log("コンストラクタ実行開始 : ModelManager");
+	Logger::Info("コンストラクタ実行開始 : ModelManager");
 
 	// モデルバンク作成
 	bank_ = std::make_unique<ModelBank>();
@@ -12,10 +12,10 @@ ModelManager::ModelManager(DirectXManager* dxManager)
 	// モデルクリエイター作成
 	creator_ = std::make_unique<ModelCreator>(dxManager, bank_.get());
 
-	Logger::Log("成功");
+	Logger::Info("成功");
 }
 
 ModelManager::~ModelManager()
 {
-	Logger::Log("デストラクタ実行成功 : ModelManager");
+	Logger::Info("デストラクタ実行成功 : ModelManager");
 }

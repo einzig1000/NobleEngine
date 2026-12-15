@@ -9,19 +9,19 @@
 
 DeviceManager::DeviceManager()
 {
-    Logger::Log("コンストラクタ実行開始 : DeviceManager");
+    Logger::Info("コンストラクタ実行開始 : DeviceManager");
 
 #ifdef _DEBUG
     EnableDebugLayer();
 #endif
     InitializeDeviceInternal();
 
-    Logger::Log("成功");
+    Logger::Info("成功");
 }
 
 DeviceManager::~DeviceManager()
 {
-    Logger::Log("デストラクタ実行成功 : DeviceManager");
+    Logger::Info("デストラクタ実行成功 : DeviceManager");
 }
 
 void DeviceManager::EnableDebugLayer()
@@ -38,14 +38,22 @@ void DeviceManager::InitializeDeviceInternal()
 {
     Microsoft::WRL::ComPtr<IDXGIFactory7> dxgiFactory;
     HRESULT hr = CreateDXGIFactory(IID_PPV_ARGS(&dxgiFactory));
-    assert(SUCCEEDED(hr));
+	if (FAILED(hr))
+	{
+		Logger::Error("DXGIファクトリの作成に失敗しました。");
+		return;
+	}
 
     Microsoft::WRL::ComPtr<IDXGIAdapter4> useAdapter;
     for (UINT i = 0; dxgiFactory->EnumAdapterByGpuPreference(i, DXGI_GPU_PREFERENCE_HIGH_PERFORMANCE, IID_PPV_ARGS(&useAdapter)) != DXGI_ERROR_NOT_FOUND; ++i)
     {
         DXGI_ADAPTER_DESC3 adapterDesc;
         hr = useAdapter->GetDesc3(&adapterDesc);
-        assert(SUCCEEDED(hr));
+		if (FAILED(hr))
+		{
+			Logger::Error("アダプタの情報取得に失敗しました。");
+			continue;
+		}
         if (!(adapterDesc.Flags & DXGI_ADAPTER_FLAG3_SOFTWARE))
         {
             break;
@@ -84,10 +92,22 @@ void DeviceManager::InitializeDeviceInternal()
     }
 #endif
 
-	// メッシュシェーダー対応のデバイスかどうかをチェック
+    // メッシュシェーダー対応のデバイスかどうかをチェック
     D3D12_FEATURE_DATA_D3D12_OPTIONS7 options7 = {};
-    if (SUCCEEDED(device_->CheckFeatureSupport(D3D12_FEATURE_D3D12_OPTIONS7, &options7, sizeof(options7))))
+    hr = device_->CheckFeatureSupport(D3D12_FEATURE_D3D12_OPTIONS7, &options7, sizeof(options7));
+    if (FAILED(hr))
     {
-        isMeshShaderSupported_ = (options7.MeshShaderTier != D3D12_MESH_SHADER_TIER_NOT_SUPPORTED);
+        Logger::Error("D3D12_FEATURE_D3D12_OPTIONS7の取得に失敗しました。");
+        return;
     }
+    else
+	{
+		isMeshShaderSupported_ = (options7.MeshShaderTier != D3D12_MESH_SHADER_TIER_NOT_SUPPORTED);
+	}
+
+	// メッシュシェーダー非対応の場合はエラーログを出す
+	if (!isMeshShaderSupported_)
+	{
+		Logger::Error("Mesh Shader非対応");
+	}
 }

@@ -161,7 +161,7 @@ private:
 	std::unique_ptr<VoxelDrawList> drawList_;
 
 	// 1フレームでチャンク生成に使ってよい時間(ms)
-	float generationBudgetMs_ = 3.0f;
+	float generationBudgetMs_ = 10.0f;
 	// 直前のフレームで生成した数と、かかった時間(デバッグ表示用)
 	int32_t lastGeneratedCount_ = 0;
 	float lastGenerationMs_ = 0.0f;

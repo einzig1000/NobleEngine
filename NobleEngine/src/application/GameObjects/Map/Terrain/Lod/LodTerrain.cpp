@@ -183,7 +183,7 @@ bool LodTerrain::IsNodeReady(const NodeKey& key) const
 bool LodTerrain::CanCover(const NodeKey& key) const
 {
 	if (IsNodeReady(key)) return true;
-	if (!ancestors_.contains(key)) return false;
+	if (!ancestors_.contains(key) && !ShouldSplit(key)) return false;
 
 	for (int32_t i = 0; i < 8; ++i)
 	{

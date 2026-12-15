@@ -8,13 +8,15 @@
 #   -Build      : exe があっても毎回 Release ビルドしてから作る
 #   -OutputDir  : 出力先フォルダ（省略するとデスクトップ）
 #   -NoPrompt   : 途中の質問と最後の Enter 待ちをしない
+#   -SymbolStoreDir : exeとPDBの保管先（省略するとプロジェクトの1つ上のNobleEngineSymbols）
 #
 # ※ 日本語を含むので「UTF-8 (BOM付き)」で保存すること（BOM が無いと Windows PowerShell 5.1 で文字化けして動かない）
 
 param(
     [switch]$Build,
     [string]$OutputDir = "",
-    [switch]$NoPrompt
+    [switch]$NoPrompt,
+    [string]$SymbolStoreDir = ""
 )
 
 # エラーが起きたらその場で止める（コピーの失敗を見逃さないため）
@@ -144,6 +146,95 @@ function Get-NewestSource {
     return ($items | Sort-Object LastWriteTime -Descending | Select-Object -First 1)
 }
 
+# exeを読んで、ダンプがこのexeとPDBを探すときの鍵を取り出す
+#   ExeKey : タイムスタンプ(8桁16進) + イメージの大きさ(16進)
+#   PdbKey : PDBのGUID(32桁) + age(16進)
+#   PdbName: exeに記録されているPDBのファイル名
+function Get-SymbolKeys([string]$exePath) {
+    $bytes = [IO.File]::ReadAllBytes($exePath)
+    $pe = [BitConverter]::ToInt32($bytes, 0x3C)
+    if ([BitConverter]::ToUInt32($bytes, $pe) -ne 0x00004550) { throw "PE ファイルではありません: $exePath" }
+
+    $timeStamp     = [BitConverter]::ToUInt32($bytes, $pe + 8)
+    $sectionCount  = [BitConverter]::ToUInt16($bytes, $pe + 6)
+    $optionalSize  = [BitConverter]::ToUInt16($bytes, $pe + 20)
+    $optional      = $pe + 24
+    if ([BitConverter]::ToUInt16($bytes, $optional) -ne 0x20B) { throw "64bit の exe ではありません: $exePath" }
+    $sizeOfImage   = [BitConverter]::ToUInt32($bytes, $optional + 56)
+
+    # データディレクトリの6番目がデバッグ情報の場所（RVA）
+    $debugRva  = [BitConverter]::ToUInt32($bytes, $optional + 112 + 6 * 8)
+    $debugSize = [BitConverter]::ToUInt32($bytes, $optional + 112 + 6 * 8 + 4)
+    if ($debugRva -eq 0) { throw "exe にデバッグ情報がありません（/DEBUG でリンクされていない）: $exePath" }
+
+    # RVAをファイル内の位置に直す（セクション表で変換）
+    $debugOffset = -1
+    $sections = $optional + $optionalSize
+    for ($i = 0; $i -lt $sectionCount; $i++) {
+        $s = $sections + $i * 40
+        $virtualAddress = [BitConverter]::ToUInt32($bytes, $s + 12)
+        $rawSize        = [BitConverter]::ToUInt32($bytes, $s + 16)
+        $rawPointer     = [BitConverter]::ToUInt32($bytes, $s + 20)
+        if ($debugRva -ge $virtualAddress -and $debugRva -lt $virtualAddress + $rawSize) {
+            $debugOffset = $debugRva - $virtualAddress + $rawPointer
+            break
+        }
+    }
+    if ($debugOffset -lt 0) { throw "デバッグ情報の位置が分かりません: $exePath" }
+
+    # デバッグ情報の中からCodeView（種類2、RSDSで始まる）を探す
+    for ($entry = $debugOffset; $entry -lt $debugOffset + $debugSize; $entry += 28) {
+        if ([BitConverter]::ToUInt32($bytes, $entry + 12) -ne 2) { continue }
+        $cv = [BitConverter]::ToInt32($bytes, $entry + 24)
+        if ([Text.Encoding]::ASCII.GetString($bytes, $cv, 4) -ne "RSDS") { continue }
+
+        $guidBytes = New-Object byte[] 16
+        [Array]::Copy($bytes, $cv + 4, $guidBytes, 0, 16)
+        $guid = New-Object Guid (, $guidBytes)
+        $age  = [BitConverter]::ToUInt32($bytes, $cv + 20)
+        $end  = [Array]::IndexOf($bytes, [byte]0, $cv + 24)
+        $pdbPath = [Text.Encoding]::UTF8.GetString($bytes, $cv + 24, $end - ($cv + 24))
+
+        return [pscustomobject]@{
+            ExeKey  = ("{0:X8}{1:x}" -f $timeStamp, $sizeOfImage)
+            PdbKey  = ($guid.ToString("N").ToUpperInvariant() + ("{0:X}" -f $age))
+            PdbName = [IO.Path]::GetFileName($pdbPath)
+            PdbPath = $pdbPath
+        }
+    }
+    throw "exe に PDB の情報がありません: $exePath"
+}
+
+# exeとPDBをシンボルストアと同じ並びで保管する
+#   <保管先>\<exe名>\<ExeKey>\<exe名>
+#   <保管先>\<PDB名>\<PdbKey>\<PDB名>
+# Visual Studioのシンボルの場所に<保管先>を足しておくと、ダンプに合う版を自動で拾う
+function Save-DebugSymbols([string]$exePath, [string]$exeNameInDump, [string]$storeDir, [string]$note) {
+    $keys = Get-SymbolKeys $exePath
+
+    # PDBはexeと同じフォルダを先に探し、無ければexeに記録された場所
+    $pdbSource = Join-Path (Split-Path $exePath -Parent) $keys.PdbName
+    if (-not (Test-Path -LiteralPath $pdbSource)) { $pdbSource = $keys.PdbPath }
+    if (-not (Test-Path -LiteralPath $pdbSource)) { throw "PDB が見つかりません: $($keys.PdbName)" }
+    # exeより明らかに古いPDBは別のビルドの物（中身のGUIDまでは見ていないので時刻で見張る）
+    if ((Get-Item -LiteralPath $pdbSource).LastWriteTime -lt (Get-Item -LiteralPath $exePath).LastWriteTime.AddMinutes(-1)) {
+        throw "PDB が exe より古いので、別のビルドの物かもしれません: $pdbSource"
+    }
+
+    $exeDest = Join-Path $storeDir (Join-Path $exeNameInDump $keys.ExeKey)
+    $pdbDest = Join-Path $storeDir (Join-Path $keys.PdbName $keys.PdbKey)
+    [IO.Directory]::CreateDirectory($exeDest) | Out-Null
+    [IO.Directory]::CreateDirectory($pdbDest) | Out-Null
+    Copy-Item -LiteralPath $exePath   -Destination (Join-Path $exeDest $exeNameInDump) -Force
+    Copy-Item -LiteralPath $pdbSource -Destination (Join-Path $pdbDest $keys.PdbName) -Force
+
+    # どの提出がどのビルドかを1行ずつ残す（ソースをその時点に戻すときの手がかり）
+    $line = "{0:yyyy/MM/dd HH:mm}`t{1}`t{2}\{3}`t{4}\{5}`t{6}" -f (Get-Date), $exeNameInDump, $exeNameInDump, $keys.ExeKey, $keys.PdbName, $keys.PdbKey, $note
+    [IO.File]::AppendAllText((Join-Path $storeDir "builds.txt"), $line + "`r`n", (New-Object System.Text.UTF8Encoding $true))
+
+    return $keys
+}
+
 function Get-FolderSizeMB([string]$path) {
     $sum = (Get-ChildItem -LiteralPath $path -Recurse -File | Measure-Object Length -Sum).Sum
     if ($null -eq $sum) { return 0 }
@@ -190,7 +281,7 @@ try {
     }
 
     # ----- 1. exe を用意する（無い・古いときはビルドするか聞く） -----
-    Write-Host "[1/4] $configuration ビルドの exe を確認しています..."
+    Write-Host "[1/5] $configuration ビルドの exe を確認しています..."
     if ($Build) { Invoke-ProjectBuild }
     $exe = Find-BuiltExe
     if (-not $Build) {
@@ -223,7 +314,7 @@ try {
     Write-Host ("  使う exe: {0} ({1:yyyy/MM/dd HH:mm})" -f $exe.Name, $exe.LastWriteTime)
 
     # ----- 2. 提出フォルダを用意する（作り直すのは2つの生成フォルダだけ。ReadMe.md など他のファイルは残す） -----
-    Write-Host "[2/4] 提出用フォルダを準備しています..."
+    Write-Host "[2/5] 提出用フォルダを準備しています..."
     foreach ($folder in @($exeFolder, $srcFolder)) {
         if (Test-Path -LiteralPath $folder) {
             try {
@@ -244,7 +335,7 @@ try {
     }
 
     # ----- 3. 実行ファイル一式（exe + 同じフォルダの dll + assets + ThirdPartyNotices.txt） -----
-    Write-Host "[3/4] 実行ファイル一式をコピーしています..."
+    Write-Host "[3/5] 実行ファイル一式をコピーしています..."
     Copy-Item -LiteralPath $exe.FullName -Destination (Join-Path $exeFolder $exeDestName)
     $dlls = @(Get-ChildItem -LiteralPath $outDir -Filter "*.dll" -File)
     foreach ($dll in $dlls) { Copy-Item -LiteralPath $dll.FullName -Destination $exeFolder }
@@ -258,7 +349,7 @@ try {
     Copy-Folder $assetsDir (Join-Path $exeFolder "assets") $excludes
 
     # ----- 4. 実行可能なソースコード・アセット一覧 -----
-    Write-Host "[4/4] ソースコード・アセットをコピーしています..."
+    Write-Host "[4/5] ソースコード・アセットをコピーしています..."
     Copy-Folder $projectDir (Join-Path $srcFolder $projectFolderName) $excludes
     Copy-Item -LiteralPath $solution.FullName -Destination $srcFolder
     foreach ($name in $rootFiles) {
@@ -266,6 +357,21 @@ try {
         if (Test-Path -LiteralPath $path) { Copy-Item -LiteralPath $path -Destination $srcFolder }
         else { Write-Host "  $name が無いのでスキップしました" -ForegroundColor Yellow }
     }
+
+    # ----- 5. 配ったexeとPDBを手元に保管（落ちたときのダンプを読むため。PDBは提出物には入れない） -----
+    Write-Host "[5/5] exe と PDB を保管しています..."
+    if (-not $SymbolStoreDir) { $SymbolStoreDir = Join-Path (Split-Path $projectRoot -Parent) "NobleEngineSymbols" }
+    $SymbolStoreDir = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($SymbolStoreDir)
+    $commit = Invoke-GitLines @("-C", $projectRoot, "rev-parse", "--short", "HEAD")
+    $dirty  = Invoke-GitLines @("-C", $projectRoot, "status", "--porcelain", "--untracked-files=no")
+    $note = "commit 不明（git が使えない）"
+    if ($null -ne $commit) {
+        $note = "commit $($commit[0])"
+        if ($null -ne $dirty -and $dirty.Count -gt 0) { $note += " + 未コミットの変更あり" }
+    }
+    $keys = Save-DebugSymbols $exe.FullName $exeDestName $SymbolStoreDir $note
+    Write-Host "  保管先: $SymbolStoreDir"
+    Write-Host "  PDB   : $($keys.PdbName)\$($keys.PdbKey)  ($note)"
 
     Write-Host ""
     Write-Host "提出用フォルダを作成しました: $submissionRoot" -ForegroundColor Green

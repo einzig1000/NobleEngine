@@ -1,38 +1,3 @@
-//#pragma once
-//#include <d3d12.h>
-//#include <Windows.h>
-//
-//
-//namespace Logger
-//{
-//	/// <summary>
-//	/// デバッグ用のログを出力する関数 (D3D12_RESOURCE_BARRIER の状態を含む)
-//	/// </summary>
-//	/// <param name="message">出力するメッセージ</param>
-//	/// <param name="barrier">ログに出力するリソースバリア</param>
-//	void Log(const D3D12_RESOURCE_BARRIER& barrier);
-//
-//	/// <summary>
-//	/// デバッグ用のログを出力する関数 (D3D12_ROOT_SIGNATURE_DESC の状態を含む)
-//	/// </summary>
-//	/// <param name="desc">ログに出力するルートシグネチャの記述子</param>
-//	void Log(const D3D12_ROOT_SIGNATURE_DESC& desc);
-//
-//	/// <summary>
-//	/// デバッグ用のログを出力する関数 (HRESULT の状態を含む)
-//	/// </summary>
-//	/// <param name="hr">ログに出力するHRESULT</param>
-//	void Log(const HRESULT& hr);
-//
-//
-//
-//	/// <summary>
-//	/// printfみたいに使えるログ関数
-//	/// </summary>
-//	void Log(const char* format, ...);
-//}
-
-
 #pragma once
 #include <Utilities/Logger/LogTypes.h>
 #include <d3d12.h>
@@ -124,20 +89,28 @@ namespace Logger
 	/// printf みたいに使えるログ関数。std::string もそのまま %s に渡せる
 	/// </summary>
 	template<class... Args>
-	void Debug(FormatWithLocation format, const Args&... args) { Detail::Write(LogLevel::Debug, format, args...); }
+	void Debug(FormatWithLocation format, const Args&... args) 
+	{
+		Detail::Write(LogLevel::Debug, format, args...); 
+	}
 
 	template<class... Args>
-	void Info(FormatWithLocation format, const Args&... args) { Detail::Write(LogLevel::Info, format, args...); }
+	void Info(FormatWithLocation format, const Args&... args)
+	{
+		Detail::Write(LogLevel::Info, format, args...); 
+	}
 
 	template<class... Args>
-	void Warning(FormatWithLocation format, const Args&... args) { Detail::Write(LogLevel::Warning, format, args...); }
+	void Warning(FormatWithLocation format, const Args&... args)
+	{
+		Detail::Write(LogLevel::Warning, format, args...); 
+		__debugbreak();
+	}
 
 	template<class... Args>
-	void Error(FormatWithLocation format, const Args&... args) { Detail::Write(LogLevel::Error, format, args...); }
-	
-	/// <summary>
-	/// 移行用。中身は Debug と同じ。「Logger::Log(」で検索して、Debug / Info / Warning / Error に置き換えていく
-	///	</summary>
-	template<class... Args>
-	void Log(FormatWithLocation format, const Args&... args) { Detail::Write(LogLevel::Debug, format, args...); }
+	void Error(FormatWithLocation format, const Args&... args)
+	{
+		Detail::Write(LogLevel::Error, format, args...); 
+		__debugbreak();
+	}
 }

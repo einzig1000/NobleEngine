@@ -3,18 +3,18 @@
 
 AudioManager::AudioManager()
 {
-    Logger::Log("コンストラクタ実行開始 : AudioManager");
+    Logger::Info("コンストラクタ実行開始 : AudioManager");
 
 	bank_ = std::make_unique<AudioBank>();
 	player_ = std::make_unique<AudioPlayer>(bank_.get());
 	loader_ = std::make_unique<AudioLoader>(bank_.get());
 
-	Logger::Log("成功");
+	Logger::Info("成功");
 }
 
 AudioManager::~AudioManager()
 {
-    Logger::Log("デストラクタ実行成功 : AudioManager");
+    Logger::Info("デストラクタ実行成功 : AudioManager");
 }
 
 void AudioManager::Update()

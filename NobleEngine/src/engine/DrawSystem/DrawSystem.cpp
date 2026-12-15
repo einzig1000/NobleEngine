@@ -208,7 +208,7 @@ std::vector<int32_t> DrawSystem::SortNodes()
 
 	if (order.size() != drawNodes_.size())
 	{
-		Logger::Log("DrawSystem: 依存グラフに循環があります。描画順序を解決できません。");
+		Logger::Error("DrawSystem: 依存グラフに循環があります。描画順序を解決できません。");
 		assert(false);
 	}
 	return order;

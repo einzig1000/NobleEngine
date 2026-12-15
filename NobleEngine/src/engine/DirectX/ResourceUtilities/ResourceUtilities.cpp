@@ -39,7 +39,7 @@ namespace Dx12ResourceFactory
         if (FAILED(hr) || !resource)
         {
             const HRESULT removed = device->GetDeviceRemovedReason();
-            Logger::Log("CreateBufferResource()に失敗しました。hr=%s removedReason=%s",
+            Logger::Error("CreateBufferResource()に失敗しました。hr=%s removedReason=%s",
                 Logger::HrToString(hr),
                 Logger::HrToString(removed));
             return nullptr;
@@ -90,7 +90,7 @@ namespace Dx12ResourceFactory
         if (FAILED(hr) || !resource)
         {
             const HRESULT removed = device->GetDeviceRemovedReason();
-            Logger::Log("CreateDefaultBufferResource()に失敗しました。hr=%s removedReason=%s",
+            Logger::Error("CreateDefaultBufferResource()に失敗しました。hr=%s removedReason=%s",
                 Logger::HrToString(hr),
                 Logger::HrToString(removed));
             return nullptr;
@@ -128,7 +128,7 @@ namespace Dx12ResourceFactory
         if (FAILED(hr) || !resource)
         {
             const HRESULT removed = device->GetDeviceRemovedReason();
-            Logger::Log("CreateReadbackResource()に失敗しました。hr=%s removedReason=%s",
+            Logger::Error("CreateReadbackResource()に失敗しました。hr=%s removedReason=%s",
                 Logger::HrToString(hr), Logger::HrToString(removed));
             return nullptr;
         }
@@ -202,7 +202,7 @@ namespace Dx12ResourceFactory
         if (FAILED(hr) || !resource)
         {
             const HRESULT removed = device->GetDeviceRemovedReason();
-			Logger::Log("CreateTextureResource()に失敗しました。hr=%s removedReason=%s",
+			Logger::Error("CreateTextureResource()に失敗しました。hr=%s removedReason=%s",
                 Logger::HrToString(hr),
                 Logger::HrToString(removed));
             return nullptr;
@@ -251,7 +251,7 @@ namespace Dx12ResourceFactory
 		if (FAILED(hr) || !resource)
 		{
 			const HRESULT removed = device->GetDeviceRemovedReason();
-			Logger::Log("CreateDepthStencilResource()に失敗しました。 hr=%s removedReason=%s",
+			Logger::Error("CreateDepthStencilResource()に失敗しました。 hr=%s removedReason=%s",
 				Logger::HrToString(hr),
 				Logger::HrToString(removed));
 			return nullptr;
@@ -302,7 +302,7 @@ namespace Dx12ResourceFactory
         if (FAILED(hr) || !resource)
         {
             const HRESULT removed = device->GetDeviceRemovedReason();
-            Logger::Log("CreateRenderTargetResource()に失敗しました。 hr=%s removedReason=%s",
+            Logger::Error("CreateRenderTargetResource()に失敗しました。 hr=%s removedReason=%s",
                 Logger::HrToString(hr),
                 Logger::HrToString(removed));
             return nullptr;

@@ -19,6 +19,10 @@ public:
     UINT64 GetNextFenceValue() const;
     // 指定した値までフェンスが進んでいるか
     bool IsFenceValueReached(UINT64 value) const;
+    // フェンス本体
+    ID3D12Fence* GetFence() const { return fence.Get(); }
+    // 最後にSignalしたフェンス値
+    UINT64 GetCurrentFenceValue() const { return currentFenceValue; }
 
 private:
     Microsoft::WRL::ComPtr<ID3D12Fence> fence;

@@ -70,24 +70,6 @@ void Chunk::CreateChunkData(const TerrainGenerator& generator)
 // Jsonから読み込まれたデータを元にチャンクデータを生成
 void Chunk::CreateChunkDataFromJson()
 {
-	/// この変数をヘッダーに
-	//std::unordered_map<BlockID, std::vector<Vector3int>> blockPositions_;
-
-	//// blockPositions_ に基づいてブロックを生成
-	//for (const auto& [blockID, positions] : blockPositions_)
-	//{
-	//	for (const auto& pos : positions)
-	//	{
-	//		if (blocks_[pos.x][pos.y][pos.z].GetBlockID() != BlockID::Air)
-	//		{
-	//			Logger::Log("セーブデータの破損：ブロックの重複配置");
-	//			DebugBreak();
-	//			continue;
-	//		}
-	//	
-	//		SetBlock(pos, blockID);
-	//	}
-	//}
 }
 
 /// 新規生成されたチャンクデータを作成

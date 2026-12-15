@@ -35,6 +35,7 @@
     <ClCompile Include="src\application\System\ResourceLoader\Data\SkillTree\Bank\SkillTreeDataBank.cpp" />
     <ClCompile Include="src\application\System\ResourceLoader\Data\SkillTree\SkillTreeDataManager.cpp" />
     <ClCompile Include="src\application\GameObjects\UI\UIElement\SkillTree\SkillTree.cpp" />
+    <ClCompile Include="src\application\GameObjects\UI\UIElement\ControlsGuide\ControlsGuide.cpp" />
     <ClCompile Include="src\engine\DirectX\RootBinding\ConstantBuffer\ConstantBufferManager.cpp" />
     <ClCompile Include="src\engine\DirectX\RootBinding\RootBindingManager.cpp" />
     <ClCompile Include="src\application\GameObjects\UI\UIElement\MessageWindow\MessageWindow.cpp" />
@@ -230,6 +231,7 @@
     <ClInclude Include="src\application\System\ResourceLoader\Data\SkillTree\Bank\SkillTreeDataBank.h" />
     <ClInclude Include="src\application\System\ResourceLoader\Data\SkillTree\SkillTreeDataManager.h" />
     <ClInclude Include="src\application\GameObjects\UI\UIElement\SkillTree\SkillTree.h" />
+    <ClInclude Include="src\application\GameObjects\UI\UIElement\ControlsGuide\ControlsGuide.h" />
     <ClInclude Include="src\application\System\EventBus\EventPayloads.h" />
     <ClInclude Include="src\engine\DirectX\RootBinding\ConstantBuffer\ConstantBufferManager.h" />
     <ClInclude Include="src\engine\DirectX\RootBinding\RootBindingManager.h" />

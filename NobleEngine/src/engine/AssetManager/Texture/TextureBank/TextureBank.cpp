@@ -25,6 +25,6 @@ const TextureData* TextureBank::GetTextureData(int32_t textureID) const
 	{
 		return it->second.get();
 	}
-	Logger::Log("存在しないテクスチャIDが要求されました: %d", textureID);
+	Logger::Error("存在しないテクスチャIDが要求されました: %d", textureID);
 	return nullptr;
 }

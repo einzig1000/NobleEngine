@@ -29,6 +29,9 @@ public:
 
 	virtual void DrawImGui() = 0;
 
+	// 画面に関係なく毎フレーム呼ばれる(今出ていない画面の要素もイベントを取りこぼさないため)
+	virtual void ReadEvents() {}
+
 	virtual void SetEventBus(EventBus* eventBus) { eventBus_ = eventBus; }
 	virtual void SetInventory(const ItemInventory* inventory) { inventory_ = inventory; }
 	virtual void SetMiningGauge(const MiningPointGauge* miningGauge) { miningGauge_ = miningGauge; }
@@ -65,8 +68,7 @@ protected:
 				if (labelIndex < 0)
 				{
 					// あってはならないタイプのエラー
-					__debugbreak();
-					Logger::Log("%s の labelIndex が負の値です(%d)", name.data(), labelIndex);
+					Logger::Error("%s の labelIndex が負の値です(%d)", name.data(), labelIndex);
 					continue;
 				}
 				// vecterのサイズが足りなくなったら
@@ -78,8 +80,7 @@ protected:
 				if (indices[labelIndex] >= 0)
 				{
 					// あってはならないタイプのエラー
-					__debugbreak();
-					Logger::Log("%s の %d 番が重複しています", name.data(), labelIndex);
+					Logger::Error("%s の %d 番が重複しています", name.data(), labelIndex);
 					continue;
 				}
 
@@ -90,8 +91,7 @@ protected:
 			// sprites_全走査したのに空なら
 			if (indices.empty())
 			{
-				__debugbreak();
-				Logger::Log("UIConfig.json に %s がありません", name.data());
+				Logger::Error("UIConfig.json に %s がありません", name.data());
 			}
 
 			// 連番になっているか確認する
@@ -99,8 +99,7 @@ protected:
 			{
 				if (indices[k] < 0)
 				{
-					__debugbreak();
-					Logger::Log("%s の %d 番がありません", name.data(), k);
+					Logger::Error("%s の %d 番がありません", name.data(), k);
 				}
 			}
 		}

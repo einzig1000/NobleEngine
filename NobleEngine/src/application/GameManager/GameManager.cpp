@@ -113,8 +113,7 @@ std::unique_ptr<IPhase> GameManager::CreatePhase(Phase phase)
 		return std::make_unique<ShaderToyTestPhase>();
 
 	default:
-		Logger::Log("Error : 該当するフェーズクラスが存在しません");
-		assert(false);
+		Logger::Error("該当するフェーズクラスが存在しません");
 		return nullptr;
 	}
 }

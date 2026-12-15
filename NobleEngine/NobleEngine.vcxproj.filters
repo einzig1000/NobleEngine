@@ -262,6 +262,9 @@
     <Filter Include="src\application\GameObjects\UI\UIElement\SkillTree">
       <UniqueIdentifier>{a16e9129-9b30-3608-37c8-f7d94ab8aaa8}</UniqueIdentifier>
     </Filter>
+    <Filter Include="src\application\GameObjects\UI\UIElement\ControlsGuide">
+      <UniqueIdentifier>{e33ec9df-924d-4164-9886-ab97e972a2e0}</UniqueIdentifier>
+    </Filter>
     <Filter Include="src\application\GameObjects\UI\UIScreen">
       <UniqueIdentifier>{0b2b1d5e-1ca6-edd6-04d8-092aca73af31}</UniqueIdentifier>
     </Filter>
@@ -799,6 +802,9 @@
     <ClCompile Include="src\application\GameObjects\UI\UIElement\SkillTree\SkillTree.cpp">
       <Filter>src\application\GameObjects\UI\UIElement\SkillTree</Filter>
     </ClCompile>
+    <ClCompile Include="src\application\GameObjects\UI\UIElement\ControlsGuide\ControlsGuide.cpp">
+      <Filter>src\application\GameObjects\UI\UIElement\ControlsGuide</Filter>
+    </ClCompile>
     <ClCompile Include="src\application\GameObjects\UI\UIManager.cpp">
       <Filter>src\application\GameObjects\UI</Filter>
     </ClCompile>
@@ -1308,6 +1314,9 @@
     </ClInclude>
     <ClInclude Include="src\application\GameObjects\UI\UIElement\SkillTree\SkillTree.h">
       <Filter>src\application\GameObjects\UI\UIElement\SkillTree</Filter>
+    </ClInclude>
+    <ClInclude Include="src\application\GameObjects\UI\UIElement\ControlsGuide\ControlsGuide.h">
+      <Filter>src\application\GameObjects\UI\UIElement\ControlsGuide</Filter>
     </ClInclude>
     <ClInclude Include="src\application\GameObjects\UI\UIManager.h">
       <Filter>src\application\GameObjects\UI</Filter>
