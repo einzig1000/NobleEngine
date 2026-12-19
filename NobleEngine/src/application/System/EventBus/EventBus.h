@@ -33,6 +33,10 @@ enum class EventType
 	// ブロックが壊された
 	BlockDestroyed,
 
+	// 星の採掘率が変わった
+	// data -> Terrain::StarMiningProgressData構造体
+	StarMiningProgressChanged,
+
 	// 採掘オーブが届いた
 	MiningOrbAbsorbed,
 

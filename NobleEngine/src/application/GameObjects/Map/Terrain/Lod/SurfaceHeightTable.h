@@ -38,6 +38,9 @@ public:
 	/// <param name="voxelZ">ワールドのボクセル番号(ブロック番号 / 2^level)</param>
 	Range GetRange(int32_t level, int32_t voxelX, int32_t voxelZ) const;
 
+	// 星全体の壊せる地面のブロック数(岩盤と木は含まない)。表が完成してから使う
+	uint64_t GetGroundBlockCount() const { return groundBlockCount_; }
+
 private:
 	// 1つの段の表
 	struct Layer
@@ -54,6 +57,8 @@ private:
 	TerrainGenerator generator_;
 	// [0] = kMinLevel の段
 	std::vector<Layer> layers_;
+	// 星全体の壊せる地面のブロック数
+	uint64_t groundBlockCount_ = 0;
 
 	std::atomic<bool> isReady_ = false;
 

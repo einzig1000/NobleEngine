@@ -30,6 +30,8 @@ public:
 
 	// 使える状態か(高さの表が完成するまでは使えない)
 	bool IsReady() const { return heightTable_.IsReady(); }
+	// 星全体の壊せる地面のブロック数(IsReadyがtrueになってから使う)
+	uint64_t GetGroundBlockCount() const { return heightTable_.GetGroundBlockCount(); }
 
 	// centerChunk : プレイヤーがいるチャンク , chunks : 読み込み済みのチャンク
 	void Update(int32_t cameraID, const Vector3int& centerChunk, const ChunkMap& chunks);

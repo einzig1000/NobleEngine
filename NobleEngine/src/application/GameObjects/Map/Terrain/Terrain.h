@@ -24,6 +24,12 @@ public:
 		BlockID id = BlockID::Air;	// 壊れたブロック
 		Vector3 position;			// ブロック座標
 	};
+	// StarMiningProgressChangedイベントで送るデータ
+	struct StarMiningProgressData
+	{
+		uint64_t minedBlockCount = 0;	// 壊した数
+		uint64_t totalBlockCount = 0;	// 星全体の数
+	};
 
 
 	Terrain();
@@ -141,10 +147,17 @@ private:
 	// プレイヤーが変更したブロックを記録する
 	void RecordEdit(const Vector3int& chunkPos, const Vector3int& localIndex, BlockID id);
 
+	// 星の採掘率が変わっていたら知らせる
+	void NotifyMiningProgress();
+
 private:
 	EventBus* eventBus_ = nullptr;
 	// 地形の完成を知らせたか
 	bool isReadyNotified_ = false;
+	// 壊した地面のブロック数
+	uint64_t minedBlockCount_ = 0;
+	// まだ知らせていない採掘率の変化があるか
+	bool isMiningProgressDirty_ = true;
 
 	// マップデータ
 	std::unordered_map<Vector3int, std::unique_ptr<Chunk>, Vector3intHash> chunks;

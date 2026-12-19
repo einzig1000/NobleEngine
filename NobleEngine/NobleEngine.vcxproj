@@ -36,6 +36,7 @@
     <ClCompile Include="src\application\System\ResourceLoader\Data\SkillTree\SkillTreeDataManager.cpp" />
     <ClCompile Include="src\application\GameObjects\UI\UIElement\SkillTree\SkillTree.cpp" />
     <ClCompile Include="src\application\GameObjects\UI\UIElement\ControlsGuide\ControlsGuide.cpp" />
+    <ClCompile Include="src\application\GameObjects\UI\UIElement\StarMiningProgress\StarMiningProgress.cpp" />
     <ClCompile Include="src\engine\DirectX\RootBinding\ConstantBuffer\ConstantBufferManager.cpp" />
     <ClCompile Include="src\engine\DirectX\RootBinding\RootBindingManager.cpp" />
     <ClCompile Include="src\application\GameObjects\UI\UIElement\MessageWindow\MessageWindow.cpp" />
@@ -232,6 +233,7 @@
     <ClInclude Include="src\application\System\ResourceLoader\Data\SkillTree\SkillTreeDataManager.h" />
     <ClInclude Include="src\application\GameObjects\UI\UIElement\SkillTree\SkillTree.h" />
     <ClInclude Include="src\application\GameObjects\UI\UIElement\ControlsGuide\ControlsGuide.h" />
+    <ClInclude Include="src\application\GameObjects\UI\UIElement\StarMiningProgress\StarMiningProgress.h" />
     <ClInclude Include="src\application\System\EventBus\EventPayloads.h" />
     <ClInclude Include="src\engine\DirectX\RootBinding\ConstantBuffer\ConstantBufferManager.h" />
     <ClInclude Include="src\engine\DirectX\RootBinding\RootBindingManager.h" />
@@ -544,8 +546,7 @@
     </Manifest>
     <PostBuildEvent>
       <Command>copy "$(ProjectDir)externals\dxc\dxcompiler.dll" "$(TargetDir)dxcompiler.dll"
-copy "$(ProjectDir)externals\dxc\dxil.dll" "$(TargetDir)dxil.dll"
-xcopy /E /I /Y "$(ProjectDir)resources/*" "$(TargetDir)resources/"</Command>
+copy "$(ProjectDir)externals\dxc\dxil.dll" "$(TargetDir)dxil.dll"</Command>
     </PostBuildEvent>
     <FxCompile>
       <ShaderModel>6.6</ShaderModel>
@@ -582,7 +583,9 @@ xcopy /E /I /Y "$(ProjectDir)resources/*" "$(TargetDir)resources/"</Command>
     <PostBuildEvent>
       <Command>copy "$(ProjectDir)externals\dxc\dxcompiler.dll" "$(TargetDir)dxcompiler.dll"
 copy "$(ProjectDir)externals\dxc\dxil.dll" "$(TargetDir)dxil.dll"
-xcopy /E /I /Y "$(ProjectDir)resources/*" "$(TargetDir)resources/"</Command>
+robocopy "$(ProjectDir)assets" "$(TargetDir)assets" /MIR /R:2 /W:1 /NFL /NDL /NJH /NJS /NP
+if %ERRORLEVEL% GEQ 8 exit /b 1
+exit /b 0</Command>
     </PostBuildEvent>
     <FxCompile>
       <ShaderModel>6.6</ShaderModel>

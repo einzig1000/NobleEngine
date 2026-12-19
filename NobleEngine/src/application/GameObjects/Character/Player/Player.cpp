@@ -46,7 +46,7 @@ Player::~Player()
 void Player::Initialize()
 {
 	//translate_.value = Vector3{ 0.0f, 200.0f, 0.0f };
-	translate_.value = Vector3{ 0.0f, 1000.0f, 0.0f };
+	translate_.value = Vector3{ -1.0f, 1000.0f, 1.0f };
 	translate_.velocity = Vector3{ 0.0f, -0.0f, 0.0f };
 	translate_.acceleration = Vector3{ 0.0f, Constexprs::kGravity, 0.0f };
 
@@ -60,7 +60,7 @@ void Player::Initialize()
 	rotate_.acceleration = Vector3{ 0.0f, 0.0f, 0.0f };
 
 	normalSpeed_ = 13.0f * scale_.value.x;
-	dashSpeed_ = 100.0f * scale_.value.x;
+	dashSpeed_ = 50.0f * scale_.value.x;
 	speed_ = normalSpeed_;
 	jumpPower_ = 24.0f * scale_.value.x;
 	stepUpBlockCount_ = 0;
@@ -460,7 +460,7 @@ void Player::UpdateInputSpace()
 	{
 		float moveY = 0.0f;
 		if (Game::IO::Key::IsHeld(VK_SPACE)) moveY += 1.0f;
-		if (Game::IO::Key::IsHeld(VK_CONTROL)) moveY -= 1.0f;
+		if (Game::IO::Key::IsHeld(VK_LSHIFT)) moveY -= 1.0f;
 		translate_.velocity.y = moveY * speed_;
 	}
 	else if (Game::IO::Key::IsHeld(VK_SPACE))

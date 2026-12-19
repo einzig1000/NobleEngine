@@ -113,7 +113,7 @@ void ControlsGuide::BuildLines()
 	lines_.push_back(Line{ "WASD   移動(Wを2回押しでダッシュ)", kTextColor });
 	lines_.push_back(Line{ "マウス 視点", kTextColor });
 	lines_.push_back(Line{ "Space  ジャンプ(2回押しで飛行)" , kTextColor });
-	lines_.push_back(Line{ "Space/Ctrl  飛行中の上昇/下降" , kTextColor });
+	lines_.push_back(Line{ "Space/Shift  飛行中の上昇/下降" , kTextColor });
 	lines_.push_back(Line{ "左クリック  長押しで採掘" , kTextColor });
 	lines_.push_back(Line{ "E   インベントリ/スキルツリー" , kTextColor });
 	lines_.push_back(Line{ "", kTextColor });
