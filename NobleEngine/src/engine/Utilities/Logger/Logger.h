@@ -104,7 +104,6 @@ namespace Logger
 	void Warning(FormatWithLocation format, const Args&... args)
 	{
 		Detail::Write(LogLevel::Warning, format, args...); 
-		__debugbreak();
 	}
 
 	template<class... Args>

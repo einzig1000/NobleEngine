@@ -3,6 +3,7 @@
 #include <array>
 #include <vector>
 
+// 多分クビ
 class MiningMode : public IUIElement
 {
 public:
@@ -25,7 +26,7 @@ private:
 	// Jsonのデータからsprites_を作る
 	void BuildLayout();
 	// PartのlabelIndex番目のスプライト
-	ElementInstanceData* GetPart(Part part, int32_t labelIndex = 0);
+	ElementRenderData& GetPart(Part part, int32_t labelIndex = 0);
 
 	// parts_[パーツ][labelIndex] = sprites_のインデックス
 	std::array<std::vector<int32_t>, magic_enum::enum_count<Part>()> parts_;

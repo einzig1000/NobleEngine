@@ -11,6 +11,12 @@ public:
 		Slots,
 	};
 
+	enum class Length
+	{
+		IconSize,		// アイコンの大きさ
+		CountCharSize,	// 個数の文字の大きさ
+	};
+
 public:
 	Hotbar();
 	~Hotbar() override;
@@ -24,8 +30,16 @@ private:
 
 	// Jsonのデータからsprites_を作る
 	void BuildLayout();
+
+	// 対応するLengthを返す
+	const Vector2& GetLength(Length length) const { return lengths_[static_cast<size_t>(length)]; }
 	// PartのlabelIndex番目のスプライト
-	ElementInstanceData* GetPart(Part part, int32_t labelIndex = 0);
+	ElementRenderData& GetPart(Part part, int32_t labelIndex = 0);
+
+	// parts_[パーツ][labelIndex] = sprites_のインデックス
+	std::array<std::vector<int32_t>, magic_enum::enum_count<Part>()> parts_;
+	// 文字の大きさなど(lengths_[長さ])
+	std::array<Vector2, magic_enum::enum_count<Length>()> lengths_;
 
 	// 選んでいるスロット
 	int32_t selectedIndex_ = 0;
@@ -33,9 +47,6 @@ private:
 	// 個数の文字の座標オフセット
 	Vector2 countTextOffset_;
 
-	// parts_[パーツ][labelIndex] = sprites_のインデックス
-	std::array<std::vector<int32_t>, magic_enum::enum_count<Part>()> parts_;
-
 	// アイコン
-	std::vector<ElementInstanceData> icons_;
+	std::vector<ElementRenderData> icons_;
 };

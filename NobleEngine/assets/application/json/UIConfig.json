@@ -1,1487 +1,1611 @@
 {
-    "Inventory": {
-        "elementsSize": 48,
-        "elements": [
-            {
-                "label": "Background",
-                "labelIndex": 0,
-                "texturePath": "assets/application/texture/UI/Inventory/Inventory.png",
-                "translateRate": {
-                    "x": 50.0,
-                    "y": 50.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "AccessorySlots",
-                "labelIndex": 0,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 25.3125,
-                    "y": 12.222222
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "AccessorySlots",
-                "labelIndex": 1,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 25.3125,
-                    "y": 22.777778
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "AccessorySlots",
-                "labelIndex": 2,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 25.3125,
-                    "y": 33.333333
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "AccessorySlots",
-                "labelIndex": 3,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 25.3125,
-                    "y": 43.888889
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "AccessorySlots",
-                "labelIndex": 4,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 42.8125,
-                    "y": 12.222222
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "AccessorySlots",
-                "labelIndex": 5,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 42.8125,
-                    "y": 22.777778
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "AccessorySlots",
-                "labelIndex": 6,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 42.8125,
-                    "y": 33.333333
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "AccessorySlots",
-                "labelIndex": 7,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 42.8125,
-                    "y": 43.888889
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "MainSlots",
-                "labelIndex": 0,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 25.625,
-                    "y": 55.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "MainSlots",
-                "labelIndex": 1,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 31.25,
-                    "y": 55.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "MainSlots",
-                "labelIndex": 2,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 36.875,
-                    "y": 55.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "MainSlots",
-                "labelIndex": 3,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 42.5,
-                    "y": 55.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "MainSlots",
-                "labelIndex": 4,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 48.125,
-                    "y": 55.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "MainSlots",
-                "labelIndex": 5,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 53.75,
-                    "y": 55.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "MainSlots",
-                "labelIndex": 6,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 59.375,
-                    "y": 55.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "MainSlots",
-                "labelIndex": 7,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 65.0,
-                    "y": 55.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "MainSlots",
-                "labelIndex": 8,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 70.625,
-                    "y": 55.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "MainSlots",
-                "labelIndex": 9,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 25.625,
-                    "y": 65.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "MainSlots",
-                "labelIndex": 10,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 31.25,
-                    "y": 65.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "MainSlots",
-                "labelIndex": 11,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 36.875,
-                    "y": 65.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "MainSlots",
-                "labelIndex": 12,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 42.5,
-                    "y": 65.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "MainSlots",
-                "labelIndex": 13,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 48.125,
-                    "y": 65.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "MainSlots",
-                "labelIndex": 14,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 53.75,
-                    "y": 65.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "MainSlots",
-                "labelIndex": 15,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 59.375,
-                    "y": 65.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "MainSlots",
-                "labelIndex": 16,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 65.0,
-                    "y": 65.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "MainSlots",
-                "labelIndex": 17,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 70.625,
-                    "y": 65.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "MainSlots",
-                "labelIndex": 18,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 25.625,
-                    "y": 75.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "MainSlots",
-                "labelIndex": 19,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 31.25,
-                    "y": 75.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "MainSlots",
-                "labelIndex": 20,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 36.875,
-                    "y": 75.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "MainSlots",
-                "labelIndex": 21,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 42.5,
-                    "y": 75.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "MainSlots",
-                "labelIndex": 22,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 48.125,
-                    "y": 75.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "MainSlots",
-                "labelIndex": 23,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 53.75,
-                    "y": 75.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "MainSlots",
-                "labelIndex": 24,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 59.375,
-                    "y": 75.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "MainSlots",
-                "labelIndex": 25,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 65.0,
-                    "y": 75.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "MainSlots",
-                "labelIndex": 26,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 70.625,
-                    "y": 75.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "HotbarSlots",
-                "labelIndex": 0,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 25.625,
-                    "y": 87.222222
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "HotbarSlots",
-                "labelIndex": 1,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 31.25,
-                    "y": 87.222222
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "HotbarSlots",
-                "labelIndex": 2,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 36.875,
-                    "y": 87.222222
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "HotbarSlots",
-                "labelIndex": 3,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 42.5,
-                    "y": 87.222222
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "HotbarSlots",
-                "labelIndex": 4,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 48.125,
-                    "y": 87.222222
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "HotbarSlots",
-                "labelIndex": 5,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 53.75,
-                    "y": 87.222222
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "HotbarSlots",
-                "labelIndex": 6,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 59.375,
-                    "y": 87.222222
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "HotbarSlots",
-                "labelIndex": 7,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 65.0,
-                    "y": 87.222222
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "HotbarSlots",
-                "labelIndex": 8,
-                "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
-                "translateRate": {
-                    "x": 70.625,
-                    "y": 87.222222
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "GaugeFill",
-                "labelIndex": 0,
-                "texturePath": "assets/engine/texture/white1x1.png",
-                "translateRate": {
-                    "x": 46.875,
-                    "y": 46.944444
-                },
-                "pivot": {
-                    "x": 0.0,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 175.0,
-                    "y": 15.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "LevelText",
-                "labelIndex": 0,
-                "texturePath": "",
-                "translateRate": {
-                    "x": 72.5,
-                    "y": 46.944444
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "SkillTreeTab",
-                "labelIndex": 0,
-                "texturePath": "",
-                "translateRate": {
-                    "x": 77.5,
-                    "y": 22.222222
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 48.0,
-                    "y": 64.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            }
-        ]
-    },
-    "Hotbar": {
-        "elementsSize": 10,
-        "elements": [
-            {
-                "label": "Background",
-                "labelIndex": 0,
-                "texturePath": "assets/application/texture/UI/Hotbar/Hotbar.png",
-                "translateRate": {
-                    "x": 50.0,
-                    "y": 93.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "Slots",
-                "labelIndex": 0,
-                "texturePath": "",
-                "translateRate": {
-                    "x": 25.0,
-                    "y": 93.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "Slots",
-                "labelIndex": 1,
-                "texturePath": "",
-                "translateRate": {
-                    "x": 31.25,
-                    "y": 93.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "Slots",
-                "labelIndex": 2,
-                "texturePath": "",
-                "translateRate": {
-                    "x": 37.5,
-                    "y": 93.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "Slots",
-                "labelIndex": 3,
-                "texturePath": "",
-                "translateRate": {
-                    "x": 43.75,
-                    "y": 93.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "Slots",
-                "labelIndex": 4,
-                "texturePath": "",
-                "translateRate": {
-                    "x": 50.0,
-                    "y": 93.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "Slots",
-                "labelIndex": 5,
-                "texturePath": "",
-                "translateRate": {
-                    "x": 56.25,
-                    "y": 93.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "Slots",
-                "labelIndex": 6,
-                "texturePath": "",
-                "translateRate": {
-                    "x": 62.5,
-                    "y": 93.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "Slots",
-                "labelIndex": 7,
-                "texturePath": "",
-                "translateRate": {
-                    "x": 68.75,
-                    "y": 93.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "Slots",
-                "labelIndex": 8,
-                "texturePath": "",
-                "translateRate": {
-                    "x": 75.0,
-                    "y": 93.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            }
-        ]
-    },
-    "Craft": {
-        "elementsSize": 0,
-        "elements": []
-    },
-    "Pause": {
-        "elementsSize": 0,
-        "elements": []
-    },
-    "MiningMode": {
-        "elementsSize": 2,
-        "elements": [
-            {
-                "label": "Swing",
-                "labelIndex": 0,
-                "texturePath": "assets/application/texture/UI/MiningMode/mode1.png",
-                "translateRate": {
-                    "x": 30.0,
-                    "y": 50.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": -1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "Range",
-                "labelIndex": 0,
-                "texturePath": "assets/application/texture/UI/MiningMode/mode2.png",
-                "translateRate": {
-                    "x": 70.0,
-                    "y": 50.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": -1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            }
-        ]
-    },
-    "MiningPointGauge": {
-        "elementsSize": 2,
-        "elements": [
-            {
-                "label": "Gauge",
-                "labelIndex": 0,
-                "texturePath": "assets/application/texture/UI/MiningPointGauge/MiningPointGauge.png",
-                "translateRate": {
-                    "x": 50.0,
-                    "y": 84.7
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "LevelText",
-                "labelIndex": 0,
-                "texturePath": "",
-                "translateRate": {
-                    "x": 50.0,
-                    "y": 82.470008
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            }
-        ]
-    },
-    "SkillTree": {
-        "elementsSize": 4,
-        "elements": [
-            {
-                "label": "Background",
-                "labelIndex": 0,
-                "texturePath": "assets/application/texture/UI/Inventory/SkillTree.png",
-                "translateRate": {
-                    "x": 50.0,
-                    "y": 50.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "TreeArea",
-                "labelIndex": 0,
-                "texturePath": "",
-                "translateRate": {
-                    "x": 47.96875,
-                    "y": 50.0
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 636.0,
-                    "y": 600.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "InventoryTab",
-                "labelIndex": 0,
-                "texturePath": "",
-                "translateRate": {
-                    "x": 77.5,
-                    "y": 12.777778
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 48.0,
-                    "y": 64.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            },
-            {
-                "label": "LevelText",
-                "labelIndex": 0,
-                "texturePath": "",
-                "translateRate": {
-                    "x": 25.78125,
-                    "y": 13.194444
-                },
-                "pivot": {
-                    "x": 0.5,
-                    "y": 0.5
-                },
-                "scale": {
-                    "x": 1.0,
-                    "y": 1.0
-                },
-                "rotate": {
-                    "x": 0.0,
-                    "y": 0.0,
-                    "z": 0.0
-                }
-            }
-        ]
+  "Inventory": {
+    "elementsSize": 48,
+    "elements": [
+      {
+        "label": "Background",
+        "labelIndex": 0,
+        "texturePath": "assets/application/texture/UI/Inventory/Inventory.png",
+        "translateRate": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.5875,
+          "y": 0.9222222222222223
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "AccessorySlots",
+        "labelIndex": 0,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.253125,
+          "y": 0.12222222
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "AccessorySlots",
+        "labelIndex": 1,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.253125,
+          "y": 0.22777778
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "AccessorySlots",
+        "labelIndex": 2,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.253125,
+          "y": 0.33333333000000004
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "AccessorySlots",
+        "labelIndex": 3,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.253125,
+          "y": 0.43888889
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "AccessorySlots",
+        "labelIndex": 4,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.428125,
+          "y": 0.12222222
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "AccessorySlots",
+        "labelIndex": 5,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.428125,
+          "y": 0.22777778
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "AccessorySlots",
+        "labelIndex": 6,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.428125,
+          "y": 0.33333333000000004
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "AccessorySlots",
+        "labelIndex": 7,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.428125,
+          "y": 0.43888889
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "MainSlots",
+        "labelIndex": 0,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.25625,
+          "y": 0.55
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "MainSlots",
+        "labelIndex": 1,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.3125,
+          "y": 0.55
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "MainSlots",
+        "labelIndex": 2,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.36875,
+          "y": 0.55
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "MainSlots",
+        "labelIndex": 3,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.425,
+          "y": 0.55
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "MainSlots",
+        "labelIndex": 4,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.48125,
+          "y": 0.55
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "MainSlots",
+        "labelIndex": 5,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.5375,
+          "y": 0.55
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "MainSlots",
+        "labelIndex": 6,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.59375,
+          "y": 0.55
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "MainSlots",
+        "labelIndex": 7,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.65,
+          "y": 0.55
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "MainSlots",
+        "labelIndex": 8,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.70625,
+          "y": 0.55
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "MainSlots",
+        "labelIndex": 9,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.25625,
+          "y": 0.65
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "MainSlots",
+        "labelIndex": 10,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.3125,
+          "y": 0.65
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "MainSlots",
+        "labelIndex": 11,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.36875,
+          "y": 0.65
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "MainSlots",
+        "labelIndex": 12,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.425,
+          "y": 0.65
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "MainSlots",
+        "labelIndex": 13,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.48125,
+          "y": 0.65
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "MainSlots",
+        "labelIndex": 14,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.5375,
+          "y": 0.65
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "MainSlots",
+        "labelIndex": 15,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.59375,
+          "y": 0.65
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "MainSlots",
+        "labelIndex": 16,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.65,
+          "y": 0.65
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "MainSlots",
+        "labelIndex": 17,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.70625,
+          "y": 0.65
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "MainSlots",
+        "labelIndex": 18,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.25625,
+          "y": 0.75
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "MainSlots",
+        "labelIndex": 19,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.3125,
+          "y": 0.75
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "MainSlots",
+        "labelIndex": 20,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.36875,
+          "y": 0.75
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "MainSlots",
+        "labelIndex": 21,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.425,
+          "y": 0.75
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "MainSlots",
+        "labelIndex": 22,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.48125,
+          "y": 0.75
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "MainSlots",
+        "labelIndex": 23,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.5375,
+          "y": 0.75
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "MainSlots",
+        "labelIndex": 24,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.59375,
+          "y": 0.75
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "MainSlots",
+        "labelIndex": 25,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.65,
+          "y": 0.75
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "MainSlots",
+        "labelIndex": 26,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.70625,
+          "y": 0.75
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "HotbarSlots",
+        "labelIndex": 0,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.25625,
+          "y": 0.87222222
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "HotbarSlots",
+        "labelIndex": 1,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.3125,
+          "y": 0.87222222
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "HotbarSlots",
+        "labelIndex": 2,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.36875,
+          "y": 0.87222222
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "HotbarSlots",
+        "labelIndex": 3,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.425,
+          "y": 0.87222222
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "HotbarSlots",
+        "labelIndex": 4,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.48125,
+          "y": 0.87222222
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "HotbarSlots",
+        "labelIndex": 5,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.5375,
+          "y": 0.87222222
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "HotbarSlots",
+        "labelIndex": 6,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.59375,
+          "y": 0.87222222
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "HotbarSlots",
+        "labelIndex": 7,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.65,
+          "y": 0.87222222
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "HotbarSlots",
+        "labelIndex": 8,
+        "texturePath": "assets/application/texture/UI/Inventory/Slot.png",
+        "translateRate": {
+          "x": 0.70625,
+          "y": 0.87222222
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.05625,
+          "y": 0.1
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "GaugeFill",
+        "labelIndex": 0,
+        "texturePath": "assets/engine/texture/white1x1.png",
+        "translateRate": {
+          "x": 0.46875,
+          "y": 0.46944443999999996
+        },
+        "anchor": {
+          "x": 0.0,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.2734375,
+          "y": 0.041666666666666664
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "LevelText",
+        "labelIndex": 0,
+        "texturePath": "",
+        "translateRate": {
+          "x": 0.725,
+          "y": 0.46944443999999996
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.00078125,
+          "y": 0.001388888888888889
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "SkillTreeTab",
+        "labelIndex": 0,
+        "texturePath": "",
+        "translateRate": {
+          "x": 0.775,
+          "y": 0.22222222
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.0375,
+          "y": 0.08888888888888889
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      }
+    ],
+    "lengths": {
+      "LevelCharSize": {
+        "x": 0.0359375,
+        "y": 0.06388888888888888
+      },
+      "LevelOutlineWidth": {
+        "x": 0.0015625,
+        "y": 0.002777777777777778
+      },
+      "IconSize": {
+        "x": 0.05,
+        "y": 0.08888888888888889
+      },
+      "CountCharSize": {
+        "x": 0.01875,
+        "y": 0.03333333333333333
+      }
     }
+  },
+  "Hotbar": {
+    "elementsSize": 10,
+    "elements": [
+      {
+        "label": "Background",
+        "labelIndex": 0,
+        "texturePath": "assets/application/texture/UI/Hotbar/Hotbar.png",
+        "translateRate": {
+          "x": 0.5,
+          "y": 0.93
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.56875,
+          "y": 0.12222222222222222
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "Slots",
+        "labelIndex": 0,
+        "texturePath": "",
+        "translateRate": {
+          "x": 0.25,
+          "y": 0.93
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.00078125,
+          "y": 0.001388888888888889
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "Slots",
+        "labelIndex": 1,
+        "texturePath": "",
+        "translateRate": {
+          "x": 0.3125,
+          "y": 0.93
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.00078125,
+          "y": 0.001388888888888889
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "Slots",
+        "labelIndex": 2,
+        "texturePath": "",
+        "translateRate": {
+          "x": 0.375,
+          "y": 0.93
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.00078125,
+          "y": 0.001388888888888889
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "Slots",
+        "labelIndex": 3,
+        "texturePath": "",
+        "translateRate": {
+          "x": 0.4375,
+          "y": 0.93
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.00078125,
+          "y": 0.001388888888888889
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "Slots",
+        "labelIndex": 4,
+        "texturePath": "",
+        "translateRate": {
+          "x": 0.5,
+          "y": 0.93
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.00078125,
+          "y": 0.001388888888888889
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "Slots",
+        "labelIndex": 5,
+        "texturePath": "",
+        "translateRate": {
+          "x": 0.5625,
+          "y": 0.93
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.00078125,
+          "y": 0.001388888888888889
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "Slots",
+        "labelIndex": 6,
+        "texturePath": "",
+        "translateRate": {
+          "x": 0.625,
+          "y": 0.93
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.00078125,
+          "y": 0.001388888888888889
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "Slots",
+        "labelIndex": 7,
+        "texturePath": "",
+        "translateRate": {
+          "x": 0.6875,
+          "y": 0.93
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.00078125,
+          "y": 0.001388888888888889
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "Slots",
+        "labelIndex": 8,
+        "texturePath": "",
+        "translateRate": {
+          "x": 0.75,
+          "y": 0.93
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.00078125,
+          "y": 0.001388888888888889
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      }
+    ],
+    "lengths": {
+      "IconSize": {
+        "x": 0.05,
+        "y": 0.08888888888888889
+      },
+      "CountCharSize": {
+        "x": 0.01875,
+        "y": 0.03333333333333333
+      }
+    }
+  },
+  "Craft": {
+    "elementsSize": 0,
+    "elements": []
+  },
+  "Pause": {
+    "elementsSize": 0,
+    "elements": []
+  },
+  "MiningMode": {
+    "elementsSize": 2,
+    "elements": [
+      {
+        "label": "Swing",
+        "labelIndex": 0,
+        "texturePath": "assets/application/texture/UI/MiningMode/mode1.png",
+        "translateRate": {
+          "x": 0.3,
+          "y": 0.5
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.1,
+          "y": -0.17777777777777778
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "Range",
+        "labelIndex": 0,
+        "texturePath": "assets/application/texture/UI/MiningMode/mode2.png",
+        "translateRate": {
+          "x": 0.7,
+          "y": 0.5
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.1,
+          "y": -0.17777777777777778
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      }
+    ]
+  },
+  "MiningPointGauge": {
+    "elementsSize": 2,
+    "elements": [
+      {
+        "label": "Gauge",
+        "labelIndex": 0,
+        "texturePath": "assets/application/texture/UI/MiningPointGauge/MiningPointGauge.png",
+        "translateRate": {
+          "x": 0.5,
+          "y": 0.847
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.703125,
+          "y": 0.022222222222222223
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "LevelText",
+        "labelIndex": 0,
+        "texturePath": "",
+        "translateRate": {
+          "x": 0.5,
+          "y": 0.8247000800000001
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.00078125,
+          "y": 0.001388888888888889
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      }
+    ],
+    "lengths": {
+      "LevelCharSize": {
+        "x": 0.0359375,
+        "y": 0.06388888888888888
+      },
+      "LevelOutlineWidth": {
+        "x": 0.0015625,
+        "y": 0.002777777777777778
+      }
+    }
+  },
+  "SkillTree": {
+    "elementsSize": 4,
+    "elements": [
+      {
+        "label": "Background",
+        "labelIndex": 0,
+        "texturePath": "assets/application/texture/UI/Inventory/SkillTree.png",
+        "translateRate": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.5875,
+          "y": 0.9222222222222223
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "TreeArea",
+        "labelIndex": 0,
+        "texturePath": "",
+        "translateRate": {
+          "x": 0.4796875,
+          "y": 0.5
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.496875,
+          "y": 0.8333333333333334
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "InventoryTab",
+        "labelIndex": 0,
+        "texturePath": "",
+        "translateRate": {
+          "x": 0.775,
+          "y": 0.12777778
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.0375,
+          "y": 0.08888888888888889
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      {
+        "label": "LevelText",
+        "labelIndex": 0,
+        "texturePath": "",
+        "translateRate": {
+          "x": 0.2578125,
+          "y": 0.13194444
+        },
+        "anchor": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "sizeRate": {
+          "x": 0.00078125,
+          "y": 0.001388888888888889
+        },
+        "rotate": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      }
+    ],
+    "lengths": {
+      "LevelCharSize": {
+        "x": 0.0359375,
+        "y": 0.06388888888888888
+      },
+      "LevelOutlineWidth": {
+        "x": 0.0015625,
+        "y": 0.002777777777777778
+      },
+      "TooltipCharSize": {
+        "x": 0.01875,
+        "y": 0.03333333333333333
+      },
+      "TooltipPadding": {
+        "x": 0.0078125,
+        "y": 0.013888888888888888
+      },
+      "TooltipCursorOffset": {
+        "x": 0.0140625,
+        "y": 0.025
+      },
+      "NodeSize": {
+        "x": 0.05625,
+        "y": 0.1
+      },
+      "NodeIconSize": {
+        "x": 0.04375,
+        "y": 0.07777777777777778
+      },
+      "LineWidth": {
+        "x": 0.00625,
+        "y": 0.011111111111111112
+      }
+    }
+  },
+  "ControlsGuide": {
+    "elementsSize": 0,
+    "elements": [],
+    "lengths": {
+      "CenterCharSize": {
+        "x": 0.0171875,
+        "y": 0.030555555555555555
+      },
+      "CornerCharSize": {
+        "x": 0.0140625,
+        "y": 0.025
+      },
+      "OutlineWidth": {
+        "x": 0.001171875,
+        "y": 0.0020833333333333333
+      },
+      "Padding": {
+        "x": 0.0109375,
+        "y": 0.019444444444444445
+      },
+      "CornerMargin": {
+        "x": 0.0125,
+        "y": 0.022222222222222223
+      }
+    }
+  },
+  "StarMiningProgress": {
+    "elementsSize": 0,
+    "elements": [],
+    "lengths": {
+      "TopMargin": {
+        "x": 0.0078125,
+        "y": 0.013888888888888888
+      },
+      "PercentCharSize": {
+        "x": 0.028125,
+        "y": 0.05
+      },
+      "PercentOutlineWidth": {
+        "x": 0.0015625,
+        "y": 0.002777777777777778
+      },
+      "SubCharSize": {
+        "x": 0.01875,
+        "y": 0.03333333333333333
+      },
+      "SubOutlineWidth": {
+        "x": 0.00078125,
+        "y": 0.001388888888888889
+      }
+    }
+  }
 }

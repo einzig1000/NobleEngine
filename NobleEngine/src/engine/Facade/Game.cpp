@@ -135,12 +135,12 @@ namespace Game
 			{
 				return Engine::Instance().GetAssetManager()->GetFontManager()->Load(filePath);
 			}
-			void DrawString(int32_t renderTextureID, const std::string& text, int32_t charSize, const Vector2& startPos, const Vector4& color, float extraSpacing)
+			void DrawString(int32_t renderTextureID, const std::string& text, const Vector2int& charSize, const Vector2& startPos, const Vector4& color, float extraSpacing)
 			{
 				Engine::Instance().GetAssetManager()->GetFontManager()->DrawString(renderTextureID, text, charSize, startPos, color, extraSpacing);
 			}
 
-			Vector2 MeasureJustTextureSize(const std::string& text, int32_t charSize, const Vector2& startPos, float extraSpacing)
+			Vector2 MeasureJustTextureSize(const std::string& text, const Vector2int& charSize, const Vector2& startPos, float extraSpacing)
 			{
 				return Engine::Instance().GetAssetManager()->GetFontManager()->MeasureJustTextureSize(text, charSize, startPos, extraSpacing);
 			}
@@ -211,6 +211,10 @@ namespace Game
 			Vector2 Get2DPosition()
 			{
 				return Engine::Instance().GetIOManager()->GetMouseController()->Get2DPosition();
+			}
+			Vector2 Get2DScreenPosition()
+			{
+				return Engine::Instance().GetIOManager()->GetMouseController()->Get2DScreenPosition();
 			}
 			Vector2 Get2DPositionDelta()
 			{

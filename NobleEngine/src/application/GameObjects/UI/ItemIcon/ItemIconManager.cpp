@@ -12,6 +12,8 @@ namespace
 	constexpr float kIconFovY = 0.65f;
 	constexpr float kIconNearZ = 0.01f;
 	constexpr float kIconFarZ = 500.0f;
+	// アイコンの絵の解像度(px)。画面に出す大きさはUIConfig.jsonのIconSizeで決まる
+	constexpr uint32_t kIconTextureSize = 128;
 	// デフォルトモデル
 	const std::string kDefaultModelPath = "assets/engine/model/cube/cube.obj";
 	// デフォルトテクスチャ
@@ -19,7 +21,9 @@ namespace
 }
 
 ItemIconManager::ItemIconManager()
-{}
+{
+	renderObject_ = CreateRenderObject();
+}
 
 ItemIconManager::~ItemIconManager()
 {}
@@ -29,43 +33,40 @@ int32_t ItemIconManager::GetIcon(ItemID id)
 	if (id == ItemID::MAX) return -1;
 
 	Icon& icon = icons_[static_cast<size_t>(id)];
-
-	// 初めて頼まれたときにレンダーテクスチャを作る
 	if (icon.renderTextureID < 0)
 	{
+		// 初めて頼まれたときに作る
 		const std::string label = "ItemIcon_" + std::to_string(static_cast<int32_t>(id));
-		icon.renderTextureID = Game::Asset::RenderTexture::CreateRenderTexture(iconSize, iconSize, label);
-		icon.render = CreateRenderObject();
-		needsDrawIcons_[id] = &icon;
+		icon.renderTextureID = Game::Asset::RenderTexture::CreateRenderTexture(kIconTextureSize, kIconTextureSize, label);
+		icon.needsDraw = true;
 	}
-
 	return icon.renderTextureID;
 }
 
 void ItemIconManager::Draw()
 {
-	for (const auto& [itemID, icon] : needsDrawIcons_)
+	for (size_t i = 0; i < icons_.size(); ++i)
 	{
-		if (!icon) continue;
-		const ItemInfo* info = App::Data::Item::Get(itemID);
-		if (!info) continue;
+		if (!icons_[i].needsDraw) continue;
+		icons_[i].needsDraw = false;
 
-		DrawItem(*icon->render, *info, icon->renderTextureID);
+		if (const ItemInfo* info = App::Data::Item::Get(static_cast<ItemID>(i)))
+		{
+			DrawItem(*renderObject_, *info, icons_[i].renderTextureID);
+		}
 	}
-
-	needsDrawIcons_.clear();
 }
 
 std::unique_ptr<RenderObject> ItemIconManager::CreateRenderObject()
 {
-	auto render = std::make_unique<RenderObject>();
-	render->psoConfig_.vs = "assets/shaders/SimpleModel/SimpleModel.VS.hlsl";
-	render->psoConfig_.ps = "assets/shaders/UI/ItemIcon.PS.hlsl";
-	render->SetupFromShaders();
-	return render;
+	auto renderObject = std::make_unique<RenderObject>();
+	renderObject->psoConfig_.vs = "assets/shaders/SimpleModel/SimpleModel.VS.hlsl";
+	renderObject->psoConfig_.ps = "assets/shaders/UI/ItemIcon.PS.hlsl";
+	renderObject->SetupFromShaders();
+	return renderObject;
 }
 
-void ItemIconManager::DrawItem(RenderObject& render, const ItemInfo& info, int32_t renderTextureID)
+void ItemIconManager::DrawItem(RenderObject& renderObject, const ItemInfo& info, int32_t renderTextureID)
 {
 	// モデル。設定されていなければCube
 	int32_t modelID = info.modelID;
@@ -75,7 +76,7 @@ void ItemIconManager::DrawItem(RenderObject& render, const ItemInfo& info, int32
 	}
 	const ModelData* model = Game::Asset::Model::GetData(modelID);
 	if (!model) return;
-	render.modelID_ = modelID;
+	renderObject.modelID_ = modelID;
 
 	// 色とテクスチャ。ブロックは色のみ
 	Vector4 color = Vector4{ 1.0f, 1.0f, 1.0f, 1.0f };
@@ -94,11 +95,11 @@ void ItemIconManager::DrawItem(RenderObject& render, const ItemInfo& info, int32
 	Matrix4x4 world = Matrix4x4::MakeIdentity4x4();
 	Matrix4x4 wvp = world * MakeViewProjection(info, *model);
 
-	render.SetBRegisterData(0, ShaderType::VertexShader, &wvp);
-	render.SetBRegisterData(1, ShaderType::VertexShader, &world);
-	render.SetBRegisterData(0, ShaderType::PixelShader, &color);
-	render.SetBRegisterData(1, ShaderType::PixelShader, &textureID);
-	render.Draw(renderTextureID);
+	renderObject.SetBRegisterData(0, ShaderType::VertexShader, &wvp);
+	renderObject.SetBRegisterData(1, ShaderType::VertexShader, &world);
+	renderObject.SetBRegisterData(0, ShaderType::PixelShader, &color);
+	renderObject.SetBRegisterData(1, ShaderType::PixelShader, &textureID);
+	renderObject.Draw(renderTextureID);
 }
 
 Matrix4x4 ItemIconManager::MakeViewProjection(const ItemInfo& info, const ModelData& model)

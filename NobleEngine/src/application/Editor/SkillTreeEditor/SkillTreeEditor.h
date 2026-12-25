@@ -75,8 +75,8 @@ private:
 	std::unique_ptr<SkillTreeView> view_;
 	int32_t hoverNode_ = -1;
 	bool isDraggingNode_ = false;
-	// 位置をこの間隔にそろえる(0ならそろえない)
-	float snap_ = 24.0f;
+	// 位置をこの間隔にそろえる(画面の高さに対する割合。0ならそろえない)
+	float snap_ = 0.03333f;
 
 	// 見え方の確認(オフなら全部「開放済み」で描く)
 	bool showLooks_ = false;

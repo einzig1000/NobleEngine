@@ -1142,6 +1142,7 @@
     <ClCompile Include="src\application\GameObjects\Map\Terrain\VoxelGpuPool\VoxelGpuPool.cpp" />
     <ClCompile Include="src\application\GameObjects\Map\Terrain\VoxelMesh\VoxelDrawList.cpp" />
     <ClCompile Include="src\application\GameObjects\Map\Terrain\VoxelSource\VoxelSource.cpp" />
+    <ClCompile Include="src\application\GameObjects\UI\UIUtility.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="externals\FastNoiseLite\FastNoiseLite.h">
@@ -1686,6 +1687,8 @@
     <ClInclude Include="src\application\GameObjects\Map\Terrain\VoxelGpuPool\VoxelGpuPool.h" />
     <ClInclude Include="src\application\GameObjects\Map\Terrain\VoxelMesh\VoxelDrawList.h" />
     <ClInclude Include="src\application\GameObjects\Map\Terrain\VoxelSource\VoxelSource.h" />
+    <ClInclude Include="src\application\GameObjects\UI\UIUtility.h" />
+    <ClInclude Include="src\engine\Math\Direction.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="assets\shaders\Block\1.0.0\BlockMap.hlsli">

@@ -186,7 +186,7 @@ namespace Game
 			/// <param name="startPos">開始位置</param>
 			/// <param name="color">文字色</param>
 			/// <param name="extraSpacing">文字間隔</param>
-			void DrawString(int32_t renderTextureID, const std::string& text, int32_t charSize,
+			void DrawString(int32_t renderTextureID, const std::string& text, const Vector2int& charSize,
 				const Vector2& startPos, const Vector4& color = Vector4{ 1.0f, 1.0f, 1.0f, 1.0f }, float extraSpacing = 0.0f);
 
 			/// <summary>
@@ -197,7 +197,7 @@ namespace Game
 			/// <param name="startPos">開始位置</param>
 			/// <param name="extraSpacing">文字間隔</param>
 			/// <returns>テクスチャサイズ</returns>
-			Vector2 MeasureJustTextureSize(const std::string& text, int32_t charSize,
+			Vector2 MeasureJustTextureSize(const std::string& text, const Vector2int& charSize,
 				const Vector2& startPos, float extraSpacing);
 		}
 
@@ -313,6 +313,16 @@ namespace Game
 			/// </summary>
 			/// <returns>マウスのスクリーン座標</returns>
 			Vector2 Get2DPosition();
+
+			/// <summary>
+			/// マウスの2D座標をウィンドウサイズに応じて解像度基準の座標に直す
+			/// 画面上のもの(UIとか)と衝突判定とるならこっち
+			/// 例：解像度1280x720 ウィンドウサイズ1920x1080 マウスピクセル単位座標(960, 540)
+			/// x = 960 × 1280 ÷ 1920 = 640
+			/// y = 540 × 720 ÷ 1080 = 360
+			/// </summary>
+			/// <returns>マウスのスクリーン座標</returns>
+			Vector2 Get2DScreenPosition();
 
 			/// <summary>
 			/// マウスのスクリーン座標位置変化量取得

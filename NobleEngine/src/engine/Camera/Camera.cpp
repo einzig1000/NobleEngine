@@ -43,7 +43,7 @@ Camera::Camera(IOManager* ioManager)
 
 	fovY_ = 0.65f;
 
-	screenSize_ = Vector2{ float(Constexprs::kInitialWindowWidth) , float(Constexprs::kInitialWindowHeight) };
+	screenSize_ = Vector2{ float(Constexprs::kRenderWidth) , float(Constexprs::kRenderHeight) };
 
 	pose_.spherical.radius = 10.0f;
 	pose_.spherical.theta = std::numbers::pi_v<float> / 2.0f;

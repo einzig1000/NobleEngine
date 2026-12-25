@@ -1,19 +1,18 @@
 #pragma once
 #include <GameObjects/UI/UIData.h>
 #include <unordered_map>
-#include <vector>
-
 
 class UIDataBank
 {
 public:
-	void SetData(UIElementType type, const std::vector<ElementData>& data);
 
-	const std::vector<ElementData>* GetData(UIElementType type) const;
+	void SetData(UIElementType type, const UIElementConfig& config);
+
+	const UIElementConfig* GetData(UIElementType type) const;
 
 private:
 
-	std::unordered_map<UIElementType, std::vector<ElementData>> dataBank_;
+	std::unordered_map<UIElementType, UIElementConfig> dataBank_;
 
 };
 

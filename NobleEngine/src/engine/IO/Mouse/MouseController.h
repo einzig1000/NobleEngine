@@ -60,6 +60,16 @@ public:
 	Vector3 Get3DPosition(Matrix4x4& viewProjection);
 
 	/// <summary>
+	/// マウスの2D座標をウィンドウサイズに応じて解像度基準の座標に直す
+	/// 例：解像度1280x720 ウィンドウサイズ1920x1080 マウスピクセル単位座標(960, 540)
+	/// x = 960 × 1280 ÷ 1920 = 640
+	/// y = 540 × 720 ÷ 1080 = 360
+	/// </summary>
+	/// <returns>マウスのスクリーン座標</returns>
+	Vector2 Get2DScreenPosition() const;
+
+
+	/// <summary>
 	/// マウスレイを取得する
 	/// </summary>
 	/// <param name="viewProjection">カメラのビュー射影行列</param>
@@ -91,6 +101,7 @@ private:
 	int32_t wheelDelta_ = 0;	// マウスホイール回転量 （1フレーム分の合計）
 	Vector2 rawDelta_{ 0,0 };	// マウス相対移動量		（1フレーム分の合計）
 	Vector2 position_;			// マウス2D座標
+	std::vector<std::pair<Matrix4x4, Ray>> rayCache_;	// マウスレイキャッシュ
 
 	HWND hwnd_;					// ウィンドウハンドル
 };

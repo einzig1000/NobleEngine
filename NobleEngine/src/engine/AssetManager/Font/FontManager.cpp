@@ -1,7 +1,6 @@
 #include "FontManager.h"
 #include <Engine.h>
 #include <d3d12.h>
-#include <TimeManager/TimeManager.h>
 #include <DirectX/DeviceManager/DeviceManager.h>
 #include <DirectX/ResourceUtilities/ResourceUtilities.h>
 #include <DirectX/RenderTarget/RenderTextureManager/RenderTextureManager.h>
@@ -46,12 +45,27 @@ namespace
         outCodepoint = U'?';
         return 1;
     }
+
+    // フォントの単位からpxへの倍率(横と縦)
+    Vector2 GetFontScale(const stbtt_fontinfo* fontInfo, const Vector2int& charSize)
+    {
+        return Vector2{
+            stbtt_ScaleForPixelHeight(fontInfo, static_cast<float>(charSize.x)),
+            stbtt_ScaleForPixelHeight(fontInfo, static_cast<float>(charSize.y)) };
+    }
+
+    static constexpr int32_t kAtlasSize = 1024;
 }
 
 FontManager::FontManager(DirectXManager* dxManager, ModelManager* modelManager)
     : dxManager_(dxManager)
 {
-	planeModelID_ = modelManager->GetModelLoader()->LoadModel("assets/engine/model/plane/plane.obj");
+    renderObject_.psoConfig_.vs = "assets/shaders/Text/Text.VS.hlsl";
+    renderObject_.psoConfig_.ps = "assets/shaders/Text/Text.PS.hlsl";
+    renderObject_.psoConfig_.rasterizerID = RasterizerID::Solid_BackCull;
+    renderObject_.psoConfig_.depthStencilID = DepthStencilID::Disable;
+    renderObject_.modelID_ = modelManager->GetModelLoader()->LoadModel("assets/engine/model/plane/plane.obj");
+    renderObject_.SetupFromShaders();
 }
 
 FontManager::~FontManager()
@@ -172,16 +186,16 @@ void FontManager::UpdateAtlasRegion(int32_t x, int32_t y, int32_t width, int32_t
     pendingUploadResources_.push_back(uploadBuffer);
 }
 
-const GlyphInfo* FontManager::GetOrBakeGlyph(char32_t codepoint, int32_t charSize)
+const GlyphInfo* FontManager::GetOrBakeGlyph(char32_t codepoint, const Vector2int& charSize)
 {
     GlyphKey key{ codepoint, charSize };
     auto it = glyphCache_.find(key);
     if (it != glyphCache_.end()) return &it->second;
 
-    float scale = stbtt_ScaleForPixelHeight(fontInfo_.get(), static_cast<float>(charSize));
+    const Vector2 scale = GetFontScale(fontInfo_.get(), charSize);
 
     int width = 0, height = 0, xoff = 0, yoff = 0;
-    uint8_t* bitmap = stbtt_GetCodepointBitmap(fontInfo_.get(), scale, scale,
+    uint8_t* bitmap = stbtt_GetCodepointBitmap(fontInfo_.get(), scale.x, scale.y,
         static_cast<int>(codepoint), &width, &height, &xoff, &yoff);
 
     Vector2int atlasPos{};
@@ -205,25 +219,28 @@ const GlyphInfo* FontManager::GetOrBakeGlyph(char32_t codepoint, int32_t charSiz
     info.uvMax = { (atlasPos.x + width) / static_cast<float>(kAtlasSize), (atlasPos.y + height) / static_cast<float>(kAtlasSize) };
     info.size = { static_cast<float>(width), static_cast<float>(height) };
     info.bearing = { static_cast<float>(xoff), static_cast<float>(yoff) };
-    info.advance = advanceWidth * scale;
+    info.advance = advanceWidth * scale.x;
 
     auto [insertedIt, ok] = glyphCache_.emplace(key, info);
     return &insertedIt->second;
 }
 
-void FontManager::DrawString(int32_t renderTextureID, const std::string& text, int32_t charSize,
+void FontManager::DrawString(int32_t renderTextureID, const std::string& text, const Vector2int& charSize,
     const Vector2& startPos, const Vector4& color, float extraSpacing)
 {
     int rawAscent = 0, rawDescent = 0, rawLineGap = 0;
     stbtt_GetFontVMetrics(fontInfo_.get(), &rawAscent, &rawDescent, &rawLineGap);
-    float scale = stbtt_ScaleForPixelHeight(fontInfo_.get(), static_cast<float>(charSize));
-    float lineHeight = (rawAscent - rawDescent + rawLineGap) * scale;
+    const Vector2 scale = GetFontScale(fontInfo_.get(), charSize);
+    float lineHeight = (rawAscent - rawDescent + rawLineGap) * scale.y;
 
-    std::vector<GlyphInstance> instances;
-    instances.reserve(text.size());
+    const RenderTarget* target = dxManager_->GetRenderTextureManager()->Get(renderTextureID);
+
+    GlyphBatch batch{};
+    batch.targetSize = { static_cast<float>(target->width), static_cast<float>(target->height) };
+    uint32_t glyphCount = 0;
 
     float cursorX = startPos.x;
-    float cursorY = startPos.y + rawAscent * scale;
+    float cursorY = startPos.y + rawAscent * scale.y;
 
     size_t i = 0;
     while (i < text.size())
@@ -243,74 +260,33 @@ void FontManager::DrawString(int32_t renderTextureID, const std::string& text, i
 
         if (glyph->size.x > 0 && glyph->size.y > 0)
         {
-            GlyphInstance inst{};
+            // 満杯なら一旦描いて先頭から詰め直す
+            if (glyphCount == kMaxGlyphsPerDraw)
+            {
+                DrawBatch(renderTextureID, batch, glyphCount);
+                glyphCount = 0;
+            }
+
+            GlyphInstance& inst = batch.glyphs[glyphCount++];
             inst.position = { cursorX + glyph->bearing.x, cursorY + glyph->bearing.y };
             inst.size = glyph->size;
             inst.uvMin = glyph->uvMin;
             inst.uvMax = glyph->uvMax;
             inst.color = color;
-            instances.push_back(inst);
         }
         cursorX += glyph->advance + extraSpacing;
     }
-    if (instances.empty()) return;
 
-    auto* sbManager = dxManager_->GetRootBindingManager()->GetStructuredBufferManager();
-
-    const RenderTarget* target = dxManager_->GetRenderTextureManager()->Get(renderTextureID);
-
-    struct { Vector2 targetSize; Vector2 pad0; } vsConstants{};
-    vsConstants.targetSize = { static_cast<float>(target->width), static_cast<float>(target->height) };
-
-    struct { int32_t atlasTextureIndex; float pad0[3]; } psConstants{};
-    psConstants.atlasTextureIndex = atlasSrvIndex_;
-
-    uint32_t elapsedTime = Engine::Instance().GetTimeManager()->GetFixFPS()->GetElapsedFrameTime();
-
-    // このフレームでまだ使っていないFontRenderを探す
-    FontRender* fontRender = nullptr;
-    for (auto& render : fontRenders_)
-    {
-        if (render.frameCount < elapsedTime)
-        {
-            fontRender = &render;
-            break;
-        }
-    }
-
-    // 足りなければ追加。バッファ(とSRV)はここで1回だけ作る
-    if (!fontRender)
-    {
-        fontRenders_.emplace_back();
-        fontRender = &fontRenders_.back();
-        fontRender->render = std::make_unique<RenderObject>();
-        fontRender->render->psoConfig_.vs = "assets/shaders/Text/Text.VS.hlsl";
-        fontRender->render->psoConfig_.ps = "assets/shaders/Text/Text.PS.hlsl";
-        fontRender->render->psoConfig_.rasterizerID = RasterizerID::Solid_BackCull;
-        fontRender->render->psoConfig_.depthStencilID = DepthStencilID::Disable;
-        fontRender->render->modelID_ = planeModelID_;
-        fontRender->render->SetupFromShaders();
-        fontRender->bufferID = sbManager->CreateDynamic();
-    }
-
-    // 既存バッファの中身を書き換えるだけ(SRVスロットは使い回される)
-    sbManager->UpdateData(fontRender->bufferID, instances.data(), sizeof(GlyphInstance), instances.size());
-
-    fontRender->render->instanceNum_ = static_cast<uint32_t>(instances.size());
-    fontRender->render->SetTRegisterData(0, ShaderType::VertexShader, sbManager->GetSRV(fontRender->bufferID));
-    fontRender->render->SetBRegisterData(0, ShaderType::VertexShader, &vsConstants);
-    fontRender->render->SetBRegisterData(0, ShaderType::PixelShader, &psConstants);
-    fontRender->render->Draw(renderTextureID);
-    fontRender->frameCount = elapsedTime;
+    DrawBatch(renderTextureID, batch, glyphCount);
 }
 
-Vector2 FontManager::MeasureJustTextureSize(const std::string& text, int32_t charSize, const Vector2& startPos, float extraSpacing)
+Vector2 FontManager::MeasureJustTextureSize(const std::string& text, const Vector2int& charSize, const Vector2& startPos, float extraSpacing)
 {
     // DrawStringと同じ行送り計算(実測フォントメトリクス)
     int rawAscent = 0, rawDescent = 0, rawLineGap = 0;
     stbtt_GetFontVMetrics(fontInfo_.get(), &rawAscent, &rawDescent, &rawLineGap);
-    float scale = stbtt_ScaleForPixelHeight(fontInfo_.get(), static_cast<float>(charSize));
-    float lineHeight = (rawAscent - rawDescent + rawLineGap) * scale;
+    const Vector2 scale = GetFontScale(fontInfo_.get(), charSize);
+    float lineHeight = (rawAscent - rawDescent + rawLineGap) * scale.y;
 
     // 行ごとの幅(実グリフ送り幅の合計)
     std::vector<float> lineWidths;
@@ -330,7 +306,7 @@ Vector2 FontManager::MeasureJustTextureSize(const std::string& text, int32_t cha
         stbtt_GetCodepointHMetrics(fontInfo_.get(), static_cast<int>(codepoint), &advanceWidth, &leftSideBearing);
 
         if (lineWidths.back() > 0.0f) lineWidths.back() += extraSpacing;
-        lineWidths.back() += advanceWidth * scale;
+        lineWidths.back() += advanceWidth * scale.x;
     }
 
     // 文字のみのサイズ(実測の送り幅・行送りに基づく)
@@ -345,4 +321,17 @@ Vector2 FontManager::MeasureJustTextureSize(const std::string& text, int32_t cha
     Vector2 paddingSize{ startPos.x * 2.0f, startPos.y * 2.0f };
 
     return textSize + paddingSize;
+}
+
+void FontManager::DrawBatch(int32_t renderTextureID, const GlyphBatch& batch, uint32_t glyphCount)
+{
+    if (glyphCount == 0) return;
+
+    struct { int32_t atlasTextureIndex; float pad0[3]; } psConstants{};
+    psConstants.atlasTextureIndex = atlasSrvIndex_;
+
+    renderObject_.instanceNum_ = glyphCount;
+    renderObject_.SetBRegisterData(0, ShaderType::VertexShader, &batch);
+    renderObject_.SetBRegisterData(0, ShaderType::PixelShader, &psConstants);
+    renderObject_.Draw(renderTextureID);
 }

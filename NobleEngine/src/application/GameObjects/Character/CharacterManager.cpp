@@ -44,7 +44,7 @@ void CharacterManager::Update(int32_t cameraID)
 			isTerrainReady_ = true;
 		}
 	}
-	player_->CheckExternalEvents();
+	player_->ReadEvent();
 
 	// 地形完成まではカメラだけ合わせる(地形はカメラ周りから作られるため)
 	if (!isTerrainReady_)

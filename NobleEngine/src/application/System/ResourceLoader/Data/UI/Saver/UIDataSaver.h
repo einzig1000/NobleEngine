@@ -9,7 +9,7 @@ public:
 	UIDataSaver(UIDataBank* bank);
 	~UIDataSaver();
 
-	void Save(UIElementType type, const std::vector<ElementData>& data);
+	void Save(UIElementType type, const UIElementConfig& config);
 
 private:
 	UIDataBank* bank_;

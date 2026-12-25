@@ -203,6 +203,7 @@
     <ClCompile Include="src\application\GameObjects\Map\Terrain\VoxelMesh\VoxelDrawList.cpp" />
     <ClCompile Include="src\application\GameObjects\Map\Terrain\VoxelGpuPool\VoxelGpuPool.cpp" />
     <ClCompile Include="src\application\GameObjects\Map\Terrain\VoxelSource\VoxelSource.cpp" />
+    <ClCompile Include="src\application\GameObjects\UI\UIUtility.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\engine\Editor\JobProfilerPanel\JobProfilerPanel.h" />
@@ -249,6 +250,7 @@
     <ClInclude Include="src\application\GameObjects\Effect\EffectManager.h" />
     <ClInclude Include="src\engine\Editor\AssetsEditor\AudioPreview\AudioPreview.h" />
     <ClInclude Include="src\engine\ImGuiManager\ImGuiExtensions.h" />
+    <ClInclude Include="src\engine\Math\Direction.h" />
     <ClInclude Include="src\engine\Utilities\Easing\EasingCommon.h" />
     <ClInclude Include="src\engine\Utilities\FileDialog\FileDialog.h" />
     <ClInclude Include="src\application\Test\TestParticle\Particle.h" />
@@ -393,6 +395,7 @@
     <ClInclude Include="src\application\GameObjects\Map\Terrain\VoxelMesh\VoxelDrawList.h" />
     <ClInclude Include="src\application\GameObjects\Map\Terrain\VoxelGpuPool\VoxelGpuPool.h" />
     <ClInclude Include="src\application\GameObjects\Map\Terrain\VoxelSource\VoxelSource.h" />
+    <ClInclude Include="src\application\GameObjects\UI\UIUtility.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="assets\shaders\Block\1.0.0\BlockMap.hlsli" />

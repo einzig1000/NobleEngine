@@ -4,10 +4,22 @@
 #include <GameObjects/UI/UIElement/IUIElement.h>
 #include <string>
 #include <vector>
+#include <array>
+#include <optional>
 
 // 操作説明と目的を出す(地形ができるまでは画面中央、できたら左上。Hで開け閉め)
 class ControlsGuide : public IUIElement
 {
+public:
+	enum class Length
+	{
+		CenterCharSize,	// 文字の大きさ(真ん中に出すとき)
+		CornerCharSize,	// 文字の大きさ(左上に出すとき)
+		OutlineWidth,	// 文字の縁取りの太さ
+		Padding,		// 背景の内側の余白
+		CornerMargin,	// 左上に置くときの画面の端からの距離
+	};
+
 public:
 	ControlsGuide();
 	~ControlsGuide() override;
@@ -26,30 +38,45 @@ private:
 		Vector4 color;
 	};
 
-	// 今の状態で出す行を作る
-	void BuildLines();
+	// 説明の中身を決めるもの
+	struct PanelState
+	{
+		bool isTerrainReady = false;
+		bool isOpen = true;
+		// 作成中の文の後ろに付ける点の数
+		int32_t dotCount = 0;
+
+		bool operator==(const PanelState&) const = default;
+	};
+
+	// Jsonのデータからlengths_を作る
+	void BuildLayout();
+	const Vector2& GetLength(Length length) const { return lengths_[static_cast<size_t>(length)]; }
+
+	// 出す行を作る
+	void BuildLines(const PanelState& state);
 	// 行の大きさを測って、背景の位置と大きさを決める
-	void LayoutPanel();
+	void LayoutPanel(const PanelState& state);
 
 private:
 
 	Matrix4x4 orthographic_;
 
+	// 文字の大きさなど(lengths_[長さ])
+	std::array<Vector2, magic_enum::enum_count<Length>()> lengths_;
+
 	// 背景(white1x1を色で塗る)
-	ElementInstanceData back_;
+	ElementRenderData back_;
 
 	std::vector<Line> lines_;
-	// 背景の左上(基準解像度のpx)
-	Vector2 panelPos_;
+	// 今使っている文字の大きさ
+	Vector2 charSize_;
+
+	// lines_とback_を作ったときの状態。空なら次のUpdateで作る
+	std::optional<PanelState> builtState_;
 
 	// 地形ができたか(TerrainReadyを受け取ったらtrue)
 	bool isTerrainReady_ = false;
 	// 説明を開いているか
 	bool isOpen_ = true;
-
-	// 文字の大きさ(真ん中に出すとき/左上に出すとき)
-	int32_t centerCharSize_ = 22;
-	int32_t cornerCharSize_ = 18;
-	// 今使っている文字の大きさ(Updateで上のどちらかを入れる)
-	int32_t charSize_ = 22;
 };

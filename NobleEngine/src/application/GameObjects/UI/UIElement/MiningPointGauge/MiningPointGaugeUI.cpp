@@ -8,12 +8,11 @@ MiningPointGaugeUI::MiningPointGaugeUI()
 	BuildLayout();
 
 	// 動的スプライト
-	gauge_.render = std::make_unique<RenderObject>();
-	gauge_.render->psoConfig_.vs = "assets/shaders/SimpleModel/SimpleModel.VS.hlsl";
-	gauge_.render->psoConfig_.ps = "assets/shaders/UI/MiningPointGauge.PS.hlsl";
-	gauge_.render->psoConfig_.depthStencilID = DepthStencilID::Disable;
-	gauge_.render->modelID_ = Game::Asset::Model::Load("assets/engine/model/plane/plane.obj");
-	gauge_.render->SetupFromShaders();
+	gauge_.renderObject.psoConfig_.vs = "assets/shaders/SimpleModel/SimpleModel.VS.hlsl";
+	gauge_.renderObject.psoConfig_.ps = "assets/shaders/UI/MiningPointGauge.PS.hlsl";
+	gauge_.renderObject.psoConfig_.depthStencilID = DepthStencilID::Disable;
+	gauge_.renderObject.modelID_ = Game::Asset::Model::Load("assets/engine/model/plane/plane.obj");
+	gauge_.renderObject.SetupFromShaders();
 	gaugeParams_.textureIndex = Game::Asset::Texture::Load("assets/application/texture/UI/MiningPointGauge/MiningPointGauge.png");
 }
 
@@ -64,16 +63,11 @@ void MiningPointGaugeUI::Update(int32_t cameraID)
 
 	// レベルの文字(LevelTextの位置を数字の中心にする)
 	levelText_ = std::to_string(level);
-	if (ElementInstanceData* marker = GetPart(Part::LevelText))
-	{
-		levelTextPos_ = GetDigitTextPosition(levelText_, levelCharSize_, GetCenter(marker->data));
-	}
+	levelTextPos_ = GetDigitTextPosition(levelText_, GetLength(Length::LevelCharSize), GetCenter(GetPart(Part::LevelText).data));
 
-	ElementInstanceData* slotSprite = GetSprite(parts_[static_cast<size_t>(Part::Gauge)], 0);
-
-	// スロットの中心に置く(スロットのscale・回転に合わせる)
-	const Vector2 iconSize = Vector2{ slotSprite->data.textureSize.x * slotSprite->data.scale.x, slotSprite->data.textureSize.y * slotSprite->data.scale.y };
-	UpdateQuad(gauge_, GetCenter(slotSprite->data), iconSize, slotSprite->data.rotate, orthographic_);
+	// ゲージの塗りと波は枠と同じ場所に描く
+	const ElementData& frame = GetPart(Part::Gauge).data;
+	UpdateMatrix(gauge_, frame.sizeRate, frame.rotate, GetCenter(frame), orthographic_);
 
 	// 静的スプライトの更新
 	UpdateStaticRenderObject(orthographic_);
@@ -85,15 +79,15 @@ void MiningPointGaugeUI::Draw(int32_t rt_ID)
 	DrawStaticRenderObject(rt_ID);
 
 	// 動的スプライトの描画
-	gauge_.render->SetBRegisterData(0, ShaderType::VertexShader, &gauge_.wvp);
-	gauge_.render->SetBRegisterData(1, ShaderType::VertexShader, &gauge_.world);
-	gauge_.render->SetBRegisterData(0, ShaderType::PixelShader, &gaugeParams_);
-	gauge_.render->Draw(rt_ID);
+	gauge_.renderObject.SetBRegisterData(0, ShaderType::VertexShader, &gauge_.wvp);
+	gauge_.renderObject.SetBRegisterData(1, ShaderType::VertexShader, &gauge_.world);
+	gauge_.renderObject.SetBRegisterData(0, ShaderType::PixelShader, &gaugeParams_);
+	gauge_.renderObject.Draw(rt_ID);
 
 	// レベル
 	if (miningGauge_ && !levelText_.empty())
 	{
-		DrawOutlinedString(rt_ID, levelText_, levelCharSize_, levelTextPos_, gaugeParams_.fillColor, 2.0f);
+		DrawOutlinedString(rt_ID, levelText_, GetLength(Length::LevelCharSize), levelTextPos_, gaugeParams_.fillColor, GetLength(Length::LevelOutlineWidth));
 	}
 }
 
@@ -111,7 +105,6 @@ void MiningPointGaugeUI::DrawImGui()
 	ImGui::ColorEdit4("Wave Color", &gaugeParams_.waveColor.x);
 	ImGui::DragFloat("Wave Width", &gaugeParams_.waveWidth, 0.01f, 0.01f, 1.0f);
 	ImGui::DragFloat("Wave Speed", &waveSpeed_, 0.05f, 0.1f, 10.0f);
-	ImGui::DragInt("Level Char Size", &levelCharSize_, 1.0f, 8, 128);
 
 	ImGui::End();
 }
@@ -120,9 +113,10 @@ void MiningPointGaugeUI::BuildLayout()
 {
 	BuildSprites(UIElementType::MiningPointGauge);
 	parts_ = FindParts<Part>();
+	lengths_ = UIUtility::GetLengths<Length>(UIElementType::MiningPointGauge);
 }
 
-ElementInstanceData* MiningPointGaugeUI::GetPart(Part part, int32_t labelIndex)
+ElementRenderData& MiningPointGaugeUI::GetPart(Part part, int32_t labelIndex)
 {
-	return GetSprite(parts_[static_cast<size_t>(part)], labelIndex);
+	return GetSprite(parts_[static_cast<size_t>(part)][labelIndex]);
 }

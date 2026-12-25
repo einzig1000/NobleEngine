@@ -35,16 +35,39 @@ void MouseController::EndFrame()
 
     // マウス相対移動量リセット
     rawDelta_ = Vector2{ 0,0 }; 
+
+	// マウスレイキャッシュクリア
+	rayCache_.clear();
 }
 
 Vector3 MouseController::Get3DPosition(Matrix4x4& viewProjection)
 {
-	return GetRay(viewProjection).origin;
+    return GetRay(viewProjection).origin;
 }
 
 Ray MouseController::GetRay(Matrix4x4& viewProjection)
 {
-	return ComputeRay(viewProjection);
+    // 同じフレームで計算済みならそれを返す
+    for (const auto& [cachedViewProjection, cachedRay] : rayCache_)
+    {
+        if (cachedViewProjection == viewProjection) return cachedRay;
+    }
+
+    const Ray ray = ComputeRay(viewProjection);
+    rayCache_.emplace_back(viewProjection, ray);
+    return ray;
+}
+
+Vector2 MouseController::Get2DScreenPosition() const
+{
+    const float windowWidth = static_cast<float>(Engine::Instance().GetWindowManager()->GetWindowWidth());
+    const float windowHeight = static_cast<float>(Engine::Instance().GetWindowManager()->GetWindowHeight());
+    // 最小化中は大きさが0になる
+    if (windowWidth <= 0.0f || windowHeight <= 0.0f) return position_;
+
+    return Vector2{
+        position_.x * static_cast<float>(Constexprs::kRenderWidth) / windowWidth,
+        position_.y * static_cast<float>(Constexprs::kRenderHeight) / windowHeight };
 }
 
 // 今押しているか  i: 0=左ボタン、1=右ボタン、2=中ボタン
@@ -219,26 +242,6 @@ Ray MouseController::ComputeRay(Matrix4x4& viewProjection)
 
 	return ray;
 }
-
-//void MouseController::UpdateButtonState()
-//{
-//    leftButton_.prev = leftButton_.curr;
-//	rightButton_.prev = rightButton_.curr;
-//	middleButton_.prev = middleButton_.curr;
-//
-//    leftButton_.curr = (GetAsyncKeyState(VK_LBUTTON) & 0x8000) != 0;
-//    rightButton_.curr = (GetAsyncKeyState(VK_RBUTTON) & 0x8000) != 0;
-//    middleButton_.curr = (GetAsyncKeyState(VK_MBUTTON) & 0x8000) != 0;
-//
-//    const float deltaSeconds = Engine::Instance().GetTimeManager()->GetScaledDeltaTimeMs() * 0.001f;
-//
-//    if (leftButton_.curr) leftButton_.holdSeconds += deltaSeconds;
-//    else leftButton_.holdSeconds = 0.0f;
-//    if (rightButton_.curr) rightButton_.holdSeconds += deltaSeconds;
-//    else rightButton_.holdSeconds = 0.0f;
-//    if (middleButton_.curr) middleButton_.holdSeconds += deltaSeconds;
-//    else middleButton_.holdSeconds = 0.0f;
-//}
 
 // マウスボタン状態取得
 void MouseController::UpdateButtonState()

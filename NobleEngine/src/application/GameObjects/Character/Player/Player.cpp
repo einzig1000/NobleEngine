@@ -116,7 +116,7 @@ void Player::Update(int32_t cameraID)
 }
 
 
-void Player::CheckExternalEvents()
+void Player::ReadEvent()
 {
 	if (eventBus_)
 	{

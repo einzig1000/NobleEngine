@@ -78,14 +78,14 @@ std::unique_ptr<ChunkGpuSlot> ChunkGpuSlotPool::CreateSlot()
 	slot->blockIDsResourceID = Game::Resource::CreateDynamic();
 
 	// 描画オブジェクト
-	slot->render = std::make_unique<RenderObject>();
-	slot->render->psoConfig_.ms = "assets/shaders/Block/4.4.1/Block.MS.hlsl";
-	slot->render->psoConfig_.ps = "assets/shaders/Block/2.0.0/Block.PS.hlsl";
-	slot->render->psoConfig_.as = "assets/shaders/Block/4.4.1/Block.AS.hlsl";
-	slot->render->psoConfig_.rasterizerID = RasterizerID::Solid_FrontCull;
-	slot->render->SetupFromShaders();
+	slot->renderObject = std::make_unique<RenderObject>();
+	slot->renderObject->psoConfig_.ms = "assets/shaders/Block/4.4.1/Block.MS.hlsl";
+	slot->renderObject->psoConfig_.ps = "assets/shaders/Block/2.0.0/Block.PS.hlsl";
+	slot->renderObject->psoConfig_.as = "assets/shaders/Block/4.4.1/Block.AS.hlsl";
+	slot->renderObject->psoConfig_.rasterizerID = RasterizerID::Solid_FrontCull;
+	slot->renderObject->SetupFromShaders();
 	constexpr uint32_t kASGroupSize = 32;
-	slot->render->instanceNum_ = (Constexprs::kGroupCount + kASGroupSize - 1) / kASGroupSize;
+	slot->renderObject->instanceNum_ = (Constexprs::kGroupCount + kASGroupSize - 1) / kASGroupSize;
 
 	// 露出面カウント用の計算オブジェクト
 	slot->countCompute = std::make_unique<ComputeObject>();

@@ -34,6 +34,8 @@ private:
 	// プレビュー(クリックで選ぶ・ドラッグで動かす)
 	void DrawPreview();
 
+	void DrawLengths();
+
 	// 選んでいる要素の番号が正しいか
 	bool HasSelection() const;
 	// テクスチャを設定する。ファイルから読んだテクスチャでなければ false(レンダーテクスチャなどは保存できない)
@@ -51,13 +53,15 @@ private:
 
 	// 編集中のUIElementとデータ
 	UIElementType elementType_ = UIElementType::MAX;
-	std::vector<ElementData> elementData_;
+	UIElementConfig config_;
 	int32_t selectedElementIndex_ = -1;
 	// 保存していない変更があるか
 	bool isDirty_ = false;
+	// 
+	bool keepAspect_ = true;
 
 	// プレビュー用のスプライト(elementData_ と同じ並び)
-	std::vector<ElementInstanceData> previewSprites_;
+	std::vector<ElementRenderData> previewSprites_;
 
 	// プレビューでドラッグしたときに、同じlabelの要素もまとめて動かすか
 	bool moveSameLabel_ = false;
@@ -66,5 +70,4 @@ private:
 
 	// グリッドで並べる設定(個数・間隔は基準解像度のpx)
 	Vector2int gridCount_ = { 9, 1 };
-	Vector2 gridPitch_ = { 72.0f, 72.0f };
 };

@@ -51,7 +51,7 @@ void ComputeObject::SetURegisterData(const uint32_t key, const uint32_t allocInd
 	rootValues_[index].allocIndex = allocIndex;
 }
 
-void ComputeObject::Dispatch()
+void ComputeObject::Dispatch() const
 {
 	Engine::Instance().GetComputeSystem()->AddComputeObject(this);
 }

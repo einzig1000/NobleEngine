@@ -52,9 +52,9 @@ namespace App
 			// UIElementTypeを指定して個別読み込み
 			void Load(UIElementType type);
 			// UIElementTypeを指定して個別保存
-			void Save(UIElementType type, const std::vector<ElementData>& data);
+			void Save(UIElementType type, const UIElementConfig& config);
 			// UIElementTypeを指定してデータ取得
-			const std::vector<ElementData>* Get(UIElementType type);
+			const UIElementConfig* Get(UIElementType type);
 		}
 
 		namespace SkillTree

@@ -1,3 +1,6 @@
+// 1回の描画で送れる文字数。FontManager.hのkMaxGlyphsPerDrawと揃える
+static const uint kMaxGlyphsPerDraw = 64;
+
 struct GlyphInstance
 {
     float2 position;
@@ -7,12 +10,11 @@ struct GlyphInstance
     float4 color;
 };
 
-StructuredBuffer<GlyphInstance> gGlyphs : register(t0);
-
 cbuffer VSConstants : register(b0)
 {
     float2 targetSize;
     float2 pad0;
+    GlyphInstance glyphs[kMaxGlyphsPerDraw];
 };
 
 struct VSInput
@@ -31,7 +33,7 @@ struct VSOutput
 
 VSOutput main(VSInput input, uint instanceID : SV_InstanceID)
 {
-    GlyphInstance inst = gGlyphs[instanceID];
+    GlyphInstance inst = glyphs[instanceID];
     
     float2 corner = input.texcoord;
 

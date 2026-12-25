@@ -3,6 +3,7 @@
 #include <Game.h>
 #include <Utilities/PerlinNoise.h>
 #include <definition/definition.h>
+#include <Math/Direction.h>
 #include <GameObjects/Map/Terrain/TerrainDataManager/TerrainDataManager.h>
 
 class FaceDataPagePool;
