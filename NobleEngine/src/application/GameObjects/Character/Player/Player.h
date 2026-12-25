@@ -21,7 +21,7 @@ public:
 
 
 	
-	void CheckExternalEvents();	// 外部イベント確認
+	void ReadEvent();	// 外部イベント確認
 
 	// 入力に対する更新
 	void UpdateInput(int32_t cameraID);		

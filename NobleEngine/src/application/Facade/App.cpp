@@ -85,11 +85,11 @@ namespace App
 			{
 				Application::Instance().GetDataManager()->GetUIDataManager()->GetLoader()->Load(type);
 			}
-			void Save(UIElementType type, const std::vector<ElementData>& data)
+			void Save(UIElementType type, const UIElementConfig& config)
 			{
-				Application::Instance().GetDataManager()->GetUIDataManager()->GetSaver()->Save(type, data);
+				Application::Instance().GetDataManager()->GetUIDataManager()->GetSaver()->Save(type, config);
 			}
-			const std::vector<ElementData>* Get(UIElementType type)
+			const UIElementConfig* Get(UIElementType type)
 			{
 				return Application::Instance().GetDataManager()->GetUIDataManager()->GetBank()->GetData(type);
 			}

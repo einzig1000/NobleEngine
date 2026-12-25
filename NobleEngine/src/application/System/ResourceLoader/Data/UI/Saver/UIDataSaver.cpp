@@ -10,27 +10,29 @@ UIDataSaver::UIDataSaver(UIDataBank* bank)
 UIDataSaver::~UIDataSaver()
 {}
 
-void UIDataSaver::Save(UIElementType type, const std::vector<ElementData>& data)
+void UIDataSaver::Save(UIElementType type, const UIElementConfig& config)
 {
-	bank_->SetData(type, data);
+	bank_->SetData(type, config);
 
 	const std::string path = "assets/application/json/UIConfig.json";
 	const std::string base = "/" + std::string(magic_enum::enum_name(type));
 
 	JsonManager::AddParam(path, base, nlohmann::json::object());
 
-	JsonManager::AddParam(path, base + "/elementsSize", data.size());
-	for (size_t i = 0; i < data.size(); ++i)
+	JsonManager::AddParam(path, base + "/elementsSize", config.elements.size());
+	for (size_t i = 0; i < config.elements.size(); ++i)
 	{
 		const std::string key = base + "/elements/" + std::to_string(i);
-		JsonManager::AddParam(path, key + "/label", data[i].label);
-		JsonManager::AddParam(path, key + "/labelIndex", data[i].labelIndex);
-		JsonManager::AddParam(path, key + "/texturePath", data[i].texturePath);
-		JsonManager::AddParam(path, key + "/translateRate", data[i].translateRate);
-		JsonManager::AddParam(path, key + "/pivot", data[i].pivot);
-		JsonManager::AddParam(path, key + "/scale", data[i].scale);
-		JsonManager::AddParam(path, key + "/rotate", data[i].rotate);
+		const ElementData& data = config.elements[i];
+		JsonManager::AddParam(path, key + "/label", data.label);
+		JsonManager::AddParam(path, key + "/labelIndex", data.labelIndex);
+		JsonManager::AddParam(path, key + "/texturePath", data.texturePath);
+		JsonManager::AddParam(path, key + "/translateRate", data.translateRate);
+		JsonManager::AddParam(path, key + "/anchor", data.anchor);
+		JsonManager::AddParam(path, key + "/sizeRate", data.sizeRate);
+		JsonManager::AddParam(path, key + "/rotate", data.rotate);
 	}
+	JsonManager::AddParam(path, base + "/lengths", config.lengths);
 
 	JsonManager::Save(path);
 }

@@ -21,7 +21,7 @@ struct ChunkGpuSlot
 	int32_t myPagesResourceID[2] = { -1, -1 };
 
 	// 描画オブジェクト
-	std::unique_ptr<RenderObject> render;
+	std::unique_ptr<RenderObject> renderObject;
 	// Count.CS用の計算オブジェクト
 	std::unique_ptr<ComputeObject> countCompute;
 	// Write.CS用の計算オブジェクト

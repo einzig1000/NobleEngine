@@ -3,6 +3,7 @@
 #include <cfloat>
 #include <cmath>
 #include <string>
+#include <GameObjects/UI/UIUtility.h>
 
 namespace
 {
@@ -50,32 +51,35 @@ SkillTreeView::SkillTreeView()
 SkillTreeView::~SkillTreeView()
 {}
 
-void SkillTreeView::SetViewSize(uint32_t width, uint32_t height)
+void SkillTreeView::BuildLayout(const Vector2& viewSize)
 {
-	width = std::max(width, 1u);
-	height = std::max(height, 1u);
-	if (rt_ID_ >= 0 && static_cast<uint32_t>(viewSize_.x) == width && static_cast<uint32_t>(viewSize_.y) == height) return;
+	lengths_ = UIUtility::GetLengths<Length>(UIElementType::SkillTree);
 
-	// 同じ名前だと前のレンダーテクスチャが返ってくるので、大きさを名前に入れる(前のものは残る)
-	const std::string label = "SkillTreeView" + std::to_string(instanceNumber_) + "_" + std::to_string(width) + "x" + std::to_string(height);
-	rt_ID_ = Game::Asset::RenderTexture::CreateRenderTexture(width, height, label);
-	viewSize_ = Vector2{ static_cast<float>(width), static_cast<float>(height) };
+	viewSize_ = viewSize;
+
+	const Vector2int textureSize = UIUtility::ToPxSize(viewSize);
+	if (rt_ID_ >= 0 && textureSize == renderTextureSize_) return;
+
+	const std::string label = "SkillTreeView" + std::to_string(instanceNumber_) + "_" + std::to_string(textureSize.x) + "x" + std::to_string(textureSize.y);
+	rt_ID_ = Game::Asset::RenderTexture::CreateRenderTexture(static_cast<uint32_t>(textureSize.x), static_cast<uint32_t>(textureSize.y), label);
+	renderTextureSize_ = textureSize;
 }
 
 void SkillTreeView::Update(const std::vector<SkillNodeData>& nodes, const std::vector<NodeLook>& looks, int32_t hoverIndex)
 {
 	// 中心とズームから正射影を作る(この範囲の外は描かれない)
-	const float halfWidth = viewSize_.x * 0.5f / zoom_;
-	const float halfHeight = viewSize_.y * 0.5f / zoom_;
-	projection_ = Matrix4x4::MakeOrthographicMatrix(center_.x - halfWidth, center_.y - halfHeight, center_.x + halfWidth, center_.y + halfHeight, -300.0f, 300.0f);
+	const Vector2 viewCenter = UIUtility::ToPx(center_);
+	const Vector2 viewHalf = UIUtility::ToPx(viewSize_) * (0.5f / zoom_);
+	projection_ = Matrix4x4::MakeOrthographicMatrix(viewCenter.x - viewHalf.x, viewCenter.y - viewHalf.y, viewCenter.x + viewHalf.x, viewCenter.y + viewHalf.y, -300.0f, 300.0f);
 
 	auto getLook = [&](size_t index)
 		{
 			return index < looks.size() ? looks[index] : NodeLook::Unlocked;
 		};
 
-	// 線(前提のノード → このノード)
+	// 線(前提のノードからこのノードへ)
 	lineCount_ = 0;
+	const Vector2 lineWidth = UIUtility::ToPx(GetLength(Length::LineWidth));
 	for (size_t i = 0; i < nodes.size(); ++i)
 	{
 		for (int32_t parentID : nodes[i].parents)
@@ -84,33 +88,39 @@ void SkillTreeView::Update(const std::vector<SkillNodeData>& nodes, const std::v
 			const auto parent = std::find_if(nodes.begin(), nodes.end(), [&](const SkillNodeData& node) { return node.id == parentID; });
 			if (parent == nodes.end()) continue;
 
-			const Vector2 from = parent->position;
-			const Vector2 to = nodes[i].position;
+			const Vector2 from = UIUtility::ToPx(parent->position);
+			const Vector2 to = UIUtility::ToPx(nodes[i].position);
 			const Vector2 diff = to - from;
 			const float length = std::sqrt(diff.x * diff.x + diff.y * diff.y);
 			if (length <= 0.0f) continue;
 
+			// 太さは線に直角な向きで測る(横線なら縦の割合、縦線なら横の割合になる)
+			const float width = std::hypot(diff.y * lineWidth.x, diff.x * lineWidth.y) / length;
+
 			Reserve(lines_, lineCount_ + 1);
-			SetQuad(lines_[lineCount_], (from + to) * 0.5f, Vector2{ length, kLineWidth }, std::atan2(diff.y, diff.x), GetLookColor(getLook(i)).line, lineTextureID_);
+			SetQuad(lines_[lineCount_], (from + to) * 0.5f, Vector2{ length, width }, std::atan2(diff.y, diff.x), GetLookColor(getLook(i)).line, lineTextureID_);
 			++lineCount_;
 		}
 	}
 
 	// ノード(枠とアイコン)
-	frameCount_ = 0;
 	iconCount_ = 0;
+	frameCount_ = 0;
 	Reserve(frames_, nodes.size());
 	Reserve(icons_, nodes.size());
+	const Vector2 nodeSize = UIUtility::ToPx(GetLength(Length::NodeSize));
+	const Vector2 iconSize = UIUtility::ToPx(GetLength(Length::NodeIconSize));
 	for (size_t i = 0; i < nodes.size(); ++i)
 	{
 		const LookColor color = GetLookColor(getLook(i));
 		const float scale = (static_cast<int32_t>(i) == hoverIndex) ? kHoverScale : 1.0f;
+		const Vector2 position = UIUtility::ToPx(nodes[i].position);
 
-		SetQuad(frames_[frameCount_], nodes[i].position, Vector2{ kNodeSize * scale, kNodeSize * scale }, 0.0f, color.frame, frameTextureID_);
+		SetQuad(frames_[frameCount_], position, nodeSize * scale, 0.0f, color.frame, frameTextureID_);
 		++frameCount_;
 
 		if (nodes[i].iconTextureID < 0) continue;
-		SetQuad(icons_[iconCount_], nodes[i].position, Vector2{ kIconSize * scale, kIconSize * scale }, 0.0f, color.icon, nodes[i].iconTextureID);
+		SetQuad(icons_[iconCount_], position, iconSize * scale, 0.0f, color.icon, nodes[i].iconTextureID);
 		++iconCount_;
 	}
 }
@@ -148,7 +158,7 @@ void SkillTreeView::Pan(const Vector2& viewDelta)
 	center_ -= viewDelta / zoom_;
 }
 
-void SkillTreeView::ClampCenter(const std::vector<SkillNodeData>& nodes, float margin)
+void SkillTreeView::ClampCenter(const std::vector<SkillNodeData>& nodes, const Vector2& margin)
 {
 	if (nodes.empty()) return;
 
@@ -161,8 +171,8 @@ void SkillTreeView::ClampCenter(const std::vector<SkillNodeData>& nodes, float m
 		maxPos.x = std::max(maxPos.x, node.position.x);
 		maxPos.y = std::max(maxPos.y, node.position.y);
 	}
-	center_.x = std::clamp(center_.x, minPos.x - margin, maxPos.x + margin);
-	center_.y = std::clamp(center_.y, minPos.y - margin, maxPos.y + margin);
+	center_.x = std::clamp(center_.x, minPos.x - margin.x, maxPos.x + margin.x);
+	center_.y = std::clamp(center_.y, minPos.y - margin.y, maxPos.y + margin.y);
 }
 
 void SkillTreeView::ResetView(const std::vector<SkillNodeData>& nodes)
@@ -186,11 +196,11 @@ void SkillTreeView::ResetView(const std::vector<SkillNodeData>& nodes)
 int32_t SkillTreeView::PickNode(const std::vector<SkillNodeData>& nodes, const Vector2& treePos) const
 {
 	// 後ろ(手前に描かれる方)から探す
-	const float half = kNodeSize * 0.5f;
+	const Vector2 half = GetLength(Length::NodeSize) * 0.5f;
 	for (int32_t i = static_cast<int32_t>(nodes.size()) - 1; i >= 0; --i)
 	{
 		const Vector2& pos = nodes[i].position;
-		if (std::abs(treePos.x - pos.x) <= half && std::abs(treePos.y - pos.y) <= half)
+		if (std::abs(treePos.x - pos.x) <= half.x && std::abs(treePos.y - pos.y) <= half.y)
 		{
 			return i;
 		}
@@ -198,44 +208,27 @@ int32_t SkillTreeView::PickNode(const std::vector<SkillNodeData>& nodes, const V
 	return -1;
 }
 
-std::unique_ptr<RenderObject> SkillTreeView::CreateSpriteRender()
+void SkillTreeView::Reserve(std::vector<ElementRenderData>& pool, size_t count)
 {
-	auto render = std::make_unique<RenderObject>();
-	render->psoConfig_.vs = "assets/shaders/SimpleModel/SimpleModel.VS.hlsl";
-	render->psoConfig_.ps = "assets/shaders/SimpleModel/SimpleModel.PS.hlsl";
-	render->psoConfig_.depthStencilID = DepthStencilID::Disable;
-	render->modelID_ = Game::Asset::Model::Load("assets/engine/model/plane/plane.obj");
-	render->SetupFromShaders();
-	return render;
+	if (pool.size() < count) pool.resize(count);
 }
 
-void SkillTreeView::Reserve(std::vector<Quad>& pool, size_t count)
+void SkillTreeView::SetQuad(ElementRenderData& quad, const Vector2& center, const Vector2& size, float rotateZ, const Vector4& color, int32_t textureID) const
 {
-	while (pool.size() < count)
-	{
-		Quad quad;
-		quad.render = CreateSpriteRender();
-		pool.push_back(std::move(quad));
-	}
-}
-
-void SkillTreeView::SetQuad(Quad& quad, const Vector2& center, const Vector2& size, float rotateZ, const Vector4& color, int32_t textureID) const
-{
-	// 板ポリは-1〜1なので、半分の大きさを掛ける
 	const Vector3 scale = Vector3{ size.x * 0.5f, size.y * 0.5f, 1.0f };
 	quad.world = Matrix4x4::MakeAffineMatrix(scale, Vector3{ 0.0f, 0.0f, rotateZ }, Vector3{ center.x, center.y, 0.0f });
 	quad.wvp = quad.world * projection_;
 	quad.color = color;
-	quad.textureID = textureID;
+	quad.data.textureID = textureID;
 }
 
-void SkillTreeView::DrawQuad(const Quad& quad) const
+void SkillTreeView::DrawQuad(ElementRenderData& quad)
 {
-	if (quad.textureID < 0) return;
+	if (quad.data.textureID < 0) return;
 
-	quad.render->SetBRegisterData(0, ShaderType::VertexShader, &quad.wvp);
-	quad.render->SetBRegisterData(1, ShaderType::VertexShader, &quad.world);
-	quad.render->SetBRegisterData(0, ShaderType::PixelShader, &quad.color);
-	quad.render->SetBRegisterData(1, ShaderType::PixelShader, &quad.textureID);
-	quad.render->Draw(rt_ID_, { quad.textureID });
+	quad.renderObject.SetBRegisterData(0, ShaderType::VertexShader, &quad.wvp);
+	quad.renderObject.SetBRegisterData(1, ShaderType::VertexShader, &quad.world);
+	quad.renderObject.SetBRegisterData(0, ShaderType::PixelShader, &quad.color);
+	quad.renderObject.SetBRegisterData(1, ShaderType::PixelShader, &quad.data.textureID);
+	quad.renderObject.Draw(rt_ID_, { quad.data.textureID });
 }

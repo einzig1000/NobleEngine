@@ -67,7 +67,7 @@ void TitlePhase::Initialize()
 	Game::IO::Mouse::ShowCursor(true);
 
 	// カメラデバッグ操作無効化
-	Game::Camera::Setter::EnableControl(c_title_, false);
+	Game::Camera::Setter::EnableControl(false, c_title_);
 
 	// カメラをタイトル画面用の位置に移動
 	MoveCamera(Stage::Title, 0);
@@ -182,7 +182,7 @@ void TitlePhase::DrawImGui()
 		{
 			ImGui::InputText("Label", &button.label);
 			ImGui::InputText("Text", &button.text);
-			ImGui::DragInt("CharSize", &button.charSize);
+			ImGui::DragInt2("CharSize", &button.charSize.x);
 			ImGui::DragFloat("Text Space", &button.textSpace, 0.1f);
 			ImGui::DragFloat3("Text Pos", &button.textPos.x, 0.1f);
 			ImGui::ColorEdit4("Text Color", &button.textColor.x);
@@ -203,7 +203,7 @@ void TitlePhase::DrawImGui()
 	{
 		ImGui::InputText("Label", &newButton.label);
 		ImGui::InputText("Text", &newButton.text);
-		ImGui::DragInt("Char Size", &newButton.charSize);
+		ImGui::DragInt2("Char Size", &newButton.charSize.x);
 		ImGui::DragFloat("Text Space", &newButton.textSpace, 0.1f);
 		ImGui::DragFloat3("Text Pos", &newButton.textPos.x, 0.1f);
 		ImGui::ColorEdit4("Text Color", &newButton.textColor.x);

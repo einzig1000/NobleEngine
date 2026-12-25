@@ -2,7 +2,6 @@
 #include <GameObjects/Character/ItemInventory/ItemInventory.h>
 #include <GameObjects/Character/MiningPointGauge/MiningPointGauge.h>
 #include <System/EventBus/EventBus.h>
-#include <EngineDefinition/EngineConstexprs.h>
 #include <App.h>
 #include <algorithm>
 #include <cmath>
@@ -11,21 +10,19 @@ namespace
 {
 	// ホイール1目盛り(120)で何倍にズームするか
 	constexpr float kZoomStep = 1.15f;
-	// これ以上動かしたらクリックではなくドラッグ(px)
-	constexpr float kDragThreshold = 6.0f;
-	// ノードのある範囲から、これ以上外は見に行けない(ツリー上のpx)
-	constexpr float kPanMargin = 200.0f;
 
 	// ツールチップ
-	constexpr float kTooltipPadding = 10.0f;
 	constexpr float kTooltipLineSpacing = 1.25f;
-	const Vector2 kTooltipCursorOffset = { 18.0f, 18.0f };
 	const Vector4 kTooltipBackColor = { 0.10f, 0.03f, 0.16f, 0.92f };
 	const Vector4 kTitleColor = { 1.0f, 1.0f, 1.0f, 1.0f };
 	const Vector4 kTextColor = { 0.80f, 0.80f, 0.80f, 1.0f };
 	const Vector4 kEffectColor = { 0.45f, 1.0f, 0.45f, 1.0f };
 	const Vector4 kShortColor = { 1.0f, 0.35f, 0.35f, 1.0f };
 	const Vector4 kSubColor = { 0.60f, 0.60f, 0.60f, 1.0f };
+	// これ以上動かしたらクリックではなくドラッグ(画面の高さに対する割合)
+	constexpr float kDragThreshold = 0.008f;
+	// ノードのある範囲から、これ以上外は見に行けない(画面に対する割合)
+	const Vector2 kPanMargin = { 0.16f, 0.28f };
 
 	// 状態 → 見え方
 	SkillTreeView::NodeLook ToLook(SkillNodeStatus status)
@@ -48,9 +45,7 @@ SkillTree::SkillTree()
 	BuildLayout();
 
 	// ツールチップの背景
-	tooltipBack_.render = SkillTreeView::CreateSpriteRender();
 	tooltipBack_.data.textureID = Game::Asset::Texture::Load("assets/engine/texture/white1x1.png");
-	tooltipBack_.data.textureSize = Vector2{ 1.0f, 1.0f };
 	tooltipBack_.color = kTooltipBackColor;
 }
 
@@ -64,7 +59,7 @@ void SkillTree::Initialize()
 	isDragging_ = false;
 	hoverNode_ = -1;
 	tooltipLines_.clear();
-	prevMouse_ = GetMouseUIPosition();
+	prevMouse_ = UIUtility::GetMousePosition();
 }
 
 void SkillTree::Update(int32_t cameraID)
@@ -83,10 +78,7 @@ void SkillTree::Update(int32_t cameraID)
 	if (miningGauge_)
 	{
 		levelText_ = std::to_string(miningGauge_->GetLevel());
-		if (ElementInstanceData* marker = GetPart(Part::LevelText))
-		{
-			levelTextPos_ = GetDigitTextPosition(levelText_, levelCharSize_, GetCenter(marker->data));
-		}
+		levelTextPos_ = GetDigitTextPosition(levelText_, GetLength(Length::LevelCharSize), GetCenter(GetPart(Part::LevelText).data));
 	}
 
 	// 静的スプライトの更新
@@ -98,13 +90,13 @@ void SkillTree::Draw(int32_t rt_ID)
 	// ツリーを専用のレンダーテクスチャに描く
 	view_->Draw();
 
-	// 背景とツリー(TreeArea の絵がツリーのレンダーテクスチャになっている)
+	// 背景とツリー(TreeAreaの絵がツリーのレンダーテクスチャになっている)
 	DrawStaticRenderObject(rt_ID);
 
 	// レベル
 	if (miningGauge_ && !levelText_.empty())
 	{
-		DrawOutlinedString(rt_ID, levelText_, levelCharSize_, levelTextPos_, levelColor_, 2.0f);
+		DrawOutlinedString(rt_ID, levelText_, GetLength(Length::LevelCharSize), levelTextPos_, levelColor_, GetLength(Length::LevelOutlineWidth));
 	}
 
 	// ツールチップ(一番手前)
@@ -112,15 +104,15 @@ void SkillTree::Draw(int32_t rt_ID)
 	{
 		DrawRenderObject(rt_ID, tooltipBack_);
 
-		const float lineHeight = static_cast<float>(tooltipCharSize_) * kTooltipLineSpacing;
-		Vector2 pos = tooltipPos_ + Vector2{ kTooltipPadding, kTooltipPadding };
+		const Vector2 charSize = GetLength(Length::TooltipCharSize);
+		Vector2 pos = tooltipLeftTopPos_ + GetLength(Length::TooltipPadding);
 		for (const TooltipLine& line : tooltipLines_)
 		{
 			if (!line.text.empty())
 			{
-				Game::Asset::Font::DrawString(rt_ID, line.text, tooltipCharSize_, pos, line.color);
+				UIUtility::DrawString(rt_ID, line.text, charSize, pos, line.color);
 			}
-			pos.y += lineHeight;
+			pos.y += charSize.y * kTooltipLineSpacing;
 		}
 	}
 }
@@ -137,9 +129,8 @@ void SkillTree::DrawImGui()
 	{
 		view_->ResetView(nodes_);
 	}
-	ImGui::Text("ズーム: %.2f  中心: (%.0f, %.0f)", view_->GetZoom(), view_->GetCenter().x, view_->GetCenter().y);
+	ImGui::Text("ズーム: %.2f  中心: (%.2f%%, %.2f%%)", view_->GetZoom(), view_->GetCenter().x * 100.0f, view_->GetCenter().y * 100.0f);
 	ImGui::Text("カーソルのノード: %d", hoverNode_ >= 0 ? nodes_[hoverNode_].id : -1);
-	ImGui::DragInt("ツールチップの文字の大きさ", &tooltipCharSize_, 1.0f, 8, 64);
 	ImGui::End();
 }
 
@@ -149,19 +140,17 @@ void SkillTree::BuildLayout()
 	BuildSprites(UIElementType::SkillTree);
 	// Partで分類しlabelIndex順に並べたarrayを生成する
 	parts_ = FindParts<Part>();
+	lengths_ = UIUtility::GetLengths<Length>(UIElementType::SkillTree);
 
 	// ツリーを映す場所と同じ大きさのレンダーテクスチャを作り、その場所の絵をツリーに差し替える
-	if (ElementInstanceData* area = GetPart(Part::TreeArea))
-	{
-		const Vector2 size = GetDrawSize(area->data);
-		view_->SetViewSize(static_cast<uint32_t>(std::abs(size.x)), static_cast<uint32_t>(std::abs(size.y)));
-		area->data.textureID = view_->GetRenderTextureID();
-	}
+	ElementData& area = GetPart(Part::TreeArea).data;
+	view_->BuildLayout(Vector2{ std::abs(area.sizeRate.x), std::abs(area.sizeRate.y) });
+	area.textureID = view_->GetRenderTextureID();
 }
 
-ElementInstanceData* SkillTree::GetPart(Part part, int32_t labelIndex)
+ElementRenderData& SkillTree::GetPart(Part part, int32_t labelIndex)
 {
-	return GetSprite(parts_[static_cast<size_t>(part)], labelIndex);
+	return GetSprite(parts_[static_cast<size_t>(part)][labelIndex]);
 }
 
 void SkillTree::RefreshNodes()
@@ -195,33 +184,22 @@ void SkillTree::UpdateStatuses()
 
 void SkillTree::UpdateInput()
 {
-	const Vector2 mouse = GetMouseUIPosition();
+	const Vector2 mouse = UIUtility::GetMousePosition();
 
 	// タブを押したらインベントリへ
-	if (Game::IO::Mouse::IsJustPressed(0) && nextUIMode_)
+	if (Game::IO::Mouse::IsJustPressed(0) && nextUIMode_ && IsMouseOver(GetPart(Part::InventoryTab).data, mouse))
 	{
-		const ElementInstanceData* tab = GetPart(Part::InventoryTab);
-		if (tab && IsMouseOver(tab->data, mouse))
-		{
-			*nextUIMode_ = UIScreenType::Inventory;
-			prevMouse_ = mouse;
-			return;
-		}
-	}
-
-	const ElementInstanceData* area = GetPart(Part::TreeArea);
-	if (!area)
-	{
-		hoverNode_ = -1;
+		*nextUIMode_ = UIScreenType::Inventory;
 		prevMouse_ = mouse;
 		return;
 	}
 
+	const ElementData& area = GetPart(Part::TreeArea).data;
+
 	// ツリーを映している四角の左上を0,0にした座標
-	const Vector2 areaSize = GetDrawSize(area->data);
-	const Vector2 areaTopLeft = GetCenter(area->data) - Vector2{ std::abs(areaSize.x), std::abs(areaSize.y) } * 0.5f;
+	const Vector2 areaTopLeft = GetCenter(area) - view_->GetViewSize() * 0.5f;
 	const Vector2 viewPos = mouse - areaTopLeft;
-	const bool isInArea = IsMouseOver(area->data, mouse);
+	const bool isInArea = IsMouseOver(area, mouse);
 
 	// ホイールでズーム(カーソルの下の点は動かない)
 	const int32_t wheel = Game::IO::Mouse::GetWheel();
@@ -241,8 +219,9 @@ void SkillTree::UpdateInput()
 	// 押したまま一定以上動かしたらドラッグ
 	if (isPressing_ && Game::IO::Mouse::IsHeld(0))
 	{
-		const Vector2 fromPress = mouse - pressMouse_;
-		if (!isDragging_ && fromPress.x * fromPress.x + fromPress.y * fromPress.y > kDragThreshold * kDragThreshold)
+		const Vector2 fromPress = UIUtility::ToPx(mouse - pressMouse_);
+		const float threshold = UIUtility::ToPx(Vector2{ 0.0f, kDragThreshold }).y;
+		if (!isDragging_ && fromPress.x * fromPress.x + fromPress.y * fromPress.y > threshold * threshold)
 		{
 			isDragging_ = true;
 		}
@@ -256,7 +235,7 @@ void SkillTree::UpdateInput()
 	// カーソルが乗っているノード(ドラッグ中は出さない)
 	hoverNode_ = (isInArea && !isDragging_) ? view_->PickNode(nodes_, view_->ViewToTree(viewPos)) : -1;
 
-	// 離したとき、動かしていなければクリック
+	// 離したとき動かしていなければクリック
 	if (isPressing_ && Game::IO::Mouse::IsJustReleased(0))
 	{
 		if (!isDragging_ && hoverNode_ >= 0)
@@ -324,7 +303,7 @@ void SkillTree::UpdateTooltip()
 				const bool isEnough = !miningGauge_ || miningGauge_->GetLevel() >= node.levelCost;
 				tooltipLines_.push_back({ "必要レベル " + std::to_string(node.levelCost), isEnough ? kTextColor : kShortColor });
 			}
-			// 素材(名前は今のところ ItemID の名前)
+			// 素材(名前は今のところItemIDの名前)
 			for (const SkillCostItem& cost : node.itemCosts)
 			{
 				const uint32_t have = inventory_ ? inventory_->CountItem(cost.id) : 0;
@@ -344,28 +323,27 @@ void SkillTree::UpdateTooltip()
 	}
 
 	// 大きさを測る
+	const Vector2 charSize = GetLength(Length::TooltipCharSize);
 	float width = 0.0f;
 	for (const TooltipLine& line : tooltipLines_)
 	{
 		if (line.text.empty()) continue;
-		const Vector2 textSize = Game::Asset::Font::MeasureJustTextureSize(line.text, tooltipCharSize_, Vector2{ 0.0f, 0.0f }, 0.0f);
-		width = std::max(width, textSize.x);
+		width = std::max(width, UIUtility::MeasureString(line.text, charSize).x);
 	}
-	const float lineHeight = static_cast<float>(tooltipCharSize_) * kTooltipLineSpacing;
-	const Vector2 size = Vector2{ width + kTooltipPadding * 2.0f, lineHeight * static_cast<float>(tooltipLines_.size()) + kTooltipPadding * 2.0f };
+	const float lineHeight = charSize.y * kTooltipLineSpacing;
+	const Vector2 size = Vector2{ width, lineHeight * static_cast<float>(tooltipLines_.size()) } + GetLength(Length::TooltipPadding) * 2.0f;
 
 	// カーソルの右下に置く。画面からはみ出るなら反対側へ
-	const Vector2 mouse = GetMouseUIPosition();
-	const float screenWidth = static_cast<float>(Constexprs::kInitialWindowWidth);
-	const float screenHeight = static_cast<float>(Constexprs::kInitialWindowHeight);
-	Vector2 pos = mouse + kTooltipCursorOffset;
-	if (pos.x + size.x > screenWidth) pos.x = mouse.x - kTooltipCursorOffset.x - size.x;
-	if (pos.y + size.y > screenHeight) pos.y = screenHeight - size.y;
+	const Vector2 mouse = UIUtility::GetMousePosition();
+	const Vector2 cursorOffset = GetLength(Length::TooltipCursorOffset);
+	Vector2 pos = mouse + cursorOffset;
+	if (pos.x + size.x > 1.0f) pos.x = mouse.x - cursorOffset.x - size.x;
+	if (pos.y + size.y > 1.0f) pos.y = 1.0f - size.y;
 	pos.x = std::max(pos.x, 0.0f);
 	pos.y = std::max(pos.y, 0.0f);
-	tooltipPos_ = pos;
+	tooltipLeftTopPos_ = pos;
 
-	UpdateQuad(tooltipBack_, pos + size * 0.5f, size, Vector3{ 0.0f, 0.0f, 0.0f }, orthographic_);
+	UpdateMatrix(tooltipBack_, size, Vector3{ 0.0f, 0.0f, 0.0f }, pos + size * 0.5f, orthographic_);
 }
 
 void SkillTree::OnClickNode(int32_t nodeIndex)

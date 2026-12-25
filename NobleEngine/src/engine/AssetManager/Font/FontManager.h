@@ -1,21 +1,23 @@
 #pragma once
 #include <EngineDefinition/EngineDefinition.h>
+#include <DrawSystem/RenderObject/RenderObject.h>
+#include <array>
 #include <unordered_map>
 #include <string>
 #include <memory>
 #include <wrl.h>
 #include <d3d12.h>
 
+
 struct stbtt_fontinfo;
 class DirectXManager;
-class RenderObject;
 class ModelManager;
 
 
 struct GlyphKey
 {
     char32_t codepoint;
-    int32_t pixelSize;
+    Vector2int pixelSize;
     bool operator==(const GlyphKey& rhs) const
     {
         return codepoint == rhs.codepoint && pixelSize == rhs.pixelSize;
@@ -25,7 +27,7 @@ struct GlyphKeyHash
 {
     size_t operator()(const GlyphKey& key) const
     {
-        return (static_cast<size_t>(key.codepoint) << 32) ^ static_cast<size_t>(key.pixelSize);
+        return (static_cast<size_t>(key.codepoint) << 32) ^ (static_cast<size_t>(key.pixelSize.x) << 16) ^ static_cast<size_t>(key.pixelSize.y);
     }
 };
 
@@ -48,11 +50,13 @@ struct GlyphInstance
     Vector4 color{};
 };
 
-struct FontRender
+// Text.VS.hlslと揃える
+inline constexpr uint32_t kMaxGlyphsPerDraw = 64;
+struct GlyphBatch
 {
-    std::unique_ptr<RenderObject> render;
-    int32_t bufferID = -1;
-    uint32_t frameCount = std::numeric_limits<uint32_t>::max();
+    Vector2 targetSize{};
+    Vector2 pad0{};
+    std::array<GlyphInstance, kMaxGlyphsPerDraw> glyphs{};
 };
 
 class FontManager
@@ -72,18 +76,20 @@ public:
     /// <param name="startPos">開始位置</param>
     /// <param name="color">文字色</param>
     /// <param name="extraSpacing">文字間隔</param>
-    void DrawString(int32_t renderTextureID, const std::string& text, int32_t charSize,
+    void DrawString(int32_t renderTextureID, const std::string& text, const Vector2int& charSize,
         const Vector2& startPos, const Vector4& color, float extraSpacing);
 
-	Vector2 MeasureJustTextureSize(const std::string& text, int32_t charSize,
+    Vector2 MeasureJustTextureSize(const std::string& text, const Vector2int& charSize,
         const Vector2& startPos, float extraSpacing);
 
 private:
     DirectXManager* dxManager_ = nullptr;
 
-    const GlyphInfo* GetOrBakeGlyph(char32_t codepoint, int32_t charSize);
+
+    const GlyphInfo* GetOrBakeGlyph(char32_t codepoint, const Vector2int& charSize);
     bool AllocateAtlasRect(int32_t width, int32_t height, Vector2int& outPos);
     void UpdateAtlasRegion(int32_t x, int32_t y, int32_t width, int32_t height, const uint8_t* pixels);
+    void DrawBatch(int32_t renderTextureID, const GlyphBatch& batch, uint32_t glyphCount);
 
 
     std::vector<uint8_t> fontFileBuffer_;
@@ -91,7 +97,6 @@ private:
     int32_t atlasSrvIndex_ = -1;
     std::unique_ptr<stbtt_fontinfo> fontInfo_;
 
-    static constexpr int32_t kAtlasSize = 1024;
 
     std::unordered_map<GlyphKey, GlyphInfo, GlyphKeyHash> glyphCache_;
 
@@ -100,9 +105,7 @@ private:
     int32_t packerCursorY_ = 0;
     int32_t packerRowHeight_ = 0;
 
-	int32_t planeModelID_ = -1;
-
-    std::vector<FontRender> fontRenders_;
+    RenderObject renderObject_;
 
     std::vector<Microsoft::WRL::ComPtr<ID3D12Resource>> pendingUploadResources_;
 };

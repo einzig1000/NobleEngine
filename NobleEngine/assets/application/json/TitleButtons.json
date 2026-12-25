@@ -1,6 +1,9 @@
 {
   "0": {
-    "charSize": 257,
+    "charSize": {
+      "x": 257,
+      "y": 257
+    },
     "label": "TitleLogo",
     "rotate": {
       "x": 3.7079999446868896,
@@ -37,7 +40,10 @@
     }
   },
   "1": {
-    "charSize": 128,
+    "charSize": {
+      "x": 128,
+      "y": 128
+    },
     "label": "WorldSelect",
     "rotate": {
       "x": 3.5409998893737793,
@@ -74,7 +80,10 @@
     }
   },
   "2": {
-    "charSize": 128,
+    "charSize": {
+      "x": 128,
+      "y": 128
+    },
     "label": "Menu",
     "rotate": {
       "x": 3.5409998893737793,
@@ -111,7 +120,10 @@
     }
   },
   "3": {
-    "charSize": 128,
+    "charSize": {
+      "x": 128,
+      "y": 128
+    },
     "label": "CreateNewWorld",
     "rotate": {
       "x": 3.5409998893737793,

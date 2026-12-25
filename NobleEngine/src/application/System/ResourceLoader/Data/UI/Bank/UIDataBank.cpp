@@ -1,11 +1,11 @@
 #include "UIDataBank.h"
 
-void UIDataBank::SetData(UIElementType type, const std::vector<ElementData>& data)
+void UIDataBank::SetData(UIElementType type, const UIElementConfig& config)
 {
-	dataBank_[type] = data;
+	dataBank_[type] = config;
 }
 
-const std::vector<ElementData>* UIDataBank::GetData(UIElementType type) const
+const UIElementConfig* UIDataBank::GetData(UIElementType type) const
 {
 	auto it = dataBank_.find(type);
 	if (it != dataBank_.end())

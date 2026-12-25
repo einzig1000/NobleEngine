@@ -39,11 +39,15 @@ void SurfaceHeightTable::Build(std::stop_token stopToken)
 	base.min.resize(static_cast<size_t>(base.size) * base.size);
 	base.max.resize(static_cast<size_t>(base.size) * base.size);
 
-	const bool isSucceeded = Game::Job::ParallelFor("高さの表の行", base.size, [this, &base, &stopToken](int32_t row)
+	// 星全体の壊せる地面のブロック数(行ごとに数えて最後に足す)
+	std::atomic<uint64_t> groundBlockCount = 0;
+
+	const bool isSucceeded = Game::Job::ParallelFor("高さの表の行", base.size, [this, &base, &groundBlockCount, &stopToken](int32_t row)
 		{
 			// 取り消されたら残りの行は何もしない
 			if (stopToken.stop_requested()) return;
 
+			uint64_t rowBlockCount = 0;
 			for (int32_t column = 0; column < base.size; ++column)
 			{
 				const int32_t originX = row * kStep - kStarBlockCount / 2;
@@ -57,6 +61,8 @@ void SurfaceHeightTable::Build(std::stop_token stopToken)
 						const int32_t height = generator_.SurfaceHeight(originX + x, originZ + z);
 						range.min = std::min(range.min, height);
 						range.max = std::max(range.max, height);
+						// 一番下の1段は壊せない岩盤なので数えない
+						rowBlockCount += static_cast<uint64_t>(std::max(height - 1, 0));
 					}
 				}
 
@@ -65,9 +71,11 @@ void SurfaceHeightTable::Build(std::stop_token stopToken)
 				base.min[index] = static_cast<uint16_t>(range.min);
 				base.max[index] = static_cast<uint16_t>(range.max);
 			}
+			groundBlockCount.fetch_add(rowBlockCount, std::memory_order_relaxed);
 		});
 	if (!isSucceeded || stopToken.stop_requested()) return;
 
+	groundBlockCount_ = groundBlockCount.load(std::memory_order_relaxed);
 	layers_.push_back(std::move(base));
 
 	// 2. 2x2 を1つにまとめながら、1x1になるまで粗い段を作る

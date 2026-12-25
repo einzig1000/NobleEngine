@@ -7,7 +7,7 @@
 class ComputeObject
 {
 public:
-	void Dispatch();
+	void Dispatch() const;
 
 	void SetupFromShaders();
 

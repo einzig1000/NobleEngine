@@ -3,15 +3,32 @@
     {
       "description": "",
       "effectType": "SwingScale",
-      "effectValue": 0.800000011920929,
+      "effectValue": 0.3,
       "iconPath": "assets/engine/texture/uvChecker.png",
-      "id": 0,
+      "id": 9,
       "itemCosts": [],
       "levelCost": 1,
       "name": "採掘範囲向上１",
       "parents": [],
       "position": {
-        "x": 100.0,
+        "x": 0.078125,
+        "y": 0.0
+      }
+    },
+    {
+      "description": "",
+      "effectType": "SwingScale",
+      "effectValue": 0.8,
+      "iconPath": "assets/engine/texture/uvChecker.png",
+      "id": 0,
+      "itemCosts": [],
+      "levelCost": 3,
+      "name": "採掘範囲向上２",
+      "parents": [
+        9
+      ],
+      "position": {
+        "x": 0.15625,
         "y": 0.0
       }
     },
@@ -28,19 +45,19 @@
         }
       ],
       "levelCost": 10,
-      "name": "採掘範囲向上２",
+      "name": "採掘範囲向上３",
       "parents": [
         0
       ],
       "position": {
-        "x": 200.0,
+        "x": 0.234375,
         "y": 0.0
       }
     },
     {
       "description": "",
       "effectType": "SwingScale",
-      "effectValue": 3.0,
+      "effectValue": 2.5,
       "iconPath": "assets/engine/texture/uvChecker.png",
       "id": 2,
       "itemCosts": [
@@ -50,12 +67,12 @@
         }
       ],
       "levelCost": 150,
-      "name": "採掘範囲向上３",
+      "name": "採掘範囲向上４",
       "parents": [
         1
       ],
       "position": {
-        "x": 300.0,
+        "x": 0.3125,
         "y": 0.0
       }
     },
@@ -71,7 +88,7 @@
       "parents": [],
       "position": {
         "x": 0.0,
-        "y": 100.0
+        "y": 0.1388888888888889
       }
     },
     {
@@ -93,7 +110,7 @@
       ],
       "position": {
         "x": 0.0,
-        "y": 200.0
+        "y": 0.2777777777777778
       }
     },
     {
@@ -115,7 +132,7 @@
       ],
       "position": {
         "x": 0.0,
-        "y": 300.0
+        "y": 0.4166666666666667
       }
     },
     {
@@ -126,10 +143,10 @@
       "id": 6,
       "itemCosts": [],
       "levelCost": 1,
-      "name": "採掘力向上１",
+      "name": "破壊力向上１",
       "parents": [],
       "position": {
-        "x": -100.0,
+        "x": -0.078125,
         "y": 0.0
       }
     },
@@ -146,12 +163,12 @@
         }
       ],
       "levelCost": 2,
-      "name": "採掘力向上２",
+      "name": "破壊力向上２",
       "parents": [
         6
       ],
       "position": {
-        "x": -200.0,
+        "x": -0.15625,
         "y": 0.0
       }
     },
@@ -168,16 +185,16 @@
         }
       ],
       "levelCost": 50,
-      "name": "採掘力向上３",
+      "name": "破壊力向上３",
       "parents": [
         6,
         7
       ],
       "position": {
-        "x": -300.0,
+        "x": -0.234375,
         "y": 0.0
       }
     }
   ],
-  "nodesSize": 9
+  "nodesSize": 10
 }

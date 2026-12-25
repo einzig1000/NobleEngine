@@ -39,7 +39,7 @@ ImGuiManager::ImGuiManager(DirectXManager* dxManager, WindowManager* windowManag
 	}
 
 #ifdef _RELEASE
-	//isDraw_ = false;
+	isDraw_ = false;
 #endif
 
 	// imguiのスタイルを設定

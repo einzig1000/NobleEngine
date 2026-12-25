@@ -17,6 +17,7 @@
 #include "UIElement/MiningPointGauge/MiningPointGaugeUI.h"
 #include "UIElement/SkillTree/SkillTree.h"
 #include "UIElement/ControlsGuide/ControlsGuide.h"
+#include "UIElement/StarMiningProgress/StarMiningProgress.h"
 
 
 UIManager::UIManager()
@@ -33,6 +34,7 @@ UIManager::UIManager()
 	elements_[static_cast<size_t>(UIElementType::MiningPointGauge)] = std::make_unique<MiningPointGaugeUI>();
 	elements_[static_cast<size_t>(UIElementType::SkillTree)] = std::make_unique<SkillTree>();
 	elements_[static_cast<size_t>(UIElementType::ControlsGuide)] = std::make_unique<ControlsGuide>();
+	elements_[static_cast<size_t>(UIElementType::StarMiningProgress)] = std::make_unique<StarMiningProgress>();
 
 
 

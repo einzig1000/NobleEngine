@@ -4,23 +4,35 @@
 #include <algorithm>
 #include <cfloat>
 #include <cmath>
+#include <GameObjects/UI/UIUtility.h>
 
 namespace
 {
-	// プレビューの大きさ(px)
-	constexpr uint32_t kPreviewWidth = 640;
-	constexpr uint32_t kPreviewHeight = 480;
 	// ホイール1目盛りで何倍にズームするか
 	constexpr float kZoomStep = 1.15f;
+	// プレビューの大きさ(ImGuiのpx)
+	const Vector2 kPreviewSize = { 640.0f, 480.0f };
+	// プレビューに映す範囲(画面に対する割合。ズーム1のとき)
+	const Vector2 kPreviewRange = { 0.5f, 0.6667f };
 	// 追加したノードを、選んでいるノードからどれだけ離して置くか
-	const Vector2 kAddOffset = { 120.0f, 0.0f };
-	const Vector2 kDuplicateOffset = { 24.0f, 24.0f };
+	const Vector2 kAddOffset = { 0.09375f, 0.0f };
+	const Vector2 kDuplicateOffset = { 0.01875f, 0.03333f };
+
+	// プレビュー上のpxと画面に対する割合の変換
+	Vector2 PreviewToRate(const Vector2& px)
+	{
+		return Vector2{ px.x / kPreviewSize.x * kPreviewRange.x, px.y / kPreviewSize.y * kPreviewRange.y };
+	}
+	Vector2 RateToPreview(const Vector2& rate)
+	{
+		return Vector2{ rate.x / kPreviewRange.x * kPreviewSize.x, rate.y / kPreviewRange.y * kPreviewSize.y };
+	}
 }
 
 SkillTreeEditor::SkillTreeEditor()
 {
 	view_ = std::make_unique<SkillTreeView>();
-	view_->SetViewSize(kPreviewWidth, kPreviewHeight);
+	view_->BuildLayout(kPreviewRange);
 
 	Revert();
 	view_->ResetView(nodes_);
@@ -174,7 +186,7 @@ void SkillTreeEditor::DrawSelectedNode()
 	ImGui::Text("番号: %d", node->id);
 	changed |= ImGui::InputText("名前", &node->name);
 	changed |= ImGui::InputTextMultiline("説明", &node->description, ImVec2(-FLT_MIN, ImGui::GetTextLineHeight() * 4.0f));
-	changed |= ImGui::DragFloat2("位置", &node->position.x, 1.0f);
+	changed |= UIUtility::DragRate("位置", node->position);
 
 	// アイコン(テクスチャをドラッグ&ドロップ)
 	ImGui::Text("アイコン: %s", node->iconPath.empty() ? "(なし)" : node->iconPath.c_str());
@@ -359,7 +371,11 @@ void SkillTreeEditor::DrawPreview()
 	ImGui::SetItemTooltip("オン: 「確認用: 開放済み」にしたノードを開放済みとして、ゲームと同じ見え方で描く");
 	ImGui::SameLine();
 	ImGui::SetNextItemWidth(80.0f);
-	ImGui::DragFloat("そろえる間隔", &snap_, 1.0f, 0.0f, 200.0f, "%.0f");
+	float snapPercent = snap_ * 100.0f;
+	if (ImGui::DragFloat("そろえる間隔(画面の高さの%)", &snapPercent, 0.1f, 0.0f, 30.0f, "%.2f"))
+	{
+		snap_ = snapPercent / 100.0f;
+	}
 	ImGui::SameLine();
 	if (ImGui::Button("表示を戻す"))
 	{
@@ -368,7 +384,7 @@ void SkillTreeEditor::DrawPreview()
 	ImGui::TextDisabled("クリック: 選ぶ / ドラッグ: 動かす / Ctrl+クリック: 前提をつなぐ・外す / 右ドラッグ: 画面移動 / ホイール: ズーム");
 
 	// ツリーの絵を出して、その上に透明なボタンを重ねてマウスを受け取る
-	const ImVec2 size = ImVec2(view_->GetViewSize().x, view_->GetViewSize().y);
+	const ImVec2 size = ImVec2(kPreviewSize.x, kPreviewSize.y);
 	const ImVec2 origin = ImGui::GetCursorScreenPos();
 	ImGui::Image(ImTextureID(Game::Asset::RenderTexture::GetRenderTextureGPUPtr(view_->GetRenderTextureID())), size);
 	ImGui::SetCursorScreenPos(origin);
@@ -377,7 +393,8 @@ void SkillTreeEditor::DrawPreview()
 	const bool isActive = ImGui::IsItemActive();
 
 	const ImGuiIO& io = ImGui::GetIO();
-	const Vector2 viewPos = Vector2{ io.MousePos.x - origin.x, io.MousePos.y - origin.y };
+	const Vector2 viewPos = PreviewToRate(Vector2{ io.MousePos.x - origin.x, io.MousePos.y - origin.y });
+	const Vector2 mouseDelta = PreviewToRate(Vector2{ io.MouseDelta.x, io.MouseDelta.y });
 	const Vector2 treePos = view_->ViewToTree(viewPos);
 
 	hoverNode_ = isHovered ? view_->PickNode(nodes_, treePos) : -1;
@@ -391,10 +408,10 @@ void SkillTreeEditor::DrawPreview()
 	// 右ドラッグで画面移動
 	if (isActive && ImGui::IsMouseDragging(ImGuiMouseButton_Right, 0.0f))
 	{
-		view_->Pan(Vector2{ io.MouseDelta.x, io.MouseDelta.y });
+		view_->Pan(mouseDelta);
 	}
 
-	// 左クリック: Ctrl なら前提をつなぐ・外す、それ以外は選ぶ
+	// 左クリック: Ctrlなら前提をつなぐ・外す、それ以外は選ぶ
 	if (isHovered && ImGui::IsMouseClicked(ImGuiMouseButton_Left))
 	{
 		if (io.KeyCtrl && selected_ >= 0 && hoverNode_ >= 0 && hoverNode_ != selected_)
@@ -411,7 +428,7 @@ void SkillTreeEditor::DrawPreview()
 	// 左ドラッグでノードを動かす
 	if (isDraggingNode_ && selected_ >= 0 && isActive && ImGui::IsMouseDragging(ImGuiMouseButton_Left, 0.0f))
 	{
-		nodes_[selected_].position += Vector2{ io.MouseDelta.x, io.MouseDelta.y } / view_->GetZoom();
+		nodes_[selected_].position += mouseDelta / view_->GetZoom();
 		isDirty_ = true;
 	}
 	// 離したら間隔にそろえる
@@ -427,18 +444,18 @@ void SkillTreeEditor::DrawPreview()
 	// 選んでいるノードの枠と、番号・名前を重ねて描く
 	ImDrawList* drawList = ImGui::GetWindowDrawList();
 	drawList->PushClipRect(origin, ImVec2(origin.x + size.x, origin.y + size.y), true);
+	const Vector2 half = RateToPreview(view_->GetLength(SkillTreeView::Length::NodeSize)) * (0.5f * view_->GetZoom());
 	for (int32_t i = 0; i < static_cast<int32_t>(nodes_.size()); ++i)
 	{
-		const Vector2 p = view_->TreeToView(nodes_[i].position);
+		const Vector2 p = RateToPreview(view_->TreeToView(nodes_[i].position));
 		const ImVec2 center = ImVec2(origin.x + p.x, origin.y + p.y);
-		const float half = SkillTreeView::kNodeSize * 0.5f * view_->GetZoom();
 
 		if (i == selected_)
 		{
-			drawList->AddRect(ImVec2(center.x - half - 3.0f, center.y - half - 3.0f), ImVec2(center.x + half + 3.0f, center.y + half + 3.0f), IM_COL32(255, 220, 0, 255), 0.0f, 0, 3.0f);
+			drawList->AddRect(ImVec2(center.x - half.x - 3.0f, center.y - half.y - 3.0f), ImVec2(center.x + half.x + 3.0f, center.y + half.y + 3.0f), IM_COL32(255, 220, 0, 255), 0.0f, 0, 3.0f);
 		}
 		const std::string label = std::to_string(nodes_[i].id) + " " + nodes_[i].name;
-		drawList->AddText(ImVec2(center.x - half, center.y + half + 2.0f), IM_COL32(255, 255, 255, 220), label.c_str());
+		drawList->AddText(ImVec2(center.x - half.x, center.y + half.y + 2.0f), IM_COL32(255, 255, 255, 220), label.c_str());
 	}
 	drawList->PopClipRect();
 
@@ -457,6 +474,16 @@ void SkillTreeEditor::DrawPreview()
 		}
 		ImGui::EndTooltip();
 	}
+}
+
+Vector2 SkillTreeEditor::Snap(const Vector2& position) const
+{
+	if (snap_ <= 0.0f) return position;
+
+	// 見た目の間隔が縦と横で同じになるように、高さの割合を幅の割合に直す
+	const float snapPx = UIUtility::ToPx(Vector2{ 0.0f, snap_ }).y;
+	const Vector2 snap = UIUtility::ToRate(Vector2{ snapPx, snapPx });
+	return Vector2{ std::round(position.x / snap.x) * snap.x, std::round(position.y / snap.y) * snap.y };
 }
 
 SkillNodeData* SkillTreeEditor::GetSelected()
@@ -561,11 +588,6 @@ bool SkillTreeEditor::IsAncestor(int32_t ancestorID, int32_t nodeID) const
 	return false;
 }
 
-Vector2 SkillTreeEditor::Snap(const Vector2& position) const
-{
-	if (snap_ <= 0.0f) return position;
-	return Vector2{ std::round(position.x / snap_) * snap_, std::round(position.y / snap_) * snap_ };
-}
 
 std::vector<SkillTreeView::NodeLook> SkillTreeEditor::MakePreviewLooks() const
 {

@@ -1,12 +1,12 @@
 #pragma once
 #include <Game.h>
-#include <definition/definition.h>
-#include <GameObjects/UI/UIData.h>
 #include <externals/MagicEnum/magic_enum.hpp>
+#include <GameObjects/UI/UIData.h>
+#include <GameObjects/UI/UIUtility.h>
 #include <Utilities/Logger/Logger.h>
 #include <array>
 #include <string>
-#include <string_view>
+#include <map>
 #include <vector>
 
 class EventBus;
@@ -29,7 +29,6 @@ public:
 
 	virtual void DrawImGui() = 0;
 
-	// 画面に関係なく毎フレーム呼ばれる(今出ていない画面の要素もイベントを取りこぼさないため)
 	virtual void ReadEvents() {}
 
 	virtual void SetEventBus(EventBus* eventBus) { eventBus_ = eventBus; }
@@ -45,93 +44,76 @@ protected:
 	void BuildSprites(UIElementType type);
 	// Partで分類しlabelIndex順に並べたarrayを生成する
 	template<typename PartEnum>
-	std::array<std::vector<int32_t>, magic_enum::enum_count<PartEnum>()> FindParts() const
+	std::array<std::vector<int32_t>, magic_enum::enum_count<PartEnum>()> FindParts(const std::map<PartEnum, int32_t>& counts = {})
 	{
-		// returnする箱を作成
 		std::array<std::vector<int32_t>, magic_enum::enum_count<PartEnum>()> result;
 
-		// PartEnum全走査
 		for (PartEnum part : magic_enum::enum_values<PartEnum>())
 		{
-			const std::string_view name = magic_enum::enum_name(part);
+			const std::string name(magic_enum::enum_name(part));
+			const auto it = counts.find(part);
+			const int32_t count = (it != counts.end()) ? it->second : 1;
 
+			// 必要な個数だけ席を作り、labelIndexの席にsprites_の要素番号を入れる
 			std::vector<int32_t>& indices = result[static_cast<size_t>(part)];
-
-			// sprites_全走査
+			indices.assign(count, -1);
 			for (size_t i = 0; i < sprites_.size(); ++i)
 			{
-				// labelは必ずPartEnumのどれかと一致する
 				if (sprites_[i].data.label != name) continue;
 
 				const int32_t labelIndex = sprites_[i].data.labelIndex;
-				// labelIndexが負なら
-				if (labelIndex < 0)
+				if (labelIndex < 0 || labelIndex >= count)
 				{
-					// あってはならないタイプのエラー
-					Logger::Error("%s の labelIndex が負の値です(%d)", name.data(), labelIndex);
+					Logger::Error("%s の labelIndex %d は範囲外です(0〜%d)", name, labelIndex, count - 1);
 					continue;
 				}
-				// vecterのサイズが足りなくなったら
-				if (labelIndex >= static_cast<int32_t>(indices.size()))
-				{
-					indices.resize(static_cast<size_t>(labelIndex + 1), -1);
-				}
-				// 既に要素が入っているなら
 				if (indices[labelIndex] >= 0)
 				{
-					// あってはならないタイプのエラー
-					Logger::Error("%s の %d 番が重複しています", name.data(), labelIndex);
+					Logger::Error("%s の %d 番が重複しています", name, labelIndex);
 					continue;
 				}
-
-				// 順番通りにアクセス出来るようにsprites_の要素番号を入れる
 				indices[labelIndex] = static_cast<int32_t>(i);
 			}
 
-			// sprites_全走査したのに空なら
-			if (indices.empty())
+			// 空いている席には何も描かれないスプライトを入れておく
+			for (int32_t k = 0; k < count; ++k)
 			{
-				Logger::Error("UIConfig.json に %s がありません", name.data());
-			}
+				if (indices[k] >= 0) continue;
 
-			// 連番になっているか確認する
-			for (int32_t k = 0; k < static_cast<int32_t>(indices.size()); ++k)
-			{
-				if (indices[k] < 0)
-				{
-					Logger::Error("%s の %d 番がありません", name.data(), k);
-				}
+				Logger::Error("UIConfig.json に %s の %d 番がありません", name, k);
+				indices[k] = static_cast<int32_t>(sprites_.size());
+				sprites_.emplace_back();
 			}
 		}
-
-		// return
 		return result;
 	}
-	// indicesからlabelIndexが一致するスプライトを取得。無ければ nullptr
-	ElementInstanceData* GetSprite(const std::vector<int32_t>& indices, int32_t labelIndex);
+	// FindPartsが返した番号のスプライト
+	ElementRenderData& GetSprite(int32_t spriteIndex) { return sprites_[spriteIndex]; }
 
 	// 静的スプライトの全更新
 	void UpdateStaticRenderObject(const Matrix4x4& orthographic);
 	// 静的スプライトの全描画
 	void DrawStaticRenderObject(int32_t rt_ID);
+
 	// スプライトの描画
-	void DrawRenderObject(int32_t rt_ID, const ElementInstanceData& sprite);
+	void DrawRenderObject(int32_t rt_ID, ElementRenderData& renderData);
 
-	// 中心・大きさ(基準解像度のpx)・回転から行列を作る
-	void UpdateQuad(ElementInstanceData& sprite, const Vector2& center, const Vector2& size, const Vector3& rotate, const Matrix4x4& orthographic);
-	// 描画したときの大きさ
-	Vector2 GetDrawSize(const ElementData& data);
-	// 描画したときの中心
+
+	// 大きさ・回転・中心から行列を作る(大きさと中心は割合)
+	void UpdateMatrix(ElementRenderData& sprite, const Vector2& size, const Vector3& rotate, const Vector2& center, const Matrix4x4& orthographic);
+	// sprite.dataの中身から行列を作る
+	void UpdateMatrix(ElementRenderData& sprite, const Matrix4x4& orthographic);
+
+	// 描画したときの中心(割合)
 	Vector2 GetCenter(const ElementData& data);
-	// マウスの位置を基準解像度の座標に直す
-	Vector2 GetMouseUIPosition();
 	// マウスが四角の中にあるか
-	bool IsMouseOver(const ElementData& data, const Vector2& mouseUI);
+	bool IsMouseOver(const ElementData& data, const Vector2& mouse);
 
-	// 数字の文字列を、center が数字の中心になるように置いたときの左上(DotGothic16用)
-	Vector2 GetDigitTextPosition(const std::string& text, int32_t charSize, const Vector2& center);
-	// 黒で上下左右にずらして縁取りしてから、本体を描く(DrawStringを5回呼ぶ)
-	void DrawOutlinedString(int32_t rt_ID, const std::string& text, int32_t charSize, const Vector2& pos, const Vector4& color, float outlineWidth);
+	// 数字の文字列を、centerが数字の中心になるように置いたときの左上(DotGothic16用)
+	Vector2 GetDigitTextPosition(const std::string& text, const Vector2& charSize, const Vector2& center);
+	// 黒で上下左右にずらして縁取りしてから本体を描く(DrawStringを5回呼ぶ)
+	void DrawOutlinedString(int32_t rt_ID, const std::string& text, const Vector2& charSize, const Vector2& pos, const Vector4& color, const Vector2& outlineWidth);
+
 
 
 protected:
@@ -147,5 +129,5 @@ protected:
 private:
 
 	// UIConfig.json から作ったスプライト(並び順 = 描画順)
-	std::vector<ElementInstanceData> sprites_;
+	std::vector<ElementRenderData> sprites_;
 };

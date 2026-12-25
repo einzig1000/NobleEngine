@@ -60,6 +60,12 @@ namespace
 			(p / Constexprs::kChunkBlockCountX) % Constexprs::kChunkBlockCountY,
 			p / (Constexprs::kChunkBlockCountX * Constexprs::kChunkBlockCountY));
 	}
+
+	// 星の採掘率に数えるブロックか(木は星全体の数に入っていない、岩盤は壊せない)
+	bool IsCountedBlock(BlockID id)
+	{
+		return id != BlockID::Air && id != BlockID::Wood && id != BlockID::Leaf && id != BlockID::Bedrock;
+	}
 }
 
 Terrain::Terrain()
@@ -106,6 +112,7 @@ void Terrain::Update(int32_t cameraID)
 	if (lod_ && lod_->IsReady())
 	{
 		UpdateLod(cameraID);
+		NotifyMiningProgress();
 
 		// 読み込むチャンクが全部できたら1回だけ知らせる
 		if (!isReadyNotified_ && chunkScheduled_.empty())
@@ -192,6 +199,8 @@ void Terrain::DrawImGui()
 void Terrain::SetSeed(uint32_t seed)
 {
 	lod_.reset();
+	minedBlockCount_ = 0;
+	isMiningProgressDirty_ = true;
 
 	terrainDataManager_.GetGenerator().SetSeed(seed);
 
@@ -339,6 +348,18 @@ void Terrain::RecordEdit(const Vector3int& chunkPos, const Vector3int& localInde
 	editedBlocks_[chunkPos][PackLocalIndex(localIndex)] = id;
 }
 
+// 星の採掘率が変わっていたら知らせる
+void Terrain::NotifyMiningProgress()
+{
+	if (!isMiningProgressDirty_ || !eventBus_) return;
+	isMiningProgressDirty_ = false;
+
+	Event event;
+	event.type = EventType::StarMiningProgressChanged;
+	event.data = StarMiningProgressData{ minedBlockCount_, lod_->GetGroundBlockCount() };
+	eventBus_->Notify(event);
+}
+
 // 指定範囲のブロックを一括で置き換える
 void Terrain::ReplaceBlockInAABB(const AABB& aabb, BlockID id, float power)
 {
@@ -478,6 +499,13 @@ bool Terrain::ReplaceBlock(const Vector3int& chunkPos, const Vector3int& localIn
 			destroyedEvent.data = BlockDestroyedData{ *targetBlockID, placeAabb.center() };
 			eventBus_->Notify(destroyedEvent);
 		}
+	}
+
+	// 採掘率のために数える
+	if (id == BlockID::Air && IsCountedBlock(*targetBlockID))
+	{
+		++minedBlockCount_;
+		isMiningProgressDirty_ = true;
 	}
 
 	// ブロック設置

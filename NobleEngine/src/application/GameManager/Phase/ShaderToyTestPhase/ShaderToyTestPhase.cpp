@@ -15,7 +15,7 @@ void ShaderToyTestPhase::Initialize()
 	render_->modelID_ = Game::Asset::Model::Load("assets/engine/model/plane/plane.obj");
 	render_->SetupFromShaders();
 
-	seascapeResolution_ = Vector2(static_cast<float>(Constexprs::kInitialWindowWidth), static_cast<float>(Constexprs::kInitialWindowHeight));
+	seascapeResolution_ = Vector2(static_cast<float>(Constexprs::kRenderWidth), static_cast<float>(Constexprs::kRenderHeight));
 }
 
 void ShaderToyTestPhase::Update()

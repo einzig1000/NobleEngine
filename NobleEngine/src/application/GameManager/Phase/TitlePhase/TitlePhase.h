@@ -39,7 +39,7 @@ struct ButtonInfo
 	// テキストが書かれたテクスチャのID
 	int32_t textureID = -1;
 	// 文字サイズ
-	int32_t charSize = 0;
+	Vector2int charSize{ 16, 16 };
 	// 文字開始位置
 	Vector2 textPos;
 	// 文字間隔

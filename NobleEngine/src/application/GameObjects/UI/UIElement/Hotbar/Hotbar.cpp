@@ -1,6 +1,7 @@
 #include "Hotbar.h"
 #include <GameObjects/Character/ItemInventory/ItemInventory.h>
 #include <GameObjects/UI/ItemIcon/ItemIconManager.h>
+#include <GameObjects/UI/UIUtility.h>
 
 Hotbar::Hotbar()
 {
@@ -8,15 +9,6 @@ Hotbar::Hotbar()
 
 	// 動的スプライト
 	icons_.resize(static_cast<size_t>(ItemInventory::kHotbarSlotCount));
-	for (ElementInstanceData& icon : icons_)
-	{
-		icon.render = std::make_unique<RenderObject>();
-		icon.render->psoConfig_.vs = "assets/shaders/SimpleModel/SimpleModel.VS.hlsl";
-		icon.render->psoConfig_.ps = "assets/shaders/SimpleModel/SimpleModel.PS.hlsl";
-		icon.render->psoConfig_.depthStencilID = DepthStencilID::Disable;
-		icon.render->modelID_ = Game::Asset::Model::Load("assets/engine/model/plane/plane.obj");
-		icon.render->SetupFromShaders();
-	}
 
 	countTextOffset_ = { 0.0f, 0.0f };
 }
@@ -36,17 +28,14 @@ void Hotbar::Update(int32_t cameraID)
 	{
 		for (int32_t i = 0; i < ItemInventory::kHotbarSlotCount; ++i)
 		{
-			ElementInstanceData* partSprite = GetPart(Part::Slots, i);
+			const ElementRenderData& slot = GetPart(Part::Slots, i);
 
 			icons_[i].data.textureID = -1;
-			if (!partSprite || !iconManager_ || inventory_->GetInventorySlot(i).itemID == ItemID::MAX) continue;
+			if (!iconManager_ || inventory_->GetInventorySlot(i).itemID == ItemID::MAX) continue;
 
 			// アイコン(モデルから作ったアイコン)
 			icons_[i].data.textureID = iconManager_->GetIcon(inventory_->GetInventorySlot(i).itemID);
-
-			// スロットの中心に置く(スロットのscale・回転に合わせる)
-			const Vector2 iconSize = Vector2{ iconManager_->GetIconSize() * partSprite->data.scale.x, iconManager_->GetIconSize() * partSprite->data.scale.y };
-			UpdateQuad(icons_[i], GetCenter(partSprite->data), iconSize, partSprite->data.rotate, orthographic_);
+			UpdateMatrix(icons_[i], GetLength(Length::IconSize), slot.data.rotate, GetCenter(slot.data), orthographic_);
 		}
 	}
 
@@ -62,28 +51,30 @@ void Hotbar::Draw(int32_t rt_ID)
 	if (inventory_)
 	{
 		// アイコン
-		for (const ElementInstanceData& icon : icons_)
+		for (ElementRenderData& icon : icons_)
 		{
 			if (icon.data.textureID < 0) continue;
 
-			icon.render->SetBRegisterData(0, ShaderType::VertexShader, &icon.wvp);
-			icon.render->SetBRegisterData(1, ShaderType::VertexShader, &icon.world);
-			icon.render->SetBRegisterData(0, ShaderType::PixelShader, &icon.color);
-			icon.render->SetBRegisterData(1, ShaderType::PixelShader, &icon.data.textureID);
-			icon.render->Draw(rt_ID, { icon.data.textureID });
+			DrawRenderObject(rt_ID, icon);
 		}
 
 		// 個数
 		for (int32_t i = 0; i < ItemInventory::kHotbarSlotCount; ++i)
 		{
 			const InventorySlot& item = inventory_->GetInventorySlot(i);
-			const ElementInstanceData* slot = GetPart(Part::Slots, i);
-			if (item.itemID == ItemID::MAX || !slot || item.count <= 1) continue;
+			const ElementRenderData& slot = GetPart(Part::Slots, i);
+			if (item.itemID == ItemID::MAX || item.count <= 1) continue;
 
-			const Vector2 pos = Vector2{ GetCenter(slot->data).x + countTextOffset_.x, GetCenter(slot->data).y + countTextOffset_.y };
-			Game::Asset::Font::DrawString(rt_ID, std::to_string(item.count), 32, pos, Vector4{ 0.0f, 0.0f, 0.0f, 1.0f });
+			UIUtility::DrawString(rt_ID, std::to_string(item.count), GetLength(Length::CountCharSize), GetCenter(slot.data) + countTextOffset_, Vector4{ 0.0f, 0.0f, 0.0f, 1.0f });
 		}
 	}
+}
+
+void Hotbar::BuildLayout()
+{
+	BuildSprites(UIElementType::Hotbar);
+	parts_ = FindParts<Part>({ { Part::Slots, ItemInventory::kHotbarSlotCount } });
+	lengths_ = UIUtility::GetLengths<Length>(UIElementType::Hotbar);
 }
 
 void Hotbar::DrawImGui()
@@ -96,13 +87,9 @@ void Hotbar::DrawImGui()
 	ImGui::End();
 }
 
-void Hotbar::BuildLayout()
-{
-	BuildSprites(UIElementType::Hotbar);
-	parts_ = FindParts<Part>();
-}
 
-ElementInstanceData* Hotbar::GetPart(Part part, int32_t labelIndex)
+
+ElementRenderData& Hotbar::GetPart(Part part, int32_t labelIndex)
 {
-	return GetSprite(parts_[static_cast<size_t>(part)], labelIndex);
+	return GetSprite(parts_[static_cast<size_t>(part)][labelIndex]);
 }

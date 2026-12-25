@@ -19,6 +19,14 @@ public:
 		InventoryTab,	// インベントリに戻るタブ(クリック判定。テクスチャなしの目印なら scale が大きさpx)
 		LevelText,		// レベルの数字の中心(テクスチャなしの目印)
 	};
+	enum class Length
+	{
+		LevelCharSize,			// レベルの文字の大きさ
+		LevelOutlineWidth,		// レベルの文字の縁取りの太さ
+		TooltipCharSize,		// ツールチップの文字の大きさ
+		TooltipPadding,			// ツールチップの内側の余白
+		TooltipCursorOffset,	// カーソルからツールチップの左上までの距離
+	};
 
 public:
 	SkillTree();
@@ -36,10 +44,22 @@ private:
 		Vector4 color;
 	};
 
+	Matrix4x4 orthographic_;
+
 	// Jsonのデータからsprites_を作る
 	void BuildLayout();
+
+	// 対応するLengthを返す
+	const Vector2& GetLength(Length length) const { return lengths_[static_cast<size_t>(length)]; }
 	// PartのlabelIndex番目のスプライト
-	ElementInstanceData* GetPart(Part part, int32_t labelIndex = 0);
+	ElementRenderData& GetPart(Part part, int32_t labelIndex = 0);
+
+	// parts_[パーツ][labelIndex] = sprites_のインデックス
+	std::array<std::vector<int32_t>, magic_enum::enum_count<Part>()> parts_;
+	// 文字の大きさなど(lengths_[長さ])
+	std::array<Vector2, magic_enum::enum_count<Length>()> lengths_;
+
+
 	// ノードのデータが変わっていたら取り直す(エディタで保存したときなど)
 	void RefreshNodes();
 	// ノードの状態を調べて見え方を決める
@@ -51,10 +71,6 @@ private:
 	// ノードをクリックしたとき
 	void OnClickNode(int32_t nodeIndex);
 
-	Matrix4x4 orthographic_;
-
-	// parts_[パーツ][labelIndex] = sprites_のインデックス
-	std::array<std::vector<int32_t>, magic_enum::enum_count<Part>()> parts_;
 
 	// ツリーの絵(専用のレンダーテクスチャに描く)
 	std::unique_ptr<SkillTreeView> view_;
@@ -75,13 +91,11 @@ private:
 
 	// ツールチップ
 	std::vector<TooltipLine> tooltipLines_;
-	Vector2 tooltipPos_;	// 左上
-	ElementInstanceData tooltipBack_;
-	int32_t tooltipCharSize_ = 24;
+	Vector2 tooltipLeftTopPos_;	// 左上
+	ElementRenderData tooltipBack_;
 
 	// レベル
 	std::string levelText_;
 	Vector2 levelTextPos_;
-	int32_t levelCharSize_ = 46;
 	Vector4 levelColor_ = Vector4{ 0.216f, 1.0f, 0.015f, 1.0f };
 };

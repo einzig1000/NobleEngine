@@ -1,9 +1,33 @@
 #include "UIEditor.h"
 #include <App.h>
+#include <GameObjects/UI/UIUtility.h>
+#include <algorithm>
+#include <cmath>
+
+namespace
+{
+	// 高さはそのままで、今の画面で元画像と同じ縦横比に見える幅にする
+	Vector2 MatchTextureAspect(const ElementData& data)
+	{
+		if (data.textureSize.y <= 0.0f) return data.sizeRate;
+
+		const Vector2 px = UIUtility::ToPx(data.sizeRate);
+		const float widthPx = std::abs(px.y) * data.textureSize.x / data.textureSize.y;
+		return Vector2{ std::copysign(UIUtility::ToRate(Vector2{ widthPx, 0.0f }).x, data.sizeRate.x), data.sizeRate.y };
+	}
+
+	// 変えた方の倍率をもう片方にも掛ける
+	Vector2 KeepAspect(const Vector2& oldSize, const Vector2& newSize)
+	{
+		if (newSize.x != oldSize.x && oldSize.x != 0.0f) return Vector2{ newSize.x, oldSize.y * newSize.x / oldSize.x };
+		if (newSize.y != oldSize.y && oldSize.y != 0.0f) return Vector2{ oldSize.x * newSize.y / oldSize.y, newSize.y };
+		return newSize;
+	}
+}
 
 UIEditor::UIEditor()
 {
-	rt_ID = Game::Asset::RenderTexture::CreateRenderTexture(Constexprs::kInitialWindowWidth, Constexprs::kInitialWindowHeight, "UIEditorTexture");
+	rt_ID = Game::Asset::RenderTexture::CreateRenderTexture(Constexprs::kRenderWidth, Constexprs::kRenderHeight, "UIEditorTexture");
 
 	c_ID = Game::Camera::AddCamera("UIEditorCamera");
 }
@@ -26,90 +50,14 @@ void UIEditor::DrawImGui()
 {
 	ImGui::Begin("UI Editor");
 
-
-	// enum配列
-	auto uiScreenTypeValues = magic_enum::enum_values<UIScreenType>();
-	auto uiScreenTypeNames = magic_enum::enum_names<UIScreenType>();
-	auto uiElementTypeValues = magic_enum::enum_values<UIElementType>();
-	auto uiElementTypeNames = magic_enum::enum_names<UIElementType>();
-
 	if (ImGui::TreeNodeEx("エレメントデータ作成", ImGuiTreeNodeFlags_DefaultOpen))
 	{
-		// エレメントタイプ選択
-		{
-			if (ImGui::BeginCombo("エレメントタイプリスト", magic_enum::enum_name(elementType_).data()))
-			{
-				for (std::size_t i = 0; i < uiElementTypeValues.size(); i++)
-				{
-					UIElementType value = uiElementTypeValues[i];
-					bool selected = (elementType_ == value);
-
-					if (ImGui::Selectable(uiElementTypeNames[i].data(), selected))
-					{
-						elementType_ = value;
-						elementData_ = *(App::Data::UI::Get(elementType_));
-					}
-					if (selected) ImGui::SetItemDefaultFocus();
-				}
-
-				ImGui::EndCombo();
-			}
-		}
-
-
-		// 追加済エレメント
-		if (ImGui::BeginListBox("エレメントリスト"))
-		{
-			const ImGuiStyle& style = ImGui::GetStyle();
-			const float copyButtonWidth = ImGui::CalcTextSize("delete").x + style.FramePadding.x * 2.0f;
-			const float selectableWidth = std::max(ImGui::GetContentRegionAvail().x - copyButtonWidth - style.ItemSpacing.x, 1.0f);
-			for (int32_t i = 0; i < static_cast<int32_t>(elementData_.size()); ++i)
-			{
-				ImGui::PushID(i);
-				ImGui::BeginGroup();
-
-				const bool clicked = ImGui::Selectable("", selectedElementIndex_ == i, 0, ImVec2(selectableWidth, 0.0f));
-				ImGui::SameLine();
-				if (ImGui::SmallButton("delete"))
-				{
-
-				}
-				if (clicked)
-				{
-					selectedElementIndex_ = i;
-				}
-
-				ImGui::EndGroup();
-				ImGui::PopID();
-			}
-			ImGui::EndListBox();
-		}
-
+		DrawTypeSelector();
+		DrawElementList();
 		ImGui::Separator();
-
-		// 選択中のエレメントのパラメータ編集
-		{
-			if (selectedElementIndex_ > 0)
-			{
-				ImGui::DragFloat2("translate", &elementData_[selectedElementIndex_].translateRate.x, 0.1f);
-				ImGui::DragFloat2("scale", &elementData_[selectedElementIndex_].scale.x, 0.1f);
-				ImGui::DragFloat2("rotate", &elementData_[selectedElementIndex_].rotate.x, 0.1f);
-			}
-
-
-			//// テクスチャ表示 & DADの設定
-			//if (ImGui::BeginDragDropTarget())
-			//{
-			//	if (const ImGuiPayload* payload = ImGui::AcceptDragDropPayload("DAD_TEXTURE_ID"))
-			//	{
-			//		IM_ASSERT(payload->DataSize == sizeof(int32_t));
-			//		textureID_ = *reinterpret_cast<const int32_t*>(payload->Data);
-			//	}
-			//	ImGui::EndDragDropTarget();
-			//}
-		}
-
-
+		DrawSelectedElement();
+		ImGui::Separator();
+		DrawLengths();
 		ImGui::TreePop();
 	}
 
@@ -155,6 +103,141 @@ void UIEditor::DrawImGui()
 	//}
 
 	ImGui::End();
+}
+
+void UIEditor::SelectElementType(UIElementType type)
+{
+	elementType_ = type;
+	Revert();
+}
+
+void UIEditor::Revert()
+{
+	const UIElementConfig* config = App::Data::UI::Get(elementType_);
+	config_ = config ? *config : UIElementConfig{};
+	selectedElementIndex_ = -1;
+	isDirty_ = false;
+}
+
+bool UIEditor::HasSelection() const
+{
+	return selectedElementIndex_ >= 0 && selectedElementIndex_ < static_cast<int32_t>(config_.elements.size());
+}
+
+void UIEditor::DrawTypeSelector()
+{
+	if (ImGui::BeginCombo("エレメントタイプリスト", magic_enum::enum_name(elementType_).data()))
+	{
+		for (UIElementType type : magic_enum::enum_values<UIElementType>())
+		{
+			if (type == UIElementType::MAX) continue;
+
+			const bool selected = (elementType_ == type);
+			if (ImGui::Selectable(magic_enum::enum_name(type).data(), selected))
+			{
+				SelectElementType(type);
+			}
+			if (selected) ImGui::SetItemDefaultFocus();
+		}
+		ImGui::EndCombo();
+	}
+	if (elementType_ == UIElementType::MAX) return;
+
+	if (ImGui::Button("保存"))
+	{
+		App::Data::UI::Save(elementType_, config_);
+		isDirty_ = false;
+	}
+	ImGui::SameLine();
+	if (ImGui::Button("元に戻す"))
+	{
+		Revert();
+	}
+	ImGui::SameLine();
+	ImGui::TextDisabled(isDirty_ ? "保存していない変更があります" : "保存済み");
+}
+
+void UIEditor::DrawElementList()
+{
+	if (!ImGui::BeginListBox("エレメントリスト")) return;
+
+	const ImGuiStyle& style = ImGui::GetStyle();
+	const float deleteButtonWidth = ImGui::CalcTextSize("delete").x + style.FramePadding.x * 2.0f;
+	const float selectableWidth = std::max(ImGui::GetContentRegionAvail().x - deleteButtonWidth - style.ItemSpacing.x, 1.0f);
+	int32_t deleteIndex = -1;
+	for (int32_t i = 0; i < static_cast<int32_t>(config_.elements.size()); ++i)
+	{
+		const ElementData& data = config_.elements[i];
+		const std::string name = std::to_string(i) + ": " + data.label + "[" + std::to_string(data.labelIndex) + "]";
+
+		ImGui::PushID(i);
+		if (ImGui::Selectable(name.c_str(), selectedElementIndex_ == i, 0, ImVec2(selectableWidth, 0.0f)))
+		{
+			selectedElementIndex_ = i;
+		}
+		ImGui::SameLine();
+		if (ImGui::SmallButton("delete"))
+		{
+			deleteIndex = i;
+		}
+		ImGui::PopID();
+	}
+	ImGui::EndListBox();
+
+	// 一覧を描いている途中で消すと番号がずれるので最後に消す
+	if (deleteIndex >= 0)
+	{
+		config_.elements.erase(config_.elements.begin() + deleteIndex);
+		selectedElementIndex_ = -1;
+		isDirty_ = true;
+	}
+}
+
+void UIEditor::DrawSelectedElement()
+{
+	if (!HasSelection())
+	{
+		ImGui::TextDisabled("エレメントを選んでください");
+		return;
+	}
+
+	ElementData& data = config_.elements[selectedElementIndex_];
+
+	isDirty_ |= UIUtility::DragRate("位置", data.translateRate);
+	isDirty_ |= ImGui::DragFloat2("anchor", &data.anchor.x, 0.01f, 0.0f, 1.0f);
+
+	// 大きさ
+	const Vector2 oldSize = data.sizeRate;
+	if (UIUtility::DragRate("大きさ", data.sizeRate))
+	{
+		if (keepAspect_) data.sizeRate = KeepAspect(oldSize, data.sizeRate);
+		isDirty_ = true;
+	}
+	ImGui::Checkbox("縦横の比を保つ", &keepAspect_);
+
+	ImGui::BeginDisabled(data.textureID < 0);
+	if (ImGui::Button("元画像の比率に合わせる"))
+	{
+		data.sizeRate = MatchTextureAspect(data);
+		isDirty_ = true;
+	}
+	ImGui::SameLine();
+	if (ImGui::Button("元画像と同じ大きさにする"))
+	{
+		data.sizeRate = UIUtility::ToRate(data.textureSize);
+		isDirty_ = true;
+	}
+	ImGui::EndDisabled();
+
+	isDirty_ |= ImGui::DragFloat3("回転(ラジアン)", &data.rotate.x, 0.01f);
+}
+
+void UIEditor::DrawLengths()
+{
+	for (auto& [name, length] : config_.lengths)
+	{
+		isDirty_ |= UIUtility::DragRate(name.c_str(), length);
+	}
 }
 
 //#include "UIEditor.h"
@@ -236,10 +319,10 @@ void UIEditor::DrawImGui()
 //	}
 //	for (size_t i = 0; i < elementData_.size(); ++i)
 //	{
-//		ElementInstanceData& sprite = previewSprites_[i];
-//		if (!sprite.render)
+//		ElementRenderData& sprite = previewSprites_[i];
+//		if (!sprite.renderObject)
 //		{
-//			sprite.render = IUIElement::CreateSpriteRender();
+//			sprite.renderObject = IUIElement::CreateSpriteRender();
 //		}
 //		sprite.data = elementData_[i];
 //		IUIElement::UpdateQuad(sprite, IUIElement::GetCenter(sprite.data), IUIElement::GetDrawSize(sprite.data), sprite.data.rotate, orthographic);
@@ -249,15 +332,15 @@ void UIEditor::DrawImGui()
 //void UIEditor::Draw()
 //{
 //	// 並び順(奥から手前)に描く。目印(テクスチャなし)は描かない
-//	for (const ElementInstanceData& sprite : previewSprites_)
+//	for (const ElementRenderData& sprite : previewSprites_)
 //	{
-//		if (!sprite.render || sprite.data.textureID < 0) continue;
+//		if (!sprite.renderObject || sprite.data.textureID < 0) continue;
 //
-//		sprite.render->SetBRegisterData(0, ShaderType::VertexShader, &sprite.wvp);
-//		sprite.render->SetBRegisterData(1, ShaderType::VertexShader, &sprite.world);
-//		sprite.render->SetBRegisterData(0, ShaderType::PixelShader, &sprite.color);
-//		sprite.render->SetBRegisterData(1, ShaderType::PixelShader, &sprite.data.textureID);
-//		sprite.render->Draw(rt_ID);
+//		sprite.renderObject->SetBRegisterData(0, ShaderType::VertexShader, &sprite.wvp);
+//		sprite.renderObject->SetBRegisterData(1, ShaderType::VertexShader, &sprite.world);
+//		sprite.renderObject->SetBRegisterData(0, ShaderType::PixelShader, &sprite.color);
+//		sprite.renderObject->SetBRegisterData(1, ShaderType::PixelShader, &sprite.data.textureID);
+//		sprite.renderObject->Draw(rt_ID);
 //	}
 //}
 //

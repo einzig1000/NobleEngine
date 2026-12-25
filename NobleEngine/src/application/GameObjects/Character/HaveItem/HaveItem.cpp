@@ -84,7 +84,7 @@ HaveItem::HaveItem()
 
 	pivotTransform_.translate = { 0.0f, 0.0f, 0.0f };
 	pivotTransform_.rotate = { 0.0f, 0.0f, 0.0f };
-	pivotTransform_.scale = { 1.0f, 1.0f, 1.0f };
+	pivotTransform_.scale = { 0.7f, 0.7f, 0.7f };
 }
 
 HaveItem::~HaveItem()
